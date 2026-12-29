@@ -4,8 +4,16 @@ import duckdb
 import pytest
 from fastapi.testclient import TestClient
 
+from amigo3 import enrichment
 from amigo3.api import create_app
-from amigo3.enrichment import EnrichmentRequest, benjamini_hochberg, enrich, hypergeometric_sf, split_genes
+from amigo3.enrichment import (
+    MGSA_SEEDS,
+    EnrichmentRequest,
+    benjamini_hochberg,
+    enrich,
+    hypergeometric_sf,
+    resolve_genes,
+)
 
 
 def exact_sf(k, population, successes, draws):
@@ -30,10 +38,6 @@ def test_benjamini_hochberg_counts_untested_terms():
     assert benjamini_hochberg([0.01, 0.04, 0.03], 3) == pytest.approx([0.03, 0.04, 0.04])
     # Two more tested terms without study genes (p=1) enlarge the correction.
     assert benjamini_hochberg([0.01], 5) == pytest.approx([0.05])
-
-
-def test_split_genes():
-    assert split_genes("A, B;C\n\tD  ") == ["A", "B", "C", "D"]
 
 
 @pytest.fixture
@@ -175,9 +179,9 @@ def test_enrichment_can_exclude_anti_slim_terms(snapshot):
         next(t for t in plain["terms"] if t["id"] == "GO:2")["p_value"]
     )
     assert result["parameters"]["exclusions"] == ["Exclude anti-slim terms"]
-    # GO-CAM models have no subsets, so the flag does not apply.
-    models = enrich(snapshot, EnrichmentRequest(**request, target="gocam", exclude_anti_slim=True), "b")
-    assert models["counts"]["tests"] > 0 and models["parameters"]["exclusions"] == []
+    # GO-CAM models have no subsets, so the flag does not apply and is rejected.
+    with pytest.raises(ValueError, match="exclude_anti_slim does not apply to GO-CAM models"):
+        EnrichmentRequest(**request, target="gocam", exclude_anti_slim=True)
 
 
 def test_enrichment_can_exclude_review_flagged_annotations(snapshot):
@@ -223,15 +227,93 @@ def test_gocam_enrichment_uses_model_genes_and_model_background(snapshot):
     assert models["gomodel:c"]["label"] == "gomodel:c"  # Untitled models fall back to their ID.
     assert result["terms"][0]["id"] == "gomodel:a"
     assert result["parameters"]["background"] == "genes in any GO-CAM model in species"
-    # Aspect and evidence presets do not change GO-CAM membership.
-    same = enrich(
-        snapshot,
-        EnrichmentRequest(
-            genes=["G1", "G2", "G3"], species="human", target="gocam", aspect="C", evidence="experimental"
-        ),
-        "b",
+    # Aspect and evidence presets do not change GO-CAM membership, so they are neither
+    # accepted nor reported.
+    assert not {"aspect", "evidence", "aspect_label", "evidence_label", "exclusions"} & set(
+        result["parameters"]
     )
-    assert same["terms"] == result["terms"]
+    with pytest.raises(ValueError, match="aspect, evidence do not apply"):
+        EnrichmentRequest(genes=["G1"], species="human", target="gocam", aspect="C", evidence="experimental")
+
+
+def test_tests_are_counted_even_when_no_tested_set_holds_a_study_gene(snapshot):
+    # G6 is only in GO:3 (13 genes), which is over the bound; GO:1 and GO:2 are still tested.
+    result = enrich(snapshot, EnrichmentRequest(genes=["G6"], species="human", max_term_size=10), "b")
+    assert result["terms"] == [] and result["counts"]["study"] == 1
+    assert result["counts"]["tests"] == 2 and result["counts"]["terms_with_study_genes"] == 0
+
+
+def test_aliases_of_one_gene_are_one_study_member_and_reported_as_duplicates(snapshot):
+    request = EnrichmentRequest(
+        genes=["G1", "HGNC:1", "P00001", "G2"], species="human", background=["G1", "HGNC:1", "G2", "G6"]
+    )
+    result = enrich(snapshot, request, "b")
+    assert [(g["input"], g["id"]) for g in result["study"]["matched"]] == [("G1", "HGNC:1"), ("G2", "HGNC:2")]
+    assert result["study"]["duplicates"] == ["HGNC:1", "P00001"]
+    assert result["counts"]["study"] == 2
+    assert [g["id"] for g in result["background"]["matched"]] == ["HGNC:1", "HGNC:2", "HGNC:6"]
+    assert result["background"]["duplicates"] == ["HGNC:1"]
+
+
+def test_identifiers_match_case_insensitively_only_when_nothing_else_does(snapshot):
+    db = duckdb.connect(str(snapshot / "integration.duckdb"))
+    # Two records whose identifiers differ only in case, and a symbol spelled like an accession.
+    db.execute("INSERT INTO genes VALUES ('X:Ab', 'CASE1', [], ['X:Ab'], 'human')")
+    db.execute("INSERT INTO genes VALUES ('X:aB', 'CASE2', [], ['X:aB'], 'human')")
+    db.execute("INSERT INTO genes VALUES ('HGNC:99', 'p00005', [], ['HGNC:99'], 'human')")
+    study = resolve_genes(
+        db, "human", ["p00003", "uniprotkb:p00002", "hgnc:4", "X:Ab", "x:ab", "P00005", "nope"]
+    )
+    db.close()
+    assert [(g["input"], g["id"], g["match"]) for g in study["matched"]] == [
+        ("p00003", "HGNC:3", "identifier"),
+        ("uniprotkb:p00002", "HGNC:2", "identifier"),
+        ("hgnc:4", "HGNC:4", "identifier"),
+        ("X:Ab", "X:Ab", "identifier"),  # An exact identifier is never ambiguous with a case variant.
+        ("P00005", "HGNC:5", "identifier"),  # Nor does it lose to a symbol.
+    ]
+    assert study["unresolved"] == ["nope"] and study["duplicates"] == ["x:ab"]
+    db = duckdb.connect(str(snapshot / "integration.duckdb"), read_only=True)
+    folded = resolve_genes(db, "human", ["x:AB", "p00005"])
+    db.close()
+    assert folded["matched"] == [{"input": "p00005", "id": "HGNC:99", "symbol": "p00005", "match": "symbol"}]
+    assert [c["id"] for c in folded["ambiguous"][0]["candidates"]] == ["X:Ab", "X:aB"]
+    assert folded["ambiguous"][0]["match"] == "identifier"
+
+
+def test_genes_with_only_no_data_annotations_leave_the_default_background(snapshot):
+    before = enrich(snapshot, EnrichmentRequest(genes=["G1", "G2"], species="human"), "b")
+    with duckdb.connect(str(snapshot / "integration.duckdb")) as db:
+        for gene, aspect in (("HGNC:19", "P"), ("HGNC:20", "P"), ("HGNC:1", "P"), ("HGNC:2", "F")):
+            db.execute(
+                "INSERT INTO annotations VALUES (?, 'human', ?, false, 'ND', ['GO:0008150'])", [gene, aspect]
+            )
+        # A NOT annotation is not data for the gene either.
+        db.execute("INSERT INTO annotations VALUES ('HGNC:20', 'human', 'P', true, 'IDA', ['GO:1'])")
+    request = {"genes": ["G1", "G2", "HGNC:19"], "species": "human"}
+    result = enrich(snapshot, EnrichmentRequest(**request), "b")
+    # G19 and G20 have nothing else; G1 has other annotations, and G2's ND is in another aspect.
+    assert result["counts"]["population"] == before["counts"]["population"] == 18
+    assert result["counts"]["no_data_genes"] == 2 and before["counts"]["no_data_genes"] == 0
+    assert result["study"]["outside_background"] == ["HGNC:19"]
+    assert result["terms"] == before["terms"]
+    assert "without 2 known only as having no data (ND)" in result["parameters"]["background"]
+    # Filters that leave ND out anyway have nothing to remove.
+    experimental = enrich(snapshot, EnrichmentRequest(**request, evidence="experimental"), "b")
+    assert experimental["counts"]["no_data_genes"] == 0
+    # In a list of measured genes they count: the user says they could have been in the study.
+    custom = enrich(snapshot, EnrichmentRequest(**request, background=["G1", "G2", "G7", "HGNC:19"]), "b")
+    assert custom["counts"]["population"] == 4 and custom["study"]["outside_background"] == []
+    assert custom["counts"]["no_data_genes"] == 0 and custom["background"]["without_annotations"] == []
+
+
+def test_an_empty_custom_background_is_not_the_default_background(snapshot):
+    default = enrich(snapshot, EnrichmentRequest(genes=["G1", "G2"], species="human"), "b")
+    assert default["background"] is None and default["counts"]["population"] == 18
+    empty = enrich(snapshot, EnrichmentRequest(genes=["G1", "G2"], species="human", background=[]), "b")
+    assert empty["parameters"]["background"] == "custom" and empty["background"]["matched"] == []
+    assert empty["counts"]["population"] == 0 and empty["counts"]["study"] == 0 and empty["terms"] == []
+    assert empty["study"]["outside_background"] == ["HGNC:1", "HGNC:2"]
 
 
 def test_mgsa_merges_identical_sets_onto_the_most_specific_term(snapshot):
@@ -254,8 +336,87 @@ def test_mgsa_merges_identical_sets_onto_the_most_specific_term(snapshot):
     posteriors = [t["posterior"] for t in result["terms"]]
     assert posteriors == sorted(posteriors, reverse=True)
     assert result["mgsa"]["modeled_terms"] == 2
+    # Three sets hold study genes, as the hypergeometric test reports; the merge leaves two rows.
+    assert result["counts"]["terms_with_study_genes"] == 3
+    assert (
+        enrich(snapshot, request.model_copy(update={"method": "hypergeometric"}), "b")["counts"]
+        == (result["counts"])
+    )
     assert result["parameters"]["method_label"].startswith("Model-based")
     assert enrich(snapshot, request, "b") == result  # Seeded, so reproducible.
+
+
+def test_mgsa_averages_chains_and_reports_their_spread(snapshot, monkeypatch):
+    # GO:1 and GO:2 hold the same genes; each chain scores the merged row and GO:3 differently.
+    def fit(pairs, study, *, seed, **options):
+        high = seed % 2
+        rows = [
+            {"id": "GO:3", "posterior": 0.6 if high else 0.4, "equivalent_ids": []},
+            {"id": "GO:1", "posterior": 1.0 if high else 0.2, "equivalent_ids": ["GO:2"]},
+        ]
+        stats = {"modeled_terms": 2, "samples": 200, "burn": 20, "acceptance_rate": 0.1 + 0.2 * high}
+        return {"terms": sorted(rows, key=lambda r: -r["posterior"]), "stats": stats}
+
+    monkeypatch.setattr(enrichment.genesets, "mgsa", fit)
+    monkeypatch.setattr(enrichment, "MGSA_SEEDS", (1, 2, 3, 4))
+    result = enrich(snapshot, EnrichmentRequest(genes=["G1", "G7"], species="human", method="mgsa"), "b")
+    first, second = result["terms"]
+    assert first["id"] == "GO:1" and [e["id"] for e in first["equivalents"]] == ["GO:2"]
+    assert first["posterior"] == pytest.approx(0.6) and second["posterior"] == pytest.approx(0.5)
+    assert first["posterior_sd"] == pytest.approx(0.8 / math.sqrt(3))  # Sample SD of 1, .2, 1, .2.
+    assert (first["posterior_min"], first["posterior_max"]) == (0.2, 1.0)
+    assert result["mgsa"] == {
+        "modeled_terms": 2, "samples": 800, "burn": 80, "acceptance_rate": pytest.approx(0.2),
+        "chains": 4, "seeds": [1, 2, 3, 4],
+    }  # fmt: skip
+
+
+@pytest.fixture
+def rival_explanations(tmp_path):
+    """Study genes that one broad term, or two specific ones, explain about equally well (twice over)."""
+    sets, genes, unrelated = {}, [], 0
+    for module in ("a", "b"):
+        half = [[f"{module}{half}{i}" for i in range(6)] for half in ("x", "y")]
+        genes += [*half[0], *half[1]]
+        for name, members, others in (("broad", sum(half, []), 6), ("x", half[0], 2), ("y", half[1], 2)):
+            sets[f"GO:{name}-{module}"] = members + [f"other{unrelated + i}" for i in range(others)]
+            unrelated += others
+    universe = {g for members in sets.values() for g in members} | {f"background{i}" for i in range(400)}
+    db = duckdb.connect(str(tmp_path / "integration.duckdb"))
+    db.execute("CREATE TABLE terms(id VARCHAR, label VARCHAR, aspect VARCHAR)")
+    db.execute(
+        "CREATE TABLE genes(id VARCHAR, symbol VARCHAR, synonyms VARCHAR[], identifiers VARCHAR[], species VARCHAR)"
+    )
+    db.execute(
+        """CREATE TABLE annotations(gene_id VARCHAR, species VARCHAR, aspect VARCHAR, negation BOOLEAN,
+        evidence_code VARCHAR, isa_partof_closure VARCHAR[])"""
+    )
+    db.executemany("INSERT INTO terms VALUES (?, ?, 'P')", [(t, t) for t in ["GO:0008150", *sets]])
+    db.executemany("INSERT INTO genes VALUES (?, ?, [], [], 'human')", [(g, g) for g in sorted(universe)])
+    db.executemany(
+        "INSERT INTO annotations VALUES (?, 'human', 'P', false, 'IDA', ?)",
+        [(g, ["GO:0008150", *(t for t in sets if g in sets[t])]) for g in sorted(universe)],
+    )
+    db.close()
+    return tmp_path, EnrichmentRequest(genes=genes, species="human", method="mgsa")
+
+
+def test_mgsa_terms_do_not_depend_on_the_seeds_when_chains_disagree(rival_explanations, monkeypatch):
+    path, request = rival_explanations
+    runs = []
+    # The seeds in use, and five disjoint groups. Alone, seeds 3 and 4, which lead two groups, pass other terms.
+    for seeds in [MGSA_SEEDS, *(tuple(range(first, 41, 5)) for first in range(1, 6))]:
+        assert len(seeds) == len(MGSA_SEEDS)
+        monkeypatch.setattr(enrichment, "MGSA_SEEDS", seeds)
+        runs.append({t["id"]: t for t in enrich(path, request, "b")["terms"]})
+    # A single chain can settle on the broad term or on the specific ones, so one seed is not enough...
+    for module in ("a", "b"):
+        assert min(r[f"GO:broad-{module}"]["posterior_min"] for r in runs) < 0.1
+        assert max(r[f"GO:broad-{module}"]["posterior_max"] for r in runs) > 0.9
+    # ...but the average prefers the specific terms whichever seeds are used.
+    for run in runs:
+        passing = {term for term, t in run.items() if t["posterior"] >= 0.5}
+        assert passing == {"GO:x-a", "GO:y-a", "GO:x-b", "GO:y-b"}
 
 
 def test_mgsa_scores_gocam_models(snapshot):

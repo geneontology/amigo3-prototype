@@ -1,0 +1,3173 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "dihydroxyacetone_kinase_step": true,
+   "g3p_nad_dehydrogenase_step": true,
+   "g3p_phosphatase_step": true,
+   "g3p_quinone_dehydrogenase_step": true,
+   "glycerol_dehydrogenase_step": true,
+   "glycerol_kinase_step": true
+  },
+  "gpr_capacities": {
+   "akr_glycerol_dehydrogenase_activity": 1.0,
+   "dihydroxyacetone_kinase_activity": 1.0,
+   "dihydroxyacetone_kinase_step": 1.0,
+   "g3p_nad_dehydrogenase_activity": 1.0,
+   "g3p_nad_dehydrogenase_step": 1.0,
+   "g3p_phosphatase_activity": 1.0,
+   "g3p_phosphatase_step": 1.0,
+   "g3p_quinone_dehydrogenase_activity": 1.0,
+   "g3p_quinone_dehydrogenase_step": 1.0,
+   "glda_glycerol_dehydrogenase_activity": 1.0,
+   "glycerol_dehydrogenase_step": 1.0,
+   "glycerol_kinase_activity": 1.0,
+   "glycerol_kinase_step": 1.0
+  },
+  "mass_balance_residuals": {
+   "dihydroxyacetone_kinase_step": 0.0,
+   "g3p_nad_dehydrogenase_step": 0.0,
+   "g3p_phosphatase_step": 0.0,
+   "g3p_quinone_dehydrogenase_step": 0.0,
+   "glycerol_dehydrogenase_step": 0.0,
+   "glycerol_kinase_step": 0.0
+  },
+  "reaction_bounds": {
+   "dihydroxyacetone_kinase_step": 100.0,
+   "g3p_nad_dehydrogenase_step": 100.0,
+   "g3p_phosphatase_step": 100.0,
+   "g3p_quinone_dehydrogenase_step": 100.0,
+   "glycerol_dehydrogenase_step": 100.0,
+   "glycerol_kinase_step": 100.0
+  },
+  "reaction_fluxes": {
+   "dihydroxyacetone_kinase_step": 0.0,
+   "g3p_nad_dehydrogenase_step": 100.0,
+   "g3p_phosphatase_step": 100.0,
+   "g3p_quinone_dehydrogenase_step": 0.0,
+   "glycerol_dehydrogenase_step": 0.0,
+   "glycerol_kinase_step": 0.0
+  },
+  "total_export_flux": 100.0,
+  "total_uptake_flux": 100.0,
+  "transition_fluxes": [
+   100.0,
+   0.0,
+   0.0
+  ]
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [
+   "g3p_phosphatase_step",
+   "g3p_quinone_dehydrogenase_step",
+   "dihydroxyacetone_kinase_step"
+  ],
+  "entry_reactions": [
+   "g3p_nad_dehydrogenase_step",
+   "glycerol_kinase_step",
+   "glycerol_dehydrogenase_step"
+  ],
+  "gpr_elements": [
+   {
+    "default_active": true,
+    "function_id": "GO:0141152",
+    "function_label": "glycerol-3-phosphate dehydrogenase (NAD+) activity",
+    "id": "g3p_nad_dehydrogenase_activity",
+    "kind": "annoton",
+    "label": "Cytosolic NAD-dependent glycerol-3-phosphate dehydrogenase",
+    "reaction_id": "g3p_nad_dehydrogenase_step",
+    "representative_genes": [
+     "GPD1 (Saccharomyces cerevisiae)",
+     "GPD2 (Saccharomyces cerevisiae)",
+     "gpd1 (Schizosaccharomyces pombe)",
+     "gpd2 (Schizosaccharomyces pombe)",
+     "GPD1 (Homo sapiens)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0043136",
+    "function_label": "sn-glycerol 3-phosphatase activity",
+    "id": "g3p_phosphatase_activity",
+    "kind": "annoton",
+    "label": "Glycerol-3-phosphate phosphatase",
+    "reaction_id": "g3p_phosphatase_step",
+    "representative_genes": [
+     "GPP1/RHR2 (Saccharomyces cerevisiae)",
+     "GPP2/HOR2 (Saccharomyces cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004370",
+    "function_label": "glycerol kinase activity",
+    "id": "glycerol_kinase_activity",
+    "kind": "annoton",
+    "label": "Glycerol kinase",
+    "reaction_id": "glycerol_kinase_step",
+    "representative_genes": [
+     "GUT1 (Saccharomyces cerevisiae)",
+     "GlpK (Escherichia coli K-12)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004368",
+    "function_label": "glycerol-3-phosphate dehydrogenase (quinone) activity",
+    "id": "g3p_quinone_dehydrogenase_activity",
+    "kind": "annoton",
+    "label": "Mitochondrial FAD-dependent glycerol-3-phosphate dehydrogenase",
+    "reaction_id": "g3p_quinone_dehydrogenase_step",
+    "representative_genes": [
+     "GUT2 (Saccharomyces cerevisiae)",
+     "gut2 (Schizosaccharomyces pombe)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0008888",
+    "function_label": "glycerol dehydrogenase (NAD+) activity",
+    "id": "glda_glycerol_dehydrogenase_activity",
+    "kind": "annoton",
+    "label": "NAD-dependent GldA-type glycerol dehydrogenase",
+    "reaction_id": "glycerol_dehydrogenase_step",
+    "representative_genes": [
+     "gld1 (Schizosaccharomyces pombe)",
+     "GldA (Escherichia coli K-12)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0047953",
+    "function_label": "glycerol 2-dehydrogenase (NADP+) activity",
+    "id": "akr_glycerol_dehydrogenase_activity",
+    "kind": "annoton",
+    "label": "NADP-dependent aldo-keto reductase glycerol 2-dehydrogenase",
+    "reaction_id": "glycerol_dehydrogenase_step",
+    "representative_genes": [
+     "GCY1 (Saccharomyces cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004371",
+    "function_label": "glycerone kinase activity",
+    "id": "dihydroxyacetone_kinase_activity",
+    "kind": "annoton",
+    "label": "Dihydroxyacetone kinase",
+    "reaction_id": "dihydroxyacetone_kinase_step",
+    "representative_genes": [
+     "DAK1 (Saccharomyces cerevisiae)",
+     "DAK2 (Saccharomyces cerevisiae)",
+     "dak1 (Schizosaccharomyces pombe)",
+     "dak2 (Schizosaccharomyces pombe)"
+    ]
+   }
+  ],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "GO:0141152",
+    "function_label": "glycerol-3-phosphate dehydrogenase (NAD+) activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "g3p_nad_dehydrogenase_activity"
+    },
+    "gpr_rule_text": "g3p_nad_dehydrogenase_activity",
+    "id": "g3p_nad_dehydrogenase_step",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "NAD-dependent glycerol-3-phosphate dehydrogenase",
+    "location_id": "GO:0005829",
+    "location_label": "cytosol",
+    "positive_modulators": [],
+    "products": [
+     "sn-glycerol 3-phosphate",
+     "NAD+"
+    ],
+    "representative_genes": [
+     "GPD1 (Saccharomyces cerevisiae)",
+     "GPD2 (Saccharomyces cerevisiae)",
+     "gpd1 (Schizosaccharomyces pombe)",
+     "gpd2 (Schizosaccharomyces pombe)",
+     "GPD1 (Homo sapiens)"
+    ],
+    "substrates": [
+     "dihydroxyacetone phosphate",
+     "NADH"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "g3p_nad_dehydrogenase_step"
+    ],
+    "function_id": "GO:0043136",
+    "function_label": "sn-glycerol 3-phosphatase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "g3p_phosphatase_activity"
+    },
+    "gpr_rule_text": "g3p_phosphatase_activity",
+    "id": "g3p_phosphatase_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "Glycerol-3-phosphate phosphatase",
+    "location_id": "GO:0005829",
+    "location_label": "cytosol",
+    "positive_modulators": [],
+    "products": [
+     "glycerol",
+     "phosphate"
+    ],
+    "representative_genes": [
+     "GPP1/RHR2 (Saccharomyces cerevisiae)",
+     "GPP2/HOR2 (Saccharomyces cerevisiae)"
+    ],
+    "substrates": [
+     "sn-glycerol 3-phosphate",
+     "water"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "GO:0004370",
+    "function_label": "glycerol kinase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "glycerol_kinase_activity"
+    },
+    "gpr_rule_text": "glycerol_kinase_activity",
+    "id": "glycerol_kinase_step",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "Glycerol kinase",
+    "location_id": "GO:0005829",
+    "location_label": "cytosol",
+    "positive_modulators": [],
+    "products": [
+     "sn-glycerol 3-phosphate",
+     "ADP"
+    ],
+    "representative_genes": [
+     "GUT1 (Saccharomyces cerevisiae)",
+     "GlpK (Escherichia coli K-12)"
+    ],
+    "substrates": [
+     "glycerol",
+     "ATP"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [
+     "FAD"
+    ],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "glycerol_kinase_step"
+    ],
+    "function_id": "GO:0004368",
+    "function_label": "glycerol-3-phosphate dehydrogenase (quinone) activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "g3p_quinone_dehydrogenase_activity"
+    },
+    "gpr_rule_text": "g3p_quinone_dehydrogenase_activity",
+    "id": "g3p_quinone_dehydrogenase_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "FAD-dependent glycerol-3-phosphate dehydrogenase",
+    "location_id": "GO:0005743",
+    "location_label": "mitochondrial inner membrane",
+    "positive_modulators": [],
+    "products": [
+     "dihydroxyacetone phosphate",
+     "ubiquinol"
+    ],
+    "representative_genes": [
+     "GUT2 (Saccharomyces cerevisiae)",
+     "gut2 (Schizosaccharomyces pombe)"
+    ],
+    "substrates": [
+     "sn-glycerol 3-phosphate",
+     "ubiquinone"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "GO:0008888",
+    "function_label": "glycerol dehydrogenase (NAD+) activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "glda_glycerol_dehydrogenase_activity"
+      },
+      {
+       "element": "akr_glycerol_dehydrogenase_activity"
+      }
+     ]
+    },
+    "gpr_rule_text": "(glda_glycerol_dehydrogenase_activity | akr_glycerol_dehydrogenase_activity)",
+    "id": "glycerol_dehydrogenase_step",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "Glycerol dehydrogenase",
+    "location_id": "GO:0005829",
+    "location_label": "cytosol",
+    "positive_modulators": [],
+    "products": [
+     "dihydroxyacetone",
+     "NADH",
+     "NADPH"
+    ],
+    "representative_genes": [
+     "gld1 (Schizosaccharomyces pombe)",
+     "GldA (Escherichia coli K-12)",
+     "GCY1 (Saccharomyces cerevisiae)"
+    ],
+    "substrates": [
+     "glycerol",
+     "NAD+",
+     "NADP+"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "glycerol_dehydrogenase_step"
+    ],
+    "function_id": "GO:0004371",
+    "function_label": "glycerone kinase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "dihydroxyacetone_kinase_activity"
+    },
+    "gpr_rule_text": "dihydroxyacetone_kinase_activity",
+    "id": "dihydroxyacetone_kinase_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "Dihydroxyacetone kinase",
+    "location_id": "GO:0005829",
+    "location_label": "cytosol",
+    "positive_modulators": [],
+    "products": [
+     "dihydroxyacetone phosphate",
+     "ADP"
+    ],
+    "representative_genes": [
+     "DAK1 (Saccharomyces cerevisiae)",
+     "DAK2 (Saccharomyces cerevisiae)",
+     "dak1 (Schizosaccharomyces pombe)",
+     "dak2 (Schizosaccharomyces pombe)"
+    ],
+    "substrates": [
+     "dihydroxyacetone",
+     "ATP"
+    ],
+    "upper_bound": 100.0
+   }
+  ],
+  "terminal_reactions": [
+   "g3p_phosphatase_step",
+   "g3p_quinone_dehydrogenase_step",
+   "dihydroxyacetone_kinase_step"
+  ],
+  "transitions": [
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "sn-Glycerol 3-phosphate produced by the dehydrogenase is the phosphatase substrate.",
+    "flow_inputs": [
+     "g3p_nad_dehydrogenase_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "sn-glycerol 3-phosphate"
+    ],
+    "source": "g3p_nad_dehydrogenase_step",
+    "target": "g3p_phosphatase_step"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "sn-Glycerol 3-phosphate from glycerol kinase is the dehydrogenase substrate.",
+    "flow_inputs": [
+     "glycerol_kinase_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "sn-glycerol 3-phosphate"
+    ],
+    "source": "glycerol_kinase_step",
+    "target": "g3p_quinone_dehydrogenase_step"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "Dihydroxyacetone from glycerol dehydrogenase is the DHA kinase substrate.",
+    "flow_inputs": [
+     "glycerol_dehydrogenase_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "dihydroxyacetone"
+    ],
+    "source": "glycerol_dehydrogenase_step",
+    "target": "dihydroxyacetone_kinase_step"
+   }
+  ]
+ },
+ "ordering_connections": [
+  [
+   "g3p_phosphatase_step",
+   "PRECEDES",
+   "glycerol_utilisation"
+  ]
+ ],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 0.5,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "akr_glycerol_dehydrogenase_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 2.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "akr_glycerol_dehydrogenase_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 0.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "akr_glycerol_dehydrogenase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 0.5,
+    "dihydroxyacetone_kinase_step": 0.5,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 50.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "dihydroxyacetone_kinase_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 2.0,
+    "dihydroxyacetone_kinase_step": 2.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 200.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "dihydroxyacetone_kinase_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": false,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 0.0,
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "dihydroxyacetone_kinase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 0.5,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 50.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "dihydroxyacetone_kinase_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 2.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 200.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "dihydroxyacetone_kinase_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": false,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "dihydroxyacetone_kinase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 0.5,
+    "g3p_nad_dehydrogenase_step": 0.5,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 50.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 50.0,
+    "g3p_phosphatase_step": 50.0,
+    "g3p_quinone_dehydrogenase_step": 50.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 50.0
+   },
+   "settings": {
+    "g3p_nad_dehydrogenase_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 2.0,
+    "g3p_nad_dehydrogenase_step": 2.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 200.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_nad_dehydrogenase_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": false,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "settings": {
+    "g3p_nad_dehydrogenase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 0.5,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 50.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 50.0,
+    "g3p_phosphatase_step": 50.0,
+    "g3p_quinone_dehydrogenase_step": 50.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 50.0
+   },
+   "settings": {
+    "g3p_nad_dehydrogenase_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 2.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 200.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_nad_dehydrogenase_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": false,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "settings": {
+    "g3p_nad_dehydrogenase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 0.5,
+    "g3p_phosphatase_step": 0.5,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 50.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 50.0,
+    "g3p_phosphatase_step": 50.0,
+    "g3p_quinone_dehydrogenase_step": 50.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 50.0
+   },
+   "settings": {
+    "g3p_phosphatase_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 2.0,
+    "g3p_phosphatase_step": 2.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 200.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_phosphatase_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": false,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "settings": {
+    "g3p_phosphatase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 0.5,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 50.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 50.0,
+    "g3p_phosphatase_step": 50.0,
+    "g3p_quinone_dehydrogenase_step": 50.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 50.0
+   },
+   "settings": {
+    "g3p_phosphatase_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 2.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 200.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_phosphatase_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": false,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "settings": {
+    "g3p_phosphatase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 0.5,
+    "g3p_quinone_dehydrogenase_step": 0.5,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 50.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_quinone_dehydrogenase_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 2.0,
+    "g3p_quinone_dehydrogenase_step": 2.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 200.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_quinone_dehydrogenase_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": false,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_quinone_dehydrogenase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 0.5,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 50.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_quinone_dehydrogenase_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 2.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 200.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_quinone_dehydrogenase_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": false,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "g3p_quinone_dehydrogenase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 0.5,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glda_glycerol_dehydrogenase_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 2.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glda_glycerol_dehydrogenase_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 0.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glda_glycerol_dehydrogenase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 0.5,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 50.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_dehydrogenase_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 2.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 200.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_dehydrogenase_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": false,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_dehydrogenase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 0.5,
+    "glycerol_kinase_step": 0.5
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 50.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_kinase_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 2.0,
+    "glycerol_kinase_step": 2.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 200.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_kinase_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": false
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_kinase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 0.5
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 50.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_kinase_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 2.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 200.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_kinase_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": false
+   },
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "settings": {
+    "glycerol_kinase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": false,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 0.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "id": "budding_yeast_g3p_dominant",
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "model": "glycerol_metabolism_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "g3p_nad_dehydrogenase_step": false,
+    "glda_glycerol_dehydrogenase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": false,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": false,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": true
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 1.0
+   },
+   "id": "gut2_knockout_rerouting",
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "model": "glycerol_metabolism_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "g3p_nad_dehydrogenase_step": false,
+    "g3p_quinone_dehydrogenase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": false,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": true,
+    "glycerol_kinase_step": false
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 0.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 1.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "id": "fission_yeast_dha_route",
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "model": "glycerol_metabolism_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 100.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "akr_glycerol_dehydrogenase_activity": false,
+    "g3p_nad_dehydrogenase_step": false,
+    "glycerol_kinase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": false,
+    "glycerol_kinase_step": false
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 0.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "id": "fission_yeast_gld1_null",
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "model": "glycerol_metabolism_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "akr_glycerol_dehydrogenase_activity": false,
+    "glda_glycerol_dehydrogenase_activity": false,
+    "glycerol_kinase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dihydroxyacetone_kinase_step": true,
+    "g3p_nad_dehydrogenase_step": true,
+    "g3p_phosphatase_step": true,
+    "g3p_quinone_dehydrogenase_step": true,
+    "glycerol_dehydrogenase_step": false,
+    "glycerol_kinase_step": false
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "akr_glycerol_dehydrogenase_activity": 1.0,
+    "dihydroxyacetone_kinase_activity": 1.0,
+    "dihydroxyacetone_kinase_step": 1.0,
+    "g3p_nad_dehydrogenase_activity": 1.0,
+    "g3p_nad_dehydrogenase_step": 1.0,
+    "g3p_phosphatase_activity": 1.0,
+    "g3p_phosphatase_step": 1.0,
+    "g3p_quinone_dehydrogenase_activity": 1.0,
+    "g3p_quinone_dehydrogenase_step": 1.0,
+    "glda_glycerol_dehydrogenase_activity": 1.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_activity": 1.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "id": "osmotic_glycerol_synthesis",
+   "mass_balance_residuals": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 0.0,
+    "g3p_phosphatase_step": 0.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "model": "glycerol_metabolism_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "dihydroxyacetone_kinase_step": 100.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 100.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "reaction_fluxes": {
+    "dihydroxyacetone_kinase_step": 0.0,
+    "g3p_nad_dehydrogenase_step": 100.0,
+    "g3p_phosphatase_step": 100.0,
+    "g3p_quinone_dehydrogenase_step": 0.0,
+    "glycerol_dehydrogenase_step": 0.0,
+    "glycerol_kinase_step": 0.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "glycerol_dehydrogenase_step": false,
+    "glycerol_kinase_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "skipped_connections": [],
+ "structure_problems": []
+}

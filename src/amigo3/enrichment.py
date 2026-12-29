@@ -14,7 +14,9 @@ package (Rust, from monarch-initiative/genesets). MGSA explains the study set wi
 a few active terms, so ancestors and overlapping neighbors of an enriched term are
 explained away; each term gets the posterior probability that it is active. The
 same sets (size bounds, no roots) are modeled, and sets with identical genes in the
-background are merged into one, reported on the most specific term.
+background are merged into one, reported on the most specific term. A single sampling
+chain can settle on one of several explanations that fit about equally well, so
+posteriors are averaged over MGSA_SEEDS and returned with their spread between chains.
 
 For GO-CAM models, a model's set is the loaded genes it references (activity
 enablers and other gene-product participants), as resolved by the build through
@@ -34,12 +36,19 @@ dropping them also shrinks the multiple-testing burden. Annotations to their
 descendants still count. `exclude_review_flagged` drops annotations that an AI gene
 review (ai-gene-review) marked REMOVE or MARK_AS_OVER_ANNOTATED before propagation, so
 a gene only loses a term when no remaining annotation supports it.
+
+An ND annotation ("no biological data available") says that a curator looked and found
+nothing. A gene with no other annotation in the aspect cannot be in any tested set, so it
+is left out of the default GO background, where it would only inflate the enrichment of
+characterized genes. A custom background keeps such genes: they may have been measured.
 """
 
 from __future__ import annotations
 
 import math
-import re
+import os
+import statistics
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Literal
 
@@ -47,6 +56,8 @@ import duckdb
 import genesets
 from pydantic import BaseModel, Field, model_validator
 
+from amigo3.db import has_table
+from amigo3.errors import RequestError
 from amigo3.parse import identifier_variants
 
 ASPECTS = {"P": "biological_process", "F": "molecular_function", "C": "cellular_component"}
@@ -84,6 +95,43 @@ EXCLUSIONS = {
 }
 LOCAL_PREFIXES = ("UniProtKB:", "PomBase:", "WB:")
 MAX_GENES = 20000
+# One MGSA chain per seed. On real gene sets, averaging eight about halves the terms that
+# change sides of the threshold with other seeds, and more chains gain little for their
+# cost; the spread between chains marks most of the terms that still can.
+MGSA_SEEDS = tuple(range(1, 9))
+# Shared by all requests, so concurrent runs queue rather than oversubscribe the CPUs.
+# genesets releases the GIL while sampling, so chains run in parallel.
+MGSA_POOL = ThreadPoolExecutor(max_workers=os.cpu_count() or 1, thread_name_prefix="mgsa")
+
+
+# Which methods can score which kind of set, and which optional parameters each
+# combination honours. Parameters outside this table are rejected, never ignored.
+COMBINATIONS = {
+    "go": ("hypergeometric", "mgsa", "network"),
+    "gocam": ("hypergeometric", "mgsa"),
+    "neighborhood": ("neighborhood",),
+}
+GO_FILTERS = ("aspect", "evidence", "exclude_anti_slim", "exclude_review_flagged")
+NETWORK_PARAMETERS = ("network_taxon", "network_permutations", "network_seed", "network_alternative")
+OPTIONAL_PARAMETERS = (*GO_FILTERS, *NETWORK_PARAMETERS, "mgsa_samples_per_term")
+COMMON_PARAMETERS = ("species", "target", "method", "min_term_size", "max_term_size", "max_results")
+
+
+def applicable_parameters(target: str, method: str) -> tuple[str, ...]:
+    """Optional request parameters that a target and method actually use.
+
+    >>> applicable_parameters("go", "mgsa")
+    ('aspect', 'evidence', 'exclude_anti_slim', 'exclude_review_flagged', 'mgsa_samples_per_term')
+    >>> applicable_parameters("gocam", "hypergeometric")
+    ()
+    >>> applicable_parameters("neighborhood", "neighborhood")
+    ('network_taxon', 'network_permutations', 'network_seed', 'network_alternative')
+    """
+    return (
+        *(GO_FILTERS if target == "go" else ()),
+        *(NETWORK_PARAMETERS if method in {"network", "neighborhood"} else ()),
+        *(("mgsa_samples_per_term",) if method == "mgsa" else ()),
+    )
 
 
 class EnrichmentRequest(BaseModel):
@@ -107,26 +155,38 @@ class EnrichmentRequest(BaseModel):
     view: str | None = None
 
     @model_validator(mode="after")
-    def neighborhood_target(self):
-        if self.method == "neighborhood":
-            if self.target == "gocam":
-                raise ValueError(
-                    "Neighborhood analysis tests topology-derived communities, not GO-CAM models"
-                )
+    def only_applicable_parameters(self):
+        # Neighborhood analysis has one target, so it is the default for that method.
+        if self.method == "neighborhood" and "target" not in self.model_fields_set:
             self.target = "neighborhood"
-            # These controls describe GO membership tests. Neighborhood context
-            # always uses BP/all evidence and cannot change the topology test.
-            self.aspect = "P"
-            self.evidence = "all"
-            self.exclude_anti_slim = False
-            self.exclude_review_flagged = False
-        elif self.target == "neighborhood":
-            raise ValueError("Network neighborhoods require method='neighborhood'")
+        if self.method not in COMBINATIONS[self.target]:
+            raise ValueError(
+                f"{TARGETS[self.target]} cannot be tested with method={self.method!r}; choose method "
+                + " or ".join(repr(m) for m in COMBINATIONS[self.target])
+            )
+        used = applicable_parameters(self.target, self.method)
+        unused = [k for k in OPTIONAL_PARAMETERS if k in self.model_fields_set and k not in used]
+        if unused:
+            raise ValueError(
+                f"{', '.join(unused)} {'does' if len(unused) == 1 else 'do'} not apply to "
+                f"{TARGETS[self.target]} with method={self.method!r}; omit "
+                + ("it" if len(unused) == 1 else "them")
+            )
         return self
 
 
-def split_genes(text: str) -> list[str]:
-    return [t for t in re.split(r"[\s,;]+", text) if t]
+def reported_parameters(request: EnrichmentRequest) -> dict:
+    """The parameters an analysis used, with labels; inapplicable ones are absent."""
+    parameters = request.model_dump(
+        include={*COMMON_PARAMETERS, *applicable_parameters(request.target, request.method)}
+    )
+    parameters["target_label"] = TARGETS[request.target]
+    parameters["method_label"] = METHODS[request.method]
+    if request.target == "go":
+        parameters["aspect_label"] = ASPECTS[request.aspect]
+        parameters["evidence_label"] = EVIDENCE[request.evidence]
+        parameters["exclusions"] = [EXCLUSIONS[k]["label"] for k in EXCLUSIONS if getattr(request, k)]
+    return parameters
 
 
 def hypergeometric_sf(k: int, population: int, successes: int, draws: int) -> float:
@@ -161,11 +221,15 @@ def benjamini_hochberg(p_values: list[float], tests: int) -> list[float]:
     return adjusted
 
 
-def resolve_genes(db, species: str, tokens: list[str]) -> dict:
+def resolve_genes(db, species: str, tokens: list[str], collapse_aliases: bool = False) -> dict:
     """Map user input to gene records: identifiers first, then symbols, then synonyms.
 
     Symbols are user-facing labels here, never integration keys. A token matching
     several records at the same level is reported as ambiguous and left out.
+    Identifiers match exactly first; an input that matches nothing else may match an
+    identifier that differs only in letter case, again only if that is unambiguous.
+    With `collapse_aliases`, later inputs naming an already matched gene are
+    reported as duplicates, so each gene is a single study or background member.
     """
     unique, duplicates = [], []
     seen = set()
@@ -186,24 +250,28 @@ def resolve_genes(db, species: str, tokens: list[str]) -> dict:
         candidates[token] = variants
     all_ids = sorted({v for vs in candidates.values() for v in vs})
     upper = sorted({t.upper() for t in unique})
+    upper_ids = sorted({v.upper() for v in all_ids})
     rows = db.execute(
         """SELECT id, symbol, identifiers, list_transform(synonyms, x -> upper(x)) AS synonyms
         FROM genes WHERE species=? AND (
-          id IN (SELECT unnest(?::VARCHAR[])) OR list_has_any(identifiers, ?::VARCHAR[])
+          upper(id) IN (SELECT unnest(?::VARCHAR[]))
+          OR list_has_any(list_transform(identifiers, x -> upper(x)), ?::VARCHAR[])
           OR upper(symbol) IN (SELECT unnest(?::VARCHAR[]))
           OR list_has_any(list_transform(synonyms, x -> upper(x)), ?::VARCHAR[]))""",
-        [species, all_ids, all_ids, upper, upper],
+        [species, upper_ids, upper_ids, upper, upper],
     ).fetchall()
-    by_id, by_symbol, by_synonym = {}, {}, {}
+    by_id, by_folded_id, by_symbol, by_synonym = {}, {}, {}, {}
     symbols = {}
     for gene_id, symbol, identifiers, synonyms in rows:
         symbols[gene_id] = symbol
         for value in {gene_id, *identifiers}:
             by_id.setdefault(value, set()).add(gene_id)
+            by_folded_id.setdefault(value.upper(), set()).add(gene_id)
         by_symbol.setdefault((symbol or "").upper(), set()).add(gene_id)
         for synonym in synonyms:
             by_synonym.setdefault(synonym, set()).add(gene_id)
     matched, unresolved, ambiguous = [], [], []
+    matched_ids = set()
     for token in unique:
         found, how = set(), ""
         for value in candidates[token]:
@@ -214,6 +282,10 @@ def resolve_genes(db, species: str, tokens: list[str]) -> dict:
             found, how = by_symbol[token.upper()], "symbol"
         elif token.upper() in by_synonym:
             found, how = by_synonym[token.upper()], "synonym"
+        else:  # Last, so that exact identifiers and names always win over a case variant.
+            for value in candidates[token]:
+                found |= by_folded_id.get(value.upper(), set())
+            how = "identifier"
         if not found:
             unresolved.append(token)
         elif len(found) > 1:
@@ -226,6 +298,10 @@ def resolve_genes(db, species: str, tokens: list[str]) -> dict:
             )
         else:
             gene_id = next(iter(found))
+            if collapse_aliases and gene_id in matched_ids:
+                duplicates.append(token)
+                continue
+            matched_ids.add(gene_id)
             matched.append({"input": token, "id": gene_id, "symbol": symbols[gene_id], "match": how})
     return {"matched": matched, "unresolved": unresolved, "ambiguous": ambiguous, "duplicates": duplicates}
 
@@ -240,12 +316,35 @@ def evidence_clause(evidence: str) -> tuple[str, list]:
     return "", []
 
 
+def positive_annotations(db, request: EnrichmentRequest) -> tuple[str, list]:
+    """The GO annotations a request uses, as a FROM ... WHERE clause and its values."""
+    evidence, values = evidence_clause(request.evidence)
+    if request.exclude_review_flagged:
+        if "review_actions" not in {r[0] for r in db.execute("DESCRIBE annotations").fetchall()}:
+            raise RequestError("This build has no annotation reviews; rebuild with --repository")
+        evidence += " AND NOT list_has_any(review_actions, ?::VARCHAR[])"
+        values.append(list(FLAGGED_REVIEW_ACTIONS))
+    return f"FROM annotations WHERE species=? AND aspect=? AND NOT negation {evidence}", [
+        request.species,
+        request.aspect,
+        *values,
+    ]
+
+
+def no_data_genes(db, request: EnrichmentRequest) -> set[str]:
+    """Genes whose only annotations in the aspect are ND: curated as having no biological data."""
+    if request.target != "go":
+        return set()
+    source, values = positive_annotations(db, request)
+    rows = db.execute(f"SELECT gene_id {source} GROUP BY gene_id HAVING bool_and(evidence_code='ND')", values)
+    return {r[0] for r in rows.fetchall()}
+
+
 def gene_sets(db, request: EnrichmentRequest) -> str:
     """Create temp table gene_terms(gene_id, term); return a SQL source of id/label/status."""
     if request.target == "gocam":
-        tables = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
-        if "gocams" not in tables:
-            raise ValueError("This build has no GO-CAM models; rebuild with --repository")
+        if not has_table(db, "gocams"):
+            raise RequestError("This build has no GO-CAM models; rebuild with --repository")
         db.execute(
             """CREATE TEMP TABLE gene_terms AS
             SELECT DISTINCT m.gene_id, m.term
@@ -254,30 +353,24 @@ def gene_sets(db, request: EnrichmentRequest) -> str:
             [request.species],
         )
         return "SELECT id, label, status FROM gocams"
-    evidence, values = evidence_clause(request.evidence)
-    if request.exclude_review_flagged:
-        if "review_actions" not in {r[0] for r in db.execute("DESCRIBE annotations").fetchall()}:
-            raise ValueError("This build has no annotation reviews; rebuild with --repository")
-        evidence += " AND NOT list_has_any(review_actions, ?::VARCHAR[])"
-        values.append(list(FLAGGED_REVIEW_ACTIONS))
-    # Positive annotations, propagated within the selected aspect; one row per gene/term.
+    source, values = positive_annotations(db, request)
+    # Propagated within the selected aspect; one row per gene/term.
     db.execute(
         f"""CREATE TEMP TABLE gene_terms AS
         SELECT DISTINCT c.gene_id, c.term
-        FROM (SELECT gene_id, unnest(isa_partof_closure) AS term FROM annotations
-              WHERE species=? AND aspect=? AND NOT negation {evidence}) c
+        FROM (SELECT gene_id, unnest(isa_partof_closure) AS term {source}) c
         JOIN terms t ON t.id=c.term AND t.aspect=?""",
-        [request.species, request.aspect, *values, request.aspect],
+        [*values, request.aspect],
     )
     return "SELECT id, label, '' AS status FROM terms"
 
 
 def excluded_sets(db, request: EnrichmentRequest) -> list[str]:
     """Set IDs never tested: GO roots, plus anti-slim terms when requested."""
-    if request.target != "go" or not request.exclude_anti_slim:
+    if not request.exclude_anti_slim:
         return list(ROOTS)
     if "subsets" not in {r[0] for r in db.execute("DESCRIBE terms").fetchall()}:
-        raise ValueError("This build has no term subsets; rebuild to exclude anti-slim terms")
+        raise RequestError("This build has no term subsets; rebuild to exclude anti-slim terms")
     anti_slim = db.execute(
         "SELECT id FROM terms WHERE list_has_any(subsets, ?::VARCHAR[])", [list(ANTI_SLIM_SUBSETS)]
     ).fetchall()
@@ -301,7 +394,7 @@ def term_closure(db, ids: list[str]) -> list[tuple[str, str]] | None:
 def mgsa_terms(
     db, request: EnrichmentRequest, terms: list[dict], study: list[str]
 ) -> tuple[list[dict], dict]:
-    """Score `terms` jointly with MGSA; equivalent sets collapse onto one row."""
+    """Score `terms` jointly with MGSA, averaged over chains; equivalent sets collapse onto one row."""
     ids = [t["id"] for t in terms]
     pairs = db.execute(
         """SELECT g.gene_id, g.term FROM gene_terms g JOIN universe u USING (gene_id)
@@ -310,22 +403,43 @@ def mgsa_terms(
     ).fetchall()
     universe = [r[0] for r in db.execute("SELECT gene_id FROM universe").fetchall()]
     closure = term_closure(db, ids) if request.target == "go" else None
-    fit = genesets.mgsa(
-        pairs, study, background=universe, closure=closure, samples_per_term=request.mgsa_samples_per_term
-    )
+
+    def chain(seed: int) -> dict:
+        return genesets.mgsa(
+            pairs,
+            study,
+            background=universe,
+            closure=closure,
+            samples_per_term=request.mgsa_samples_per_term,
+            seed=seed,
+        )
+
+    fits = list(MGSA_POOL.map(chain, MGSA_SEEDS))
+    posteriors = [{row["id"]: row["posterior"] for row in fit["terms"]} for fit in fits]
     by_id = {t["id"]: t for t in terms}
     scored = []
-    for row in fit["terms"]:
-        term = by_id[row["id"]]
-        term["posterior"] = row["posterior"]
+    for row in fits[0]["terms"]:  # Equivalent sets are merged before sampling, alike in every chain.
+        term, values = by_id[row["id"]], [found[row["id"]] for found in posteriors]
+        term["posterior"] = statistics.fmean(values)
+        term["posterior_sd"] = statistics.stdev(values)
+        term["posterior_min"], term["posterior_max"] = min(values), max(values)
         term["equivalents"] = [{"id": e, "label": by_id[e]["label"]} for e in row["equivalent_ids"]]
         scored.append(term)
-    return scored, fit["stats"]
+    scored.sort(key=lambda t: (-t["posterior"], t["p_value"], t["id"]))
+    stats = [fit["stats"] for fit in fits]
+    return scored, {
+        **{k: statistics.fmean(s[k] for s in stats) for k in stats[0]},
+        "modeled_terms": stats[0]["modeled_terms"],
+        "samples": sum(s["samples"] for s in stats),
+        "burn": sum(s["burn"] for s in stats),
+        "chains": len(fits),
+        "seeds": list(MGSA_SEEDS),
+    }
 
 
 def enrich(path: Path, request: EnrichmentRequest, build_id: str | None = None) -> dict:
     if request.min_term_size > request.max_term_size:
-        raise ValueError("min_term_size must not exceed max_term_size")
+        raise RequestError("min_term_size must not exceed max_term_size")
     if request.method in {"network", "neighborhood"}:
         from amigo3.network_enrichment import enrich_network
 
@@ -333,24 +447,31 @@ def enrich(path: Path, request: EnrichmentRequest, build_id: str | None = None) 
     with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
         species = [r[0] for r in db.execute("SELECT DISTINCT species FROM genes ORDER BY 1").fetchall()]
         if request.species not in species:
-            raise ValueError(f"Species {request.species!r} is not loaded; choose one of {', '.join(species)}")
-        study = resolve_genes(db, request.species, request.genes)
-        background = resolve_genes(db, request.species, request.background) if request.background else None
+            raise RequestError(
+                f"Species {request.species!r} is not loaded; choose one of {', '.join(species)}"
+            )
+        study = resolve_genes(db, request.species, request.genes, collapse_aliases=True)
+        background = (
+            resolve_genes(db, request.species, request.background, collapse_aliases=True)
+            if request.background is not None
+            else None
+        )
         labels = gene_sets(db, request)
         excluded = excluded_sets(db, request)
         annotated = {r[0] for r in db.execute("SELECT DISTINCT gene_id FROM gene_terms").fetchall()}
+        no_data = set() if background is not None else annotated & no_data_genes(db, request)
         if background is not None:
             supplied = {g["id"] for g in background["matched"]}
             universe = supplied & annotated
             background["without_annotations"] = sorted(supplied - annotated)
         else:
-            universe = annotated
+            universe = annotated - no_data
         study_ids = {g["id"] for g in study["matched"]}
         outside = sorted(study_ids - universe)
         study_ids &= universe
         population, draws = len(universe), len(study_ids)
         terms = []
-        tests = 0
+        tests = with_study_genes = 0
         mgsa_stats = None
         if draws:
             db.execute(
@@ -359,22 +480,24 @@ def enrich(path: Path, request: EnrichmentRequest, build_id: str | None = None) 
             db.execute(
                 "CREATE TEMP TABLE study AS SELECT unnest(?::VARCHAR[]) AS gene_id", [sorted(study_ids)]
             )
-            counts = db.execute(
-                f"""WITH sized AS (
+            db.execute(
+                """CREATE TEMP TABLE sized AS
                   SELECT g.term, count(*) AS term_size,
                     list_sort(list(g.gene_id) FILTER (WHERE s.gene_id IS NOT NULL)) AS genes
                   FROM gene_terms g JOIN universe u USING (gene_id)
                   LEFT JOIN study s USING (gene_id)
                   WHERE g.term NOT IN (SELECT unnest(?::VARCHAR[]))
-                  GROUP BY g.term HAVING count(*) BETWEEN ? AND ?)
-                SELECT s.term, coalesce(nullif(t.label, ''), s.term), t.status, s.term_size, s.genes,
-                  (SELECT count(*) FROM sized) AS tests
-                FROM sized s LEFT JOIN ({labels}) t ON t.id=s.term WHERE len(s.genes) > 0""",
+                  GROUP BY g.term HAVING count(*) BETWEEN ? AND ?""",
                 [excluded, request.min_term_size, request.max_term_size],
+            )
+            # Every set within the bounds is a test, whether or not it holds a study gene.
+            tests = db.execute("SELECT count(*) FROM sized").fetchone()[0]
+            counts = db.execute(
+                f"""SELECT s.term, coalesce(nullif(t.label, ''), s.term), t.status, s.term_size, s.genes
+                FROM sized s LEFT JOIN ({labels}) t ON t.id=s.term WHERE len(s.genes) > 0"""
             ).fetchall()
-            tests = counts[0][5] if counts else 0
             symbols = {g["id"]: g["symbol"] for g in study["matched"]}
-            for term, label, status, size, genes, _ in counts:
+            for term, label, status, size, genes in counts:
                 k = len(genes)
                 terms.append(
                     {
@@ -394,41 +517,27 @@ def enrich(path: Path, request: EnrichmentRequest, build_id: str | None = None) 
                 term["fdr"] = adjusted
                 term["bonferroni"] = min(1.0, term["p_value"] * tests)
             terms.sort(key=lambda t: (t["p_value"], -t["fold_enrichment"], t["id"]))
+            with_study_genes = len(terms)  # Before MGSA merges sets with identical genes.
             if request.method == "mgsa" and terms:
                 terms, mgsa_stats = mgsa_terms(db, request, terms, sorted(study_ids))
     return {
         "build_id": build_id,
         "parameters": {
-            **request.model_dump(
-                exclude={
-                    "genes",
-                    "background",
-                    "view",
-                    "network_taxon",
-                    "network_alternative",
-                    "network_permutations",
-                    "network_seed",
-                }
-            ),
-            "target_label": TARGETS[request.target],
-            "aspect_label": ASPECTS[request.aspect],
-            "evidence_label": EVIDENCE[request.evidence],
+            **reported_parameters(request),
             "background": "custom"
             if background is not None
             else "annotated genes in species"
+            + (f", without {len(no_data):,} known only as having no data (ND)" if no_data else "")
             if request.target == "go"
             else "genes in any GO-CAM model in species",
-            "method_label": METHODS[request.method],
             "test": "Bayesian model-based gene set analysis (MGSA): posterior probability that each set is "
-            "active, with term, false-positive and false-negative rates integrated out under uniform priors"
+            "active, with term, false-positive and false-negative rates integrated out under uniform priors, "
+            f"averaged over {len(MGSA_SEEDS)} independent sampling chains"
             if request.method == "mgsa"
             else "one-sided hypergeometric (over-representation)",
             "sets": "reflexive is_a/part_of; NOT annotations excluded; root terms excluded"
             if request.target == "go"
-            else "genes referenced by each model (any participant role); aspect and evidence do not apply",
-            "exclusions": [
-                EXCLUSIONS[k]["label"] for k in EXCLUSIONS if request.target == "go" and getattr(request, k)
-            ],
+            else "genes referenced by each model (any participant role)",
             "correction": "Benjamini-Hochberg and Bonferroni over all sets within the size bounds"
             + (
                 "; MGSA posteriors need no correction, FDR is shown for comparison"
@@ -440,8 +549,9 @@ def enrich(path: Path, request: EnrichmentRequest, build_id: str | None = None) 
             "input": len(request.genes),
             "study": draws,
             "population": population,
+            "no_data_genes": len(no_data),
             "tests": tests,
-            "terms_with_study_genes": len(terms),
+            "terms_with_study_genes": with_study_genes,
         },
         "mgsa": mgsa_stats,
         "study": {**study, "outside_background": outside},

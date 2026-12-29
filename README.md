@@ -6,11 +6,22 @@ GO-CAM models, modules, PANTHER families, research reports, and projects.
 Chemical pages include expandable 2D structure figures. GO differentiation terms link
 to local Cell Ontology pages with exact-target and subtype browsing.
 
-GO term overviews also show [structured reactions](docs/reactions.md) from pinned
-Rhea data. Reactions are owned by GO terms, share normalized chemical records,
-and expose searchable participant rows with stoichiometry and side constraints.
-Nine species are loaded: human, fission yeast, C. elegans, fruit fly, Arabidopsis, poplar,
-Dictyostelium, Neurospora and P. putida KT2440 ([species](docs/species.md)). GAF and GPI are input adapters;
+The **Reactions, chemicals & cell types** search tab holds every approved, undirected [Rhea reaction](docs/reactions.md)
+from pinned data, whether or not a GO term refers to it. GO terms are associated
+with reactions rather than owning them, and their overviews show the associated
+equations. Reactions share normalized chemical records and expose searchable
+participant rows with stoichiometry and side constraints. Reaction pages also list
+neighboring reactions, computed by hopping over non-currency chemicals, and borrow
+annotations, classification and pathways from their associated GO terms.
+
+GO-plus logical definitions are classified by [pattern classes](docs/patterns.md) declared
+in the LinkML schema (biosynthesis, transport, binding, cell differentiation, regulation,
+reaction and catalytic activity, and others). Term pages show their own definition as a sentence;
+chemical and cell type pages list every GO term about them, by class, exactly or
+including subtypes. Each class has a composable [glyph](docs/patterns.md#glyphs) (frame, mark, badge
+and SBGN-style regulation wrappers) declared in the schema.
+29 organisms are configured, from human, mouse and model eukaryotes to P. falciparum 3D7,
+bacteria and bacteriophages ([species](docs/species.md)). GAF and GPI are input adapters;
 DuckDB integrates the data, Parquet is the publication boundary, and Solr serves
 search and facets through a generic collection API.
 
@@ -25,6 +36,8 @@ search and facets through a generic collection API.
 | ![Enriched GO terms for an example gene set](docs/images/enrichment.png) **Enrichment** against GO terms, MGSA or GO-CAMs. | ![Enriched GO-CAM network neighborhoods](docs/images/enrichment-graphs.png) **Network enrichment** finds connected GO-CAM neighborhoods. |
 | ![A GO-CAM pathway](docs/images/gocam.png) **GO-CAMs** as interactive pathways. | ![All GO-CAMs as one megamodel network](docs/images/megamodels.png) **Megamodels** connect every GO-CAM through shared activities. |
 | ![A module's steps and alternatives](docs/images/module.png) **Modules** describe pathways as steps and alternatives. | ![Species satisfiability for a module](docs/images/satisfiability.png) **Gap filling** checks which steps a species' genome satisfies. |
+| ![Reactions, chemicals and cell types share one search tab](docs/images/search-entities.png) **Reactions, chemicals and cell types** share a search tab; reactions cover all of Rhea, with or without a GO term. | ![One reaction associated with two GO terms in opposite directions](docs/images/reaction-go-terms.png) **Reaction pages** list associated GO terms; direction belongs to each association. |
+| ![A regulation term's definition, nesting the regulated term's own pattern](docs/images/pattern-regulation.png) **[GO term patterns](docs/patterns.md)** show a term's logical definition, classified by LinkML pattern classes. | ![Neighboring reactions through non-currency chemicals](docs/images/reaction-neighbors.png) **Neighboring reactions** hop over shared chemicals, with currency chemicals as switchable chips. |
 | ![Collection dashboard](docs/images/dashboard.png) **Dashboards** summarize any selection. | ![Search across collections](docs/images/search.png) **One search** spans genes, annotations, terms, reactions, chemicals, GO-CAMs and modules. |
 
 Video tours on YouTube ([playlist](https://www.youtube.com/playlist?list=PLI7hQmFd-HlE)):
@@ -37,17 +50,25 @@ Video tours on YouTube ([playlist](https://www.youtube.com/playlist?list=PLI7hQm
 - [Modules and gap filling](https://youtu.be/we3Jkw8AT8A)
 
 Regenerate the screenshots and recordings with `just showcase` against a running server.
+For a smaller, reproducible build to take them from, `just demo /path/to/ai-gene-review` fetches and
+builds [config/demo.yaml](config/demo.yaml) (human, fission yeast and *E. coli*, all of Rhea, GO-plus, CL,
+PANTHER, and the GO-CAMs, modules and reviews in the checkout) into `data-demo/`; `just demo-serve` serves it.
+
+The app's **Help** (`/help`) renders this README and the [docs](docs/README.md), with record
+identifiers linked to their live pages. [Featured examples](docs/exemplars.yaml) names good
+records to demonstrate each feature: the search page offers them under **Try**, help pages
+list the ones they explain, and a featured record's page says what to look at. Each is
+checked against the build being served.
 
 ## Run
 
 For a private EC2 deployment with Terraform, GitHub allowlists and centrally built
 DuckDB/Solr releases, see [AWS deployment](docs/deployment.md). Hosted agent chat is
 disabled in that deployment.
+For a repeatable laptop-to-EC2 workflow, see [Deploy from a laptop](docs/deployment-laptop.md)
+and the `just aws` helper; personal settings and Terraform state stay outside Git.
 
 Requires `uv` and either Docker or Java 17+ for the pinned Solr 9.9.0 runtime.
-`uv sync` also builds the `genesets` package (MGSA enrichment) from a pinned
-git commit, which needs a Rust toolchain ([rustup](https://rustup.rs)) until
-prebuilt wheels are published to PyPI.
 
 ```bash
 uv sync
@@ -65,6 +86,10 @@ uv run amigo3 serve
 Open **http://127.0.0.1:8030**. API documentation: **http://127.0.0.1:8030/docs**.
 Solr is bound to localhost on port 8987. API and browser use localhost port 8030.
 `just` provides shortcuts for these commands.
+
+`fetch` also downloads one PANTHER release (families, gene trees and ortholog calls)
+as versioned bulk files; it takes under a minute and keeps about 210 MB for all
+species ([details](docs/panther.md)).
 
 To include AIGR reviews, GO-CAMs, modules and cached PANTHER families:
 
@@ -96,6 +121,11 @@ range sliders over structural measures (for example, the longest causal path, th
 branch points, or the number of distinct realizations), with histograms and a joint heatmap on the Dashboard.
 Term Metadata lists linked GO subsets/slims. Enrichment starts with Human when available;
 explicit species in shared links and subsequent selections take precedence.
+
+Annotations are checked against [GO rules](docs/go-rules.md) at build time. Failures are
+labelled, never filtered: annotation rows carry *Fails GORULE:…* badges, the Annotations
+facets and Dashboard group them by rule and fail mode, and the **GO rules** collection
+gives each go-site rule a page with its violations, contributors and check.
 
 The [GO-CAM megamodel network](docs/megamodels.md) at `/megamodels` displays every
 GO-CAM by default, with collection filters and configurable connections through
@@ -154,7 +184,7 @@ hidden. Selections are shared across multiple parent paths.
 
 Detail pages keep available descriptions in expandable headers and show counts on
 collection tabs. Terms open on **Overview**, GO-CAMs on **Pathway**, modules on
-**Structure**, families on **Members**, and rules/mappings on their assertion or
+**Structure**, families on **Tree** (or **Members** without a tree), and rules/mappings on their assertion or
 conditions. Related **Pathways** (GO-CAMs/modules) and **Evolution** (families) have
 separate tabs, alongside reports, projects, or rules where present. Empty optional
 related, family review/subfamily/PAINT, and module evidence tabs are omitted.
@@ -172,13 +202,44 @@ bookmarkable pages at `/gocams/{id}`, `/modules/{id}` and `/families/{id}`:
   Pan, zoom, drag nodes, change flow direction or export a PNG. Selection shows
   neighboring activities and exact relationship evidence inline. A keyboard selector
   and the complete activity/edge tables provide alternatives to canvas interaction.
+  Repeated assertions with the same source, predicate and target share one arrow;
+  their evidence remains available in the inspector. Dashed grey arrows connect
+  producers and consumers of the same molecule instance using gocam-py's implicit
+  causal-chain rules. Chemical labels and both supporting associations appear in
+  the inspector. **Show inferred edges** is on by default and applies to both views.
+  An asserted connection takes precedence over an inferred arrow between the same
+  activities, while retaining the molecular support in its inspector.
+  Metrics and display use the same server-side projection (metrics count activity
+  pairs, while display preserves different predicates between a pair). Legacy
+  records with repeated activity IDs remain separate cards; ambiguous asserted
+  targets are reported rather than guessed.
   Participants, causal predicates, evidence and repository reviews remain available;
   enabled-by participants remain distinct from input/output molecules.
+  An experimental [spatial scene](docs/spatial-scenes.md) automatically matches configured
+  causal motifs using function/location ontology ancestry. Matched signaling models
+  use a membrane scaffold; other models use occupied compartment panels. The current
+  drawing budget is 24 activities and 96 connections. Unrecorded locations remain
+  unresolved, and the inspector shows the supporting rules and ontology paths.
+  Spatial scenes can compare template lanes with declarative Z3 placement; the
+  solver explains its constraints and preference scores while retaining biological assignments.
+  Location placement can follow typed ontology ancestry, with the supporting path
+  shown in the inspector. An explicit scene configuration declares supported regions
+  and labels; unsupported locations remain visible with placement diagnostics.
 - **Modules:** nested parts, annotons, alternative variants, concepts, evidence and
   GO-CAM grounding. Representative proteins illustrate roles, not exhaustive membership.
 - **Families:** official PANTHER names, reviews, subfamilies, searchable cached
   members and PAINT ancestral assertions. Cached inventory counts are distinguished
   from full catalog counts. PAINT rows are not converted into inferred member annotations.
+  A **Tree** tab shows PANTHER's reconciled gene tree, pruned to loaded species, beside
+  each gene's GO annotations. Click a term to see where it was gained or lost at ancestral
+  nodes. Families without repository files get tree-only records. See
+  [PANTHER trees and orthologs](docs/panther.md).
+
+Gene pages have an **Evolution** tab: the PANTHER family and subfamily, relatives
+in the loaded species (PANTHER's ortholog calls, with least diverged orthologs first,
+then paralogs and xenologs from the tree), the gene's annotations side by side with
+its orthologs', and a compact tree. PANTHER node IDs cited by IBA annotations link to
+their place in the family tree.
 
 Gene and term pages link to related records. Repository sources are frozen with
 checksums and can be opened from each detail page. No live repository reads are
@@ -192,6 +253,33 @@ alternative variants), with ranked gap-filling candidates from broader-term
 annotations, PANTHER family membership and pathway-process annotations. Proposals
 can be downloaded as TSV and are never applied. See
 [module satisfiability](docs/satisfiability.md).
+
+### Module dynamics
+
+In the Modules collection, filter by **Dynamics status**, **Curated Boolean
+scenarios**, or **Expected attractor kinds**, and use range facets for Boolean
+variables, inputs, and scenario counts. **Curated dynamics first** sorts by scenario
+availability and count. The **Dynamics** display preset shows these fields and
+links the status directly to the module's Dynamics tab.
+
+These fields are computed at build time using the same Boolean translation as the
+tab. Status is `no_signed_connections` for an empty network, `too_large` above 64
+variables (rules only), `logic_problems` for declared logic that disagrees with the
+wiring, and otherwise `simulable`, in that order of precedence. Logic problems
+still permit simulation with fallback rules. Scenario counts include the curated
+scenarios shown by the tab, including those with reported problems; expected
+attractor kinds are curated expectations, not verified simulation results.
+Rebuild, republish if using Solr, and restart the API to expose these fields.
+
+Modules with signed connections also have a **Dynamics** tab. The module's wiring runs
+as a Boolean network, using the same translation as ai-gene-review `module-to-bnet`.
+Play it, set inputs, and knock out or force on any step or gene to watch the signal
+propagate. Curated scenarios from the module's `executable_models` can be loaded,
+with their expectations checked live, and declared `activation_logic` is honoured.
+Steps are coloured live, and active edges and a timeline show the run. A
+table compares each step's long-run behaviour (stays on, stays off, cycles) with the
+unperturbed module, exactly for up to 18 free steps. Scenarios are kept in the URL.
+See [module dynamics](docs/dynamics.md).
 
 ### Gene set enrichment
 
@@ -224,13 +312,16 @@ component) and an evidence preset (all, exclude IEA, experimental only, or IBA o
 - **GO-CAM models:** a model's set is the loaded genes it references, in any
   participant role (activity enablers, and gene products used as inputs or outputs),
   resolved through the same explicit identifiers as model pages. Membership does not
-  say which role a gene plays. Aspect and evidence presets do not apply. Models in
+  say which role a gene plays. Aspect, evidence and exclusions do not apply. Models in
   every status (production, development, …) are tested; the status is shown with
   each result.
 - **Background:** by default every gene in the species with at least one qualifying
   annotation in the aspect, or, for GO-CAMs, every gene of the species in at least
-  one model. Study genes without one are listed and excluded. A
-  custom background is intersected with the annotated genes.
+  one model. Study genes without one are listed and excluded. Genes whose only
+  annotation in the aspect says "no biological data available" (evidence ND) are left
+  out too: they cannot be in any tested term, and counting them makes every set of
+  characterized genes look more enriched than it is. A custom background is intersected
+  with the annotated genes and keeps such genes, because they may have been measured.
 - **Exclusions (GO only, both off by default):** *Exclude anti-slim terms*
   (`"exclude_anti_slim": true`) does not test terms in the GO do-not-annotate subsets
   (`gocheck_do_not_annotate`, `gocheck_do_not_manually_annotate`), which are too
@@ -250,10 +341,26 @@ component) and an evidence preset (all, exclude IEA, experimental only, or IBA o
   Each set gets a posterior probability of being active; the threshold becomes
   "posterior ≥" (default 0.5) and FDR stays in the TSV for comparison. Sets with
   identical genes in the background are merged and shown on the most specific term
-  ("same genes as …"). The sampler is seeded, so a run is reproducible;
-  `mgsa_samples_per_term` (default 100) trades time for precision. It runs in Rust
-  through the [genesets](https://github.com/monarch-initiative/genesets) Python
-  package; the Ontologizer example lists (969 study genes) take about 3 s on human GO.
+  ("same genes as …"). It runs in Rust through the
+  [genesets](https://github.com/monarch-initiative/genesets) Python package.
+- **MGSA stability:** the posterior is estimated by random sampling, and one sampling
+  chain can settle on one of several sets of terms that explain the genes about
+  equally well. Each result is therefore the average of eight chains with fixed
+  seeds: running the same analysis again gives the same numbers, but terms near the
+  threshold would still change with other seeds. The table marks a term *unstable*,
+  with its lowest and highest chain, when its average is within two standard errors
+  of the threshold. In a check on the bundled interferon gamma set (human BP), the
+  marks caught about five in six of the terms that changed sides between seed sets,
+  so treat posteriors near the threshold with care even when unmarked. The API and
+  TSV give `posterior_sd`, `posterior_min` and `posterior_max` between chains for every
+  term, and `mgsa.chains` their number. `mgsa_samples_per_term` (default 100, up to
+  1,000) sets the length of each chain: longer chains make the average steadier, for
+  proportionally more time.
+- **Only applicable parameters:** the API rejects, with a 422 validation error, any
+  parameter the chosen target and method would not use (for example `aspect` with
+  GO-CAM models, `mgsa_samples_per_term` without MGSA, or `network_seed` outside the
+  network methods), and results report only the parameters that were used.
+  `"method": "neighborhood"` implies `"target": "neighborhood"`.
 
 **Example and searchable gene sets.** The form can be filled from a gene set
 instead of a pasted list. These are study sets *for* GO enrichment, so they must
@@ -308,6 +415,21 @@ Set `AMIGO3_GITHUB_CLIENT_ID`, `AMIGO3_GITHUB_CLIENT_SECRET`, and
 `AMIGO3_AUTH_ORIGIN` to add GitHub sign-in and require it for chat. Public browsing
 stays available. Login sessions live in memory and reset on restart; no database
 is needed. See [login setup](docs/login.md). Chat remains local-only.
+
+### View profiles
+
+Each user chooses what pages show, at run time, from the **View** menu in the
+header. They can pick a preset and turn single features on or off; the choice is
+remembered in their browser, and `?profile=` in a link opens a given view.
+**Standard** (`public`, where new visitors start) hides AI reviews, curation checks
+(rules, GO rules) and predictions; research chat is on. **GO Central**
+(`go_central`) shows everything. Every view is available to everyone. A server can
+optionally change the starting view (`serve --profile`, `AMIGO3_PROFILE`) or set one
+per signed-in account (`AMIGO3_PROFILE_ASSIGNMENTS_FILE`), but cannot restrict
+choice. Views hide things; they never change results or access. Features can also
+preset each search tab's sort, display, facet groups and filters, and links that
+set a value win. `just serve` and `just local` start in GO Central. See
+[view profiles](docs/profiles.md).
 
 ### Agentic research chat
 
@@ -365,6 +487,30 @@ separately. Project pages and files require no live repository access.
 
 The detail API is `/api/projects/{id}`; search uses the generic `projects` collection.
 
+### Proposed taxon constraints
+
+`--repository` also loads two project files: proposed GO taxon constraints
+(`projects/TAXON_PATHWAY_VARIANCE/proposed_taxon_constraints.yaml`) and
+obligate-component signatures
+(`projects/PATHWAY_SATISFIABILITY/taxon_absent_component/signatures.yaml`). A GO term's
+Overview shows those made on the term or an is_a/part_of ancestor, as GO taxon
+constraints propagate: the constraint and its status, evidence quotes, the listed
+annotations it would block (linked to the loaded rows they name), the annotations it
+would wrongly block, and the loaded annotations to the term or a descendant that fall
+in a `never_in` taxon (or outside an `only_in` one). Signatures show the required
+component, PANTHER and InterPro family oracles and the target and control genomes.
+These are proposals, not GO constraints; no annotation is removed or changed. Taxon
+lineages come from the build's UniProt taxonomy, so rows from other taxa are not
+compared. They appear in `/api/terms/{id}` as `taxon_proposals`.
+
+Each proposed constraint is also compared with GO's own constraints on its term and
+that term's ancestors (`go_constraints`, with a `relation` of `duplicate`, `implied`,
+`tightens` or `conflicts`; null when GO-plus does not place both taxa). GO's union taxa,
+such as "Fungi or Bacteria", are compared through their members, so one can overlap
+another taxon in part. The comparison uses the GO-plus constraints loaded for
+GORULE:0000013, not the proposal's own `existing_go_constraint` field, which can be
+stale; that field is still shown when set.
+
 ### Rules & mappings
 
 The **Rules & mappings** tab indexes SSSOM mappings, ARBA/UniRule review records,
@@ -396,7 +542,8 @@ against the loaded catalogs. Report prose is searchable but does not create anno
 
 Markdown sources and available local artifacts are copied into the immutable build.
 Serving needs no access to the original repository. Original bytes, paths and SHA-256
-checksums are retained; missing artifacts are identified on the report page. HTML
+checksums are retained; missing artifacts are identified on the report page. A link
+target that is neither a valid URL nor a possible path is not followed. HTML
 is escaped in the reader; HTML/PDF attachments download separately. Remote images
 are represented by their alt text. The API exposes `/api/reports/{id}` and
 `/api/report-assets/{sha256}` alongside the generic reports collection query.
@@ -467,14 +614,22 @@ uv run amigo3 serve --backend duckdb
 ```
 
 DuckDB is also a reference implementation for testing filter/facet semantics.
-Its text search uses case-insensitive substring tokens; Solr uses analyzed tokens,
-so text-search result sets need not be identical. Exact filters and facets share
-one contract. The default serving backend is Solr.
+Its text search finds any part of a word. Solr ignores punctuation and finds whole words,
+and also the start of a word in a name, symbol, synonym or identifier (`kin`, `P0463`; for
+annotations, in the gene's symbol and ID and the term), so text-search result sets need not
+be identical. Both find an identifier with or without its
+prefix. In the recommended order both put an exact name or ID first, in any case, then
+records with every word as typed, then those that only have words starting with it.
+Exact filters, facets and sort orders share one contract. `tests/test_engine_parity.py`
+compares the two over every collection and field, and lists the known text-search
+differences. The default serving backend is Solr.
 
 ## Pipeline
 
-1. **Fetch:** `config/sources.yaml` lists human, pombe and worm GAF/GPI, KT2440 GOA GAF, HGNC, GO-basic,
-   and the ECO evidence-code mapping. Raw bytes are cached with SHA-256 hashes.
+1. **Fetch:** `config/sources.yaml` selects 22 organisms with GO GAF/GPI, GOA proteome
+   and checked QuickGO exports, alongside HGNC, ontologies and evidence mappings.
+   See [species and review coverage](docs/species.md) for the selected organisms
+   and identifier-matching limitations. Raw bytes are cached with SHA-256 hashes.
    `fetch` reuses intact cached inputs; `fetch --refresh` advances them explicitly.
 2. **Stage:** parse GAF 2.2 and GPI 2.0, retaining source rows and line numbers.
    The published GO Standard Annotation Schema package supplies the GPI reader.
@@ -488,8 +643,9 @@ one contract. The default serving backend is Solr.
 
 All downloads, databases, indexes, and generated reports are git-ignored. Failed
 builds stay in `.building` directories and never replace the current build pointer.
-Old builds and cores are retained; automatic retention/garbage collection is not
-implemented. Full rebuilds are the initial update mechanism.
+`just publish` then prunes: it keeps the current and published builds and the newest
+two, and deletes older builds with their Solr cores. Full rebuilds are the initial
+update mechanism.
 
 `current.geneontology.org` inputs are frozen by their bytes and source headers,
 not assumed to be today's release or mutually synchronized with HGNC. Use dated
@@ -562,7 +718,8 @@ curl -s http://127.0.0.1:8030/api/query \
 The response includes hits, totals, facets, build identity, and a continuation
 cursor. Pass the cursor back in `page.cursor` with the same query. Optional `view`
 must match the pinned build. Filters are ANDed; values within an `in` filter are
-ORed. Supported operators: `eq`, `in`, `not_in`, `gte`, `lte`, `exists`.
+ORed. Supported operators: `eq`, `in`, `not_in`, `gte`, `lte`, `exists`. An empty string is
+refused as a value (422), because Solr does not index it; `exists` finds records with a value.
 Named filter exclusions support disjunctive facet navigation. Facet counts are
 exact record counts in the single-core deployment; a `truncated` flag indicates
 that only the top buckets were returned. Nested boolean filters, pivots, distinct
@@ -630,12 +787,12 @@ Other endpoints:
 ## Development and verification
 
 [GitHub Actions CI](https://github.com/geneontology/amigo3-prototype/actions/workflows/ci.yml)
-runs on pushes to `main`, pull requests and manual dispatch. It checks Python lint
-and formatting, JavaScript syntax, and source/wheel builds. The Python unit/API/integration suite
-runs on Python 3.11 and 3.12 with a disposable Solr 9.9.0 service, so the Solr
+runs on pushes to `main`, pull requests and manual dispatch. It checks Python lint,
+formatting and types, JavaScript lint and syntax, and source/wheel builds. The Python unit/API/integration suite
+runs on Python 3.11 through 3.14 with a disposable Solr 9.9.0 service, so the Solr
 roundtrip/parity test is included. Tests use synthetic fixtures; no upstream GO
 release or AIGR checkout is required. A separate Chromium job runs the browser journeys in `tests/browser/` against
-an extended synthetic dataset. It covers search and pagination, gene reviews and
+an extended synthetic dataset, on DuckDB except for one search journey on Solr. It covers search and pagination, gene reviews and
 provenance, contextual review facets, term scope and NOT filtering, module variants,
 family member filters, reports and downloads, project links, rule conditions,
 GO-CAM graph interactions and failures, all nine mobile collection views, and
@@ -661,18 +818,24 @@ visible-state assertions rather than fixed sleeps for browser interactions.
 These functional and responsive checks complement human visual review; there is
 no pixel-by-pixel screenshot comparison or full accessibility audit yet.
 
+The page scripts share globals by load order. The lint works out from the HTML which scripts
+each page loads, so a renamed or missing global is an error (`tests/js/eslint.config.mjs`).
+The Python 3.12 test job adds a coverage table to its summary; there is no threshold.
+
 
 ```bash
 uv run ruff check .
 uv run ruff format --check .
-uv run pytest
+uv run --extra chat --extra sequence-search mypy  # pyproject.toml lists modules not yet checked
+just lint-js  # needs Node and npm; the browser scripts themselves have no build step
+uv run pytest  # tests, and the doctests in src/
 # Include real Parquet → Solr roundtrip and facet parity tests:
 AMIGO3_TEST_SOLR=http://127.0.0.1:8987/solr uv run pytest
 # Verify the complete downloaded dataset against Solr:
 uv run python scripts/verify_live.py
 # Reproducible browser regression (also runs in GitHub Actions):
 uv run playwright install chromium
-AMIGO3_TEST_BROWSER=1 uv run pytest tests/browser
+AMIGO3_TEST_BROWSER=1 uv run pytest tests/browser  # add AMIGO3_TEST_SOLR=… for the Solr journey
 # Or use installed Chrome: add AMIGO3_BROWSER_CHANNEL=chrome
 # Real-data browser smoke tests (use installed Google Chrome by default):
 uv run python scripts/check_browser.py
@@ -712,3 +875,19 @@ The layout preserves activity identity, parallel edges and cycles, and never add
 causal relationships. Node captions may shorten long labels; selecting a card
 shows its full function and location. Colors summarize the recorded relation's RO
 ancestry; the exact predicate and its source evidence remain inspectable.
+
+To refresh selected GO-CAM source snapshots in an AIGR checkout, compare actual
+content rather than relying on the model modification date (upstream repairs can
+leave that date unchanged):
+
+```bash
+uv run python scripts/refresh_gocams.py --repository /path/to/ai-gene-review \
+  693b3c0900002174 YeastPathways_PWY-5177 --report refresh.json
+# Add --apply to replace the selected source snapshots, then rebuild/publish/restart.
+```
+
+The refresh validates all selected downloads before writing, records source URLs
+and before/after SHA-256 hashes, and preserves review files. Its default source is
+the live GO-CAM YAML pipeline; `--base-url` can select another compatible snapshot.
+Original sources remain frozen in existing AmiGO builds. The projection depends on
+released gocam 0.13 rules; the exact gocam version participates in build identity.

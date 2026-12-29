@@ -1,0 +1,53 @@
+.landscape-page {padding:20px 22px;max-width:2200px;margin:auto}
+.landscape-heading h1 {margin:2px 0 6px;font-size:28px;color:var(--go-navy)}
+.landscape-heading p {margin:0 0 14px;color:var(--text-muted);max-width:900px}
+.landscape-app {display:grid;grid-template-columns:240px minmax(0,1fr) 320px;border:1px solid var(--border);border-radius:5px;overflow:hidden;min-height:680px}
+.landscape-sidebar {padding:14px;background:var(--surface-muted);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+.landscape-sidebar label {font-size:13px;font-weight:700;color:var(--go-navy);margin-top:8px}
+.landscape-sidebar select,.landscape-sidebar input[type=search] {width:100%;padding:6px;border:1px solid var(--border);border-radius:4px;background:white}
+.landscape-sidebar .ls-check {font-weight:400;color:var(--text);margin-top:4px;display:flex;gap:6px;align-items:center}
+.landscape-sidebar .fine {font-size:12px;color:var(--text-muted);margin-top:12px}
+.landscape-page button {background:white;color:var(--go-blue-dark);border:1px solid var(--border);border-radius:4px;padding:5px 8px;cursor:pointer;font:inherit;font-size:13px}
+.landscape-page button:hover {background:var(--surface-blue)}
+.landscape-page button[aria-pressed=true] {background:var(--go-blue);color:white;border-color:var(--go-blue)}
+.landscape-page .ls-primary {margin-top:12px;background:var(--go-blue-dark);color:white;border-color:var(--go-blue-dark)}
+.landscape-page .ls-primary:hover {background:var(--go-navy)}
+.landscape-stage {display:flex;flex-direction:column;min-width:0}
+.landscape-toolbar {display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);background:white}
+.ls-tools {display:inline-flex;gap:0}
+.ls-tools button {border-radius:0;margin-left:-1px}
+.ls-tools button:first-child {border-radius:4px 0 0 4px}
+.ls-tools button:last-child {border-radius:0 4px 4px 0}
+#ls-status {margin-left:auto;font-size:13px;color:var(--text-muted)}
+#ls-error {margin:8px;color:#a32020}
+.ls-canvas {position:relative;flex:1;min-height:600px;background:#fbfcfe;overflow:hidden;touch-action:none}
+.ls-canvas canvas {position:absolute;inset:0;width:100%;height:100%}
+#ls-overlay-layer {cursor:grab}
+.ls-canvas.tool-box #ls-overlay-layer,.ls-canvas.tool-lasso #ls-overlay-layer {cursor:crosshair}
+#ls-tooltip {position:absolute;pointer-events:none;background:rgba(0,23,79,.92);color:white;font-size:12px;padding:6px 8px;border-radius:4px;max-width:320px;line-height:1.35;z-index:2}
+#ls-tooltip small {color:#c9d4f0}
+#ls-legend {margin-top:12px;font-size:12px}
+#ls-legend .ramp {height:10px;border-radius:2px;margin:4px 0}
+#ls-legend .ramp-labels {display:flex;justify-content:space-between;color:var(--text-muted)}
+#ls-legend ul {list-style:none;padding:0;margin:4px 0}
+#ls-legend li {display:flex;gap:6px;align-items:center;margin:2px 0}
+#ls-legend i {display:inline-block;width:10px;height:10px;border-radius:50%}
+#ls-inspector {padding:14px;border-left:1px solid var(--border);overflow:auto;max-height:780px;font-size:14px}
+#ls-inspector h2 {font-size:17px;margin:0 0 6px;color:var(--go-navy)}
+#ls-inspector h3 {font-size:14px;margin:14px 0 6px;color:var(--go-navy)}
+#ls-inspector dl {display:grid;grid-template-columns:auto auto;gap:2px 10px;margin:6px 0;font-size:13px}
+#ls-inspector dt {color:var(--text-muted)}
+#ls-inspector dd {margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#ls-inspector ol,#ls-inspector ul {padding-left:18px;margin:4px 0}
+#ls-inspector li {margin:3px 0}
+#ls-inspector li small {color:var(--text-muted)}
+#ls-inspector .ls-actions {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#ls-inspector .ls-actions a {font-size:13px}
+#ls-inspector .ls-link {background:none;border:0;padding:0;color:var(--go-blue-dark);text-align:left;text-decoration:underline;cursor:pointer}
+.ls-bar {height:6px;background:#e4e8f0;border-radius:3px;overflow:hidden;margin:2px 0 6px}
+.ls-bar span {display:block;height:100%;background:#21816b}
+@media (max-width:1100px) {
+  .landscape-app {grid-template-columns:1fr}
+  .landscape-sidebar,#ls-inspector {border:0;border-bottom:1px solid var(--border)}
+  #ls-inspector {max-height:none}
+}

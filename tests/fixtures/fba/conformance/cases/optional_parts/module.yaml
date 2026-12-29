@@ -1,0 +1,35 @@
+# Synthetic: how the parts of an unexpanded step limit it.
+id: MODULE:optional_parts
+title: Optional parts
+module:
+  id: optional_parts
+  label: Optional parts
+  parts:
+  - node: {id: supply, label: supply}
+  - node:
+      id: machine
+      label: two required parts and an accessory
+      parts:
+      - node: {id: core1, label: core 1, annotons: [{id: c1, label: c1, participant: {}}]}
+      - node: {id: core2, label: core 2, annotons: [{id: c2, label: c2, participant: {}}]}
+      - optional: true
+        node: {id: extra, label: accessory, annotons: [{id: x1, label: x1, participant: {}}]}
+  - node:
+      id: menu
+      label: only optional parts
+      parts:
+      - optional: true
+        node: {id: dish1, label: dish 1, annotons: [{id: d1, label: d1, participant: {}}]}
+      - optional: true
+        node: {id: dish2, label: dish 2, annotons: [{id: d2, label: d2, participant: {}}]}
+  - node:
+      id: own
+      label: own annoton and an accessory
+      annotons: [{id: e1, label: e1, participant: {}}]
+      parts:
+      - optional: true
+        node: {id: helper, label: helper, annotons: [{id: h1, label: h1, participant: {}}]}
+  connections:
+  - {source: supply, target: machine, connection_type: PROVIDES_INPUT_FOR}
+  - {source: machine, target: menu, connection_type: PROVIDES_INPUT_FOR}
+  - {source: menu, target: own, connection_type: PROVIDES_INPUT_FOR}

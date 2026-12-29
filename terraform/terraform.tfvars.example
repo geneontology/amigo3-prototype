@@ -1,6 +1,7 @@
 region          = "us-east-1"
 name            = "amigo3-preview"
 hostname        = "amigo.example.org"
+# Or hostname = "" to use HTTPS on the allocated Elastic IP without DNS.
 # Resolve IDs with: gh api users/YOUR_HANDLE --jq .id
 github_user_ids = [123456] # Replace this example ID before deploying.
 site_access     = "private"

@@ -2,7 +2,7 @@
  * Counts and selections use ordinary indexed facet fields on the server. */
 const pretty = (v) => ({openscientist:'OpenScientist',falcon:'Falcon / Edison',gene:'Gene',gene_product:'Gene product',complex:'Complex',F:'Molecular function',P:'Biological process',C:'Cellular component',true:'Yes',false:'No'}[String(v)] ?? AmigoSpecies.label(String(v)));
 const hierarchyExpanded=new Map(), hierarchyModes=new Map(), hierarchySearch=new Map();
-let lastFacets={};
+let lastFacets={}, lastMoreFacets;
 
 function hierarchyFor(field) { return catalog.collections[state.collection].hierarchies?.[field]; }
 function facetValueLabel(field,value) { return hierarchyFor(field)?.nodes[value]?.label ?? pretty(value); }
@@ -55,13 +55,13 @@ function renderHierarchy(field,facet,hierarchy) {
 function bindHierarchies() {
   document.querySelectorAll('[data-hierarchy-expand]').forEach(button=>button.onclick=()=>{
     hierarchyExpanded.set(`${button.dataset.field}:${button.dataset.hierarchyExpand}`,button.getAttribute('aria-expanded')!=='true');
-    renderFacets(lastFacets);
+    renderFacets(lastFacets,lastMoreFacets);
   });
   document.querySelectorAll('[data-hierarchy-mode]').forEach(button=>button.onclick=()=>{
-    hierarchyModes.set(button.dataset.field,button.dataset.hierarchyMode);renderFacets(lastFacets);
+    hierarchyModes.set(button.dataset.field,button.dataset.hierarchyMode);renderFacets(lastFacets,lastMoreFacets);
   });
   document.querySelectorAll('.hierarchy-search').forEach(input=>input.oninput=()=>{
-    hierarchySearch.set(input.dataset.field,input.value);renderFacets(lastFacets);
+    hierarchySearch.set(input.dataset.field,input.value);renderFacets(lastFacets,lastMoreFacets);
   });
   document.querySelectorAll('[data-hierarchy-value]').forEach(input=>input.onchange=()=>{
     const field=input.dataset.field,value=input.dataset.hierarchyValue;
@@ -78,7 +78,8 @@ function renderFilterChips(onRemove) {
 }
 
 function renderFacets(facets, onMoreFacets) {
-  lastFacets=facets;
+  // Hierarchy controls re-render with the same callback (the gene page has no load()).
+  lastFacets=facets;lastMoreFacets=onMoreFacets;
   const focused=document.activeElement,focusKey=focused?.dataset.treeKey,selection=focused?.selectionStart;
   const scrolls=new Map([...document.querySelectorAll('[data-hierarchy]')].map(section=>[section.dataset.hierarchy,section.querySelector('.hierarchy-body').scrollTop]));
   const facetHTML=([key,f])=>{

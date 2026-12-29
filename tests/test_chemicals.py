@@ -11,8 +11,9 @@ def test_local_chemical_reverse_links_and_shared_label(chemical_data):
         assert response.status_code == 200
         detail = response.json()
         assert detail["record"]["label"] == "NAD(+)"  # Rhea label remains authoritative.
-        assert detail["reactions"]["total"] == 3
-        assert detail["reactions"]["distinct_rhea_count"] == 2
+        assert detail["reactions"]["total"] == 1
+        assert detail["reactions"]["go_associated_count"] == 1
+        assert [t["id"] for t in detail["reactions"]["items"][0]["go_terms"]] == ["GO:0016301", "GO:0047034"]
         assert all(item["on_left"] and not item["on_right"] for item in detail["reactions"]["items"])
         assert detail["knowledge_links_available"]
         for collection, identifier in [("gocams", "gomodel:test"), ("modules", "MODULE:test")]:

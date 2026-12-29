@@ -1,10 +1,16 @@
+import json
+import random
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from itertools import product
 
 import pytest
 from fastapi.testclient import TestClient
 
 from amigo3.api import create_app
-from amigo3.megamodels import CRITERIA, MegamodelRequest, ModelIndex, model_index
+from amigo3.megamodels import CRITERIA, LinkOptions, MegamodelRequest, ModelIndex, model_index
 
 
 def index(docs):
@@ -201,7 +207,6 @@ def test_network_connection_counts_match_exact_anchors(megamodel_data):
 
 
 def test_collection_network_reads_past_first_page(megamodel_data, tmp_path):
-    import json
     import shutil
 
     from amigo3.build import build
@@ -228,3 +233,107 @@ def test_collection_network_reads_past_first_page(megamodel_data, tmp_path):
     graph = client.post("/api/megamodels/network", json={"criteria": []}).json()
     assert graph["total"] == len(graph["models"]) == 105
     assert graph["isolated_count"] == 105 and not graph["missing_sources"]
+
+
+def random_corpus(seed):
+    """Few distinct genes, terms, chemicals and places, so that models share many features."""
+    rng = random.Random(seed)
+    chemicals = ["CHEBI:1", "CHEBI:2", "CHEBI:30616"]  # The last is ATP, a currency chemical.
+    places = ["", "GO:0005829", "GO:0005634"]
+    docs = []
+    for i in rng.sample(range(1, 30), 9):  # gomodel:1 and gomodel:12 sort differently with a suffix.
+        molecules = [
+            {"id": f"m{i}/{n}", "term": rng.choice(chemicals), "located_in": {"term": rng.choice(places)}}
+            for n in range(3)
+        ]
+        activities = []
+        count = rng.randint(0, 8)
+        for j in range(count):
+            associations = [
+                {
+                    "predicate": rng.choice(["RO:0002233", "RO:0002234", "RO:0012001"]),
+                    "molecule": rng.choice(chemicals + [m["id"] for m in molecules]),
+                }
+                for _ in range(rng.randint(0, 4))
+            ]
+            activities.append(
+                {
+                    "id": f"a{i}/{rng.choice([j] * 9 + [0])}",
+                    "enabled_by": {"term": rng.choice(["UniProtKB:P1"] * 4 + ["UniProtKB:P2", ""])},
+                    "molecular_function": {"term": rng.choice(["GO:0003674"] * 3 + ["GO:0004672"])},
+                    "part_of": {"term": "GO:0008150"},
+                    "occurs_in": {"term": rng.choice(places)},
+                    "molecular_associations": associations,
+                    "causal_associations": [
+                        {"downstream_activity": f"a{i}/{rng.randint(0, count)}", "predicate": "RO:0002413"}
+                        for _ in range(rng.choice([0, 1, 1]))
+                    ],
+                }
+            )
+        taxon = rng.choice(["NCBITaxon:9606"] * 4 + ["NCBITaxon:4896", ""])
+        docs.append({"id": f"gomodel:{i}", "taxon": taxon, "activities": activities, "molecules": molecules})
+    return docs
+
+
+def listed_edges(idx, criteria, chemical_location, include_currency):
+    """The collection network counted from the list of every match."""
+    request = LinkOptions(
+        criteria=list(criteria), chemical_location=chemical_location, include_currency=include_currency
+    )
+    edges = {}
+    for match in idx.candidates(set(idx.models), request):
+        pair = tuple(sorted((match["source_model"], match["target_model"])))
+        edge = edges.setdefault(
+            pair,
+            {
+                "id": "network:" + "|".join(pair),
+                "source": pair[0],
+                "target": pair[1],
+                "criteria": Counter(),
+                "match_count": 0,
+            },
+        )
+        edge["criteria"][match["criterion"]] += 1
+        edge["match_count"] += 1
+    return list(edges.values())
+
+
+def test_network_counts_equal_the_listed_matches():
+    """Counting by group size gives the same edges, in the same order, as listing every match."""
+    subsets = [(kind,) for kind in sorted(CRITERIA)] + [tuple(sorted(CRITERIA))]
+    seen = Counter()
+    for seed in range(25):
+        docs = random_corpus(seed)
+        for criteria, location, currency in product(subsets, ("same", "compatible", "any"), (False, True)):
+            idx = index(docs)
+            edges = idx.network_edges(criteria, location, currency)
+            assert json.dumps(edges) == json.dumps(listed_edges(idx, criteria, location, currency)), (
+                seed,
+                criteria,
+                location,
+                currency,
+            )
+            for edge in edges:
+                seen.update(edge["criteria"])
+    assert set(seen) == set(CRITERIA) and min(seen.values()) > 50
+
+
+def test_network_cache_is_safe_across_threads(megamodel_documents):
+    idx = index(megamodel_documents)
+    keys = [((kind,), place, True) for kind in sorted(CRITERIA) for place in ("same", "any")]
+    expected = {key: listed_edges(idx, *key) for key in keys}
+
+    def work(offset):
+        return all(
+            idx.network_edges(*keys[(n * 7 + offset) % len(keys)])
+            == expected[keys[(n * 7 + offset) % len(keys)]]
+            for n in range(1500)
+        )
+
+    interval = sys.getswitchinterval()
+    sys.setswitchinterval(1e-6)
+    try:
+        with ThreadPoolExecutor(16) as pool:
+            assert all(pool.map(work, range(16)))
+    finally:
+        sys.setswitchinterval(interval)

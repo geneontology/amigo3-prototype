@@ -1,6 +1,5 @@
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const number = n => Number(n || 0).toLocaleString();
+const {esc, numberOrZero: number, fetchJSON} = AmigoCommon;
 const link = (type,id,label) => `<a href="/${type}/${encodeURIComponent(id)}">${esc(label || id)}</a>`;
 const external = (url,label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 function actionClass(action) {
@@ -40,8 +39,7 @@ function reviewCard(review) {
   $('#back-results').href=from?.startsWith('?')?'/'+from:'/?collection=references';
   try {
     const id=decodeURIComponent(location.pathname.split('/').slice(2).join('/'));
-    const response=await fetch('/api/references/'+encodeURIComponent(id));
-    const data=await response.json(); if(!response.ok) throw new Error(data.detail || 'Reference unavailable');
+    const data=await fetchJSON('/api/references/'+encodeURIComponent(id),{},'Reference unavailable');
     const r=data.record, p=data.publication, a=data.annotations;
     document.title=r.label+' · AmiGO 3';
     $('#resource-kind').textContent=['Reference',r.kind,r.year].filter(Boolean).join(' · ');
@@ -53,6 +51,7 @@ function reviewCard(review) {
       ${p?.authors?.length?'<dt>Authors</dt><dd>'+esc(p.authors.join(', '))+'</dd>':''}
       ${r.journal?'<dt>Journal</dt><dd>'+esc(r.journal)+(r.year?' ('+esc(r.year)+')':'')+'</dd>':''}
       ${r.publication_type?'<dt>Publication type</dt><dd>'+esc(r.publication_type.replaceAll('_',' ').toLowerCase())+'</dd>':''}
+      ${r.retraction_status?'<dt>PubMed status</dt><dd><span class="reference-status-badge reference-status-'+(r.retraction_status==='RETRACTED'?'retracted':'concern')+'">'+esc(r.retraction_status.replaceAll('_',' ').toLowerCase())+'</span>'+(r.retraction_notice_ids?.length?' · notice '+r.retraction_notice_ids.map(id=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id.slice(5))}/" target="_blank" rel="noopener">${esc(id)} ↗</a>`).join(', '):'')+' <span class="fine muted">(AIGR retraction check)</span></dd>':''}
       <dt>Links</dt><dd>${externalLinks(r).join(' · ') || '<span class="muted">No resolver known for this identifier type</span>'}</dd>
       <dt>Used by</dt><dd>${usage.join(' · ') || '<span class="muted">No uses in this snapshot</span>'}</dd>
       ${r.evidence_codes.length?'<dt>Evidence codes</dt><dd>'+r.evidence_codes.map(esc).join(' · ')+'</dd>':''}
@@ -72,6 +71,7 @@ function reviewCard(review) {
     const related=`<section id="reference-related" class="gene-section"><h2>Models & modules</h2><p class="section-note">Records whose evidence cites this reference.</p>${Object.entries(data.related).map(([c,items])=>`<h3>${esc(labels[c]||c)} (${number(items.length)})</h3><ul>${items.map(x=>'<li>'+link(c,x.id,x.label)+'</li>').join('')}</ul>`).join('') || '<p class="section-note">None recorded.</p>'}</section>`;
     const provenance=`<section id="reference-provenance" class="gene-section"><h2>Provenance</h2>${p?`<p class="mono">${esc(p.source_path)}</p><p class="checksum">SHA-256: ${esc(p.sha256)}</p>`:'<p class="section-note">No cached publication for this reference; the title, if any, comes from a citing review.</p>'}<p class="section-note">Counts and uses belong to snapshot ${esc(data.build_id)}.</p></section>`;
     $('#resource-body').innerHTML=overview+annotations+reviews+related+provenance;
+    const chat=document.createElement('p');chat.className='chat-actions';chat.append(AmigoChat.referenceButton(r.id,data.build_id));$('#resource-id').after(chat);
     $('#build').textContent='Snapshot '+data.build_id;
     $('#resource-loading').hidden=true;$('#resource-content').hidden=false;
     const relatedCount=Object.values(data.related).reduce((n,x)=>n+x.length,0);

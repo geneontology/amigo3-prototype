@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import contextlib
-import importlib.util
 import json
 import os
 import socket
@@ -23,10 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def fixture_data(path):
-    sys.path.insert(0, str(ROOT / "tests"))
-    spec = importlib.util.spec_from_file_location("amigo_test_fixtures", ROOT / "tests/conftest.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    sys.path.insert(0, str(ROOT))
+    from tests import conftest
 
     class Factory:
         def mktemp(self, name):
@@ -34,7 +31,7 @@ def fixture_data(path):
             result.mkdir()
             return result
 
-    return module.built_data.__wrapped__(Factory())
+    return conftest.built_data.__wrapped__(Factory())
 
 
 def main():

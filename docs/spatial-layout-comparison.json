@@ -1,0 +1,253 @@
+{
+  "note": "Objectives are lexicographic; elapsed times depend on the machine. Connection length is center-to-center Manhattan distance, not final routed edge length.",
+  "models": [
+    {
+      "model": "gomodel:59cc772c00000000",
+      "title": "IL1beta-mediated signaling pathway (Human)",
+      "activities": 9,
+      "unplaced": 0,
+      "constraints_valid": true,
+      "solver_version": "4.16.0",
+      "template_sha256": "b57428ebc4fecb4b63740a7efa0d10446dcc4fced072c53f046b017323a7fe69",
+      "elapsed_ms": 477,
+      "baseline_objectives": [
+        {
+          "id": "receptor_group_alignment",
+          "value": 0
+        },
+        {
+          "id": "assembly_alignment",
+          "value": 0
+        },
+        {
+          "id": "ligand_alignment",
+          "value": 0
+        },
+        {
+          "id": "causal_flow",
+          "value": 0
+        },
+        {
+          "id": "connection_length",
+          "value": 3298
+        },
+        {
+          "id": "position_stability",
+          "value": 0
+        }
+      ],
+      "solver_objectives": [
+        {
+          "id": "receptor_group_alignment",
+          "value": 0
+        },
+        {
+          "id": "assembly_alignment",
+          "value": 0
+        },
+        {
+          "id": "ligand_alignment",
+          "value": 0
+        },
+        {
+          "id": "causal_flow",
+          "value": 0
+        },
+        {
+          "id": "connection_length",
+          "value": 3050
+        },
+        {
+          "id": "position_stability",
+          "value": 496
+        }
+      ]
+    },
+    {
+      "model": "gomodel:59dc728000000351",
+      "title": "GPCR - AC activating",
+      "activities": 4,
+      "unplaced": 0,
+      "constraints_valid": true,
+      "solver_version": "4.16.0",
+      "template_sha256": "b57428ebc4fecb4b63740a7efa0d10446dcc4fced072c53f046b017323a7fe69",
+      "elapsed_ms": 17,
+      "baseline_objectives": [
+        {
+          "id": "receptor_group_alignment",
+          "value": 0
+        },
+        {
+          "id": "assembly_alignment",
+          "value": 0
+        },
+        {
+          "id": "ligand_alignment",
+          "value": 124
+        },
+        {
+          "id": "causal_flow",
+          "value": 0
+        },
+        {
+          "id": "connection_length",
+          "value": 832
+        },
+        {
+          "id": "position_stability",
+          "value": 0
+        }
+      ],
+      "solver_objectives": [
+        {
+          "id": "receptor_group_alignment",
+          "value": 0
+        },
+        {
+          "id": "assembly_alignment",
+          "value": 0
+        },
+        {
+          "id": "ligand_alignment",
+          "value": 124
+        },
+        {
+          "id": "causal_flow",
+          "value": 0
+        },
+        {
+          "id": "connection_length",
+          "value": 832
+        },
+        {
+          "id": "position_stability",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "model": "gomodel:62b4ffe300004795",
+      "title": "Insulin receptor signaling pathway 1 (Mouse)",
+      "activities": 12,
+      "unplaced": 9,
+      "constraints_valid": true,
+      "solver_version": "4.16.0",
+      "template_sha256": "b57428ebc4fecb4b63740a7efa0d10446dcc4fced072c53f046b017323a7fe69",
+      "elapsed_ms": 225,
+      "baseline_objectives": [
+        {
+          "id": "receptor_group_alignment",
+          "value": 0
+        },
+        {
+          "id": "assembly_alignment",
+          "value": 0
+        },
+        {
+          "id": "ligand_alignment",
+          "value": 248
+        },
+        {
+          "id": "causal_flow",
+          "value": 0
+        },
+        {
+          "id": "connection_length",
+          "value": 4496
+        },
+        {
+          "id": "position_stability",
+          "value": 0
+        }
+      ],
+      "solver_objectives": [
+        {
+          "id": "receptor_group_alignment",
+          "value": 0
+        },
+        {
+          "id": "assembly_alignment",
+          "value": 0
+        },
+        {
+          "id": "ligand_alignment",
+          "value": 248
+        },
+        {
+          "id": "causal_flow",
+          "value": 0
+        },
+        {
+          "id": "connection_length",
+          "value": 4000
+        },
+        {
+          "id": "position_stability",
+          "value": 1064
+        }
+      ]
+    },
+    {
+      "model": "gomodel:67c10cc400009089",
+      "title": "EGF signaling pathway (Human)",
+      "activities": 5,
+      "unplaced": 0,
+      "constraints_valid": true,
+      "solver_version": "4.16.0",
+      "template_sha256": "b57428ebc4fecb4b63740a7efa0d10446dcc4fced072c53f046b017323a7fe69",
+      "elapsed_ms": 25,
+      "baseline_objectives": [
+        {
+          "id": "receptor_group_alignment",
+          "value": 0
+        },
+        {
+          "id": "assembly_alignment",
+          "value": 0
+        },
+        {
+          "id": "ligand_alignment",
+          "value": 0
+        },
+        {
+          "id": "causal_flow",
+          "value": 0
+        },
+        {
+          "id": "connection_length",
+          "value": 1078
+        },
+        {
+          "id": "position_stability",
+          "value": 0
+        }
+      ],
+      "solver_objectives": [
+        {
+          "id": "receptor_group_alignment",
+          "value": 0
+        },
+        {
+          "id": "assembly_alignment",
+          "value": 0
+        },
+        {
+          "id": "ligand_alignment",
+          "value": 0
+        },
+        {
+          "id": "causal_flow",
+          "value": 0
+        },
+        {
+          "id": "connection_length",
+          "value": 1078
+        },
+        {
+          "id": "position_stability",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

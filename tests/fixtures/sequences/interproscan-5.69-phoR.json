@@ -1,0 +1,1286 @@
+{
+ "interproscan-version": "5.69-101.0",
+ "results": [
+  {
+   "md5": "81e26bad12699506fdb07120d0bc4152",
+   "matches": [
+    {
+     "signature": {
+      "accession": "PF00672",
+      "name": "HAMP",
+      "description": "HAMP domain",
+      "signatureLibraryRelease": {
+       "library": "PFAM",
+       "version": "37.0"
+      },
+      "entry": {
+       "accession": "IPR003660",
+       "name": "HAMP_dom",
+       "description": "HAMP domain",
+       "type": "DOMAIN",
+       "goXRefs": [
+        {
+         "name": "membrane",
+         "databaseName": "GO",
+         "category": "CELLULAR_COMPONENT",
+         "id": "GO:0016020"
+        },
+        {
+         "name": "signal transduction",
+         "databaseName": "GO",
+         "category": "BIOLOGICAL_PROCESS",
+         "id": "GO:0007165"
+        }
+       ]
+      }
+     },
+     "locations": [
+      {
+       "start": 179,
+       "end": 230,
+       "representative": false,
+       "hmmStart": 2,
+       "hmmEnd": 52,
+       "hmmLength": 53,
+       "hmmBounds": "INCOMPLETE",
+       "evalue": 1.2e-07,
+       "score": 43.3,
+       "envelopeStart": 178,
+       "envelopeEnd": 231,
+       "postProcessed": true,
+       "location-fragments": [
+        {
+         "start": 179,
+         "end": 230,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 3.7e-08,
+     "score": 44.9,
+     "model-ac": "PF00672"
+    },
+    {
+     "signature": {
+      "accession": "NON_CYTOPLASMIC_DOMAIN",
+      "name": "Non cytoplasmic domain",
+      "description": "Region of a membrane-bound protein predicted to be outside the membrane, in the extracellular region.",
+      "signatureLibraryRelease": {
+       "library": "PHOBIUS",
+       "version": "1.01"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 32,
+       "end": 157,
+       "representative": false,
+       "location-fragments": [
+        {
+         "start": 32,
+         "end": 157,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "NON_CYTOPLASMIC_DOMAIN"
+    },
+    {
+     "signature": {
+      "accession": "TMhelix",
+      "name": null,
+      "description": "Region of a membrane-bound protein predicted to be embedded in the membrane.",
+      "signatureLibraryRelease": {
+       "library": "TMHMM",
+       "version": "2.0c"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 15,
+       "end": 37,
+       "representative": false,
+       "prediction": null,
+       "score": -1.0,
+       "location-fragments": [
+        {
+         "start": 15,
+         "end": 37,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "TMhelix"
+    },
+    {
+     "signature": {
+      "accession": "PF00512",
+      "name": "HisKA",
+      "description": "His Kinase A (phospho-acceptor) domain",
+      "signatureLibraryRelease": {
+       "library": "PFAM",
+       "version": "37.0"
+      },
+      "entry": {
+       "accession": "IPR003661",
+       "name": "HisK_dim/P_dom",
+       "description": "Signal transduction histidine kinase, dimerisation/phosphoacceptor domain",
+       "type": "DOMAIN",
+       "goXRefs": [
+        {
+         "name": "phosphorelay sensor kinase activity",
+         "databaseName": "GO",
+         "category": "MOLECULAR_FUNCTION",
+         "id": "GO:0000155"
+        },
+        {
+         "name": "signal transduction",
+         "databaseName": "GO",
+         "category": "BIOLOGICAL_PROCESS",
+         "id": "GO:0007165"
+        }
+       ]
+      }
+     },
+     "locations": [
+      {
+       "start": 250,
+       "end": 312,
+       "representative": false,
+       "hmmStart": 2,
+       "hmmEnd": 65,
+       "hmmLength": 66,
+       "hmmBounds": "INCOMPLETE",
+       "evalue": 1.2e-14,
+       "score": 65.4,
+       "envelopeStart": 249,
+       "envelopeEnd": 313,
+       "postProcessed": true,
+       "location-fragments": [
+        {
+         "start": 250,
+         "end": 312,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 4.2e-15,
+     "score": 66.9,
+     "model-ac": "PF00512"
+    },
+    {
+     "signature": {
+      "accession": "PS50109",
+      "name": "HIS_KIN",
+      "description": "Histidine kinase domain profile.",
+      "signatureLibraryRelease": {
+       "library": "PROSITE_PROFILES",
+       "version": "2023_05"
+      },
+      "entry": {
+       "accession": "IPR005467",
+       "name": "His_kinase_dom",
+       "description": "Histidine kinase domain",
+       "type": "DOMAIN",
+       "goXRefs": []
+      }
+     },
+     "locations": [
+      {
+       "start": 256,
+       "end": 470,
+       "representative": true,
+       "score": 49.038448,
+       "alignment": "DASHELRTPLTTIRGFAELYR--QGAARDVGMLLSRIESEASRMGLLVDDLLLLARLDA-HRPLELCRVDLLALASDAAHDARAMDPKRRITLEVLDGPGTPEVLGDESRLRQVLRNLVANAIQHTPES-ADVTVRVGTEGDDAILEVADDGPGMSQEDALRVFERFYRADSSRARasGGTGLGLSIVDSLVAAHGGAVTVTTALGEGCCFRVSLPRVS",
+       "location-fragments": [
+        {
+         "start": 256,
+         "end": 470,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "PS50109"
+    },
+    {
+     "signature": {
+      "accession": "G3DSA:3.30.565.10:FF:000006",
+      "name": null,
+      "description": "Sensor histidine kinase WalK",
+      "signatureLibraryRelease": {
+       "library": "FUNFAM",
+       "version": "4.3.0"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 317,
+       "end": 471,
+       "representative": false,
+       "hmmStart": 5,
+       "hmmEnd": 152,
+       "hmmLength": 154,
+       "hmmBounds": "COMPLETE",
+       "evalue": 7.6e-44,
+       "score": 150.9,
+       "envelopeStart": 317,
+       "envelopeEnd": 471,
+       "postProcessed": false,
+       "location-fragments": [
+        {
+         "start": 317,
+         "end": 471,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 5e-44,
+     "score": 151.4,
+     "model-ac": "3.30.565.10-FF-000006"
+    },
+    {
+     "signature": {
+      "accession": "PF02518",
+      "name": "HATPase_c",
+      "description": "Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase",
+      "signatureLibraryRelease": {
+       "library": "PFAM",
+       "version": "37.0"
+      },
+      "entry": {
+       "accession": "IPR003594",
+       "name": "HATPase_dom",
+       "description": "Histidine kinase/HSP90-like ATPase domain",
+       "type": "DOMAIN",
+       "goXRefs": []
+      }
+     },
+     "locations": [
+      {
+       "start": 358,
+       "end": 468,
+       "representative": false,
+       "hmmStart": 1,
+       "hmmEnd": 109,
+       "hmmLength": 111,
+       "hmmBounds": "N_TERMINAL_COMPLETE",
+       "evalue": 5.1e-28,
+       "score": 109.1,
+       "envelopeStart": 358,
+       "envelopeEnd": 470,
+       "postProcessed": true,
+       "location-fragments": [
+        {
+         "start": 358,
+         "end": 468,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 2.4e-28,
+     "score": 110.2,
+     "model-ac": "PF02518"
+    },
+    {
+     "signature": {
+      "accession": "cd00075",
+      "name": "HATPase",
+      "description": "HATPase",
+      "signatureLibraryRelease": {
+       "library": "CDD",
+       "version": "3.20"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 363,
+       "end": 466,
+       "representative": false,
+       "evalue": 2.17066e-38,
+       "score": 133.497,
+       "location-fragments": [
+        {
+         "start": 363,
+         "end": 466,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "cd00075"
+    },
+    {
+     "signature": {
+      "accession": "TRANSMEMBRANE",
+      "name": "Transmembrane region",
+      "description": "Region of a membrane-bound protein predicted to be embedded in the membrane.",
+      "signatureLibraryRelease": {
+       "library": "PHOBIUS",
+       "version": "1.01"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 158,
+       "end": 180,
+       "representative": false,
+       "location-fragments": [
+        {
+         "start": 158,
+         "end": 180,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "TRANSMEMBRANE"
+    },
+    {
+     "signature": {
+      "accession": "TMhelix",
+      "name": null,
+      "description": "Region of a membrane-bound protein predicted to be embedded in the membrane.",
+      "signatureLibraryRelease": {
+       "library": "TMHMM",
+       "version": "2.0c"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 158,
+       "end": 180,
+       "representative": false,
+       "prediction": null,
+       "score": -1.0,
+       "location-fragments": [
+        {
+         "start": 158,
+         "end": 180,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "TMhelix"
+    },
+    {
+     "signature": {
+      "accession": "SIGNAL_PEPTIDE_N_REGION",
+      "name": "Signal peptide N-region",
+      "description": "N-terminal region of a signal peptide.",
+      "signatureLibraryRelease": {
+       "library": "PHOBIUS",
+       "version": "1.01"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 1,
+       "end": 14,
+       "representative": false,
+       "location-fragments": [
+        {
+         "start": 1,
+         "end": 14,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "SIGNAL_PEPTIDE_N_REGION"
+    },
+    {
+     "signature": {
+      "accession": "cd00082",
+      "name": "HisKA",
+      "description": "HisKA",
+      "signatureLibraryRelease": {
+       "library": "CDD",
+       "version": "3.20"
+      },
+      "entry": {
+       "accession": "IPR003661",
+       "name": "HisK_dim/P_dom",
+       "description": "Signal transduction histidine kinase, dimerisation/phosphoacceptor domain",
+       "type": "DOMAIN",
+       "goXRefs": [
+        {
+         "name": "phosphorelay sensor kinase activity",
+         "databaseName": "GO",
+         "category": "MOLECULAR_FUNCTION",
+         "id": "GO:0000155"
+        },
+        {
+         "name": "signal transduction",
+         "databaseName": "GO",
+         "category": "BIOLOGICAL_PROCESS",
+         "id": "GO:0007165"
+        }
+       ]
+      }
+     },
+     "locations": [
+      {
+       "start": 247,
+       "end": 297,
+       "representative": false,
+       "evalue": 1.95365e-10,
+       "score": 54.9112,
+       "location-fragments": [
+        {
+         "start": 247,
+         "end": 297,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "cd00082"
+    },
+    {
+     "signature": {
+      "accession": "G3DSA:6.10.340.10",
+      "name": "",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "GENE3D",
+       "version": "4.3.0"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 146,
+       "end": 235,
+       "representative": false,
+       "hmmStart": 11,
+       "hmmEnd": 97,
+       "hmmLength": 102,
+       "hmmBounds": "N_TERMINAL_COMPLETE",
+       "evalue": 2.1e-12,
+       "score": 48.9,
+       "envelopeStart": 146,
+       "envelopeEnd": 238,
+       "postProcessed": true,
+       "location-fragments": [
+        {
+         "start": 146,
+         "end": 235,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 5.8e-14,
+     "score": 53.9,
+     "model-ac": "4cq4B00"
+    },
+    {
+     "signature": {
+      "accession": "Coil",
+      "name": "Coil",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "COILS",
+       "version": "2.2.1"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 226,
+       "end": 246,
+       "representative": false,
+       "location-fragments": [
+        {
+         "start": 226,
+         "end": 246,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "Coil"
+    },
+    {
+     "signature": {
+      "accession": "SIGNAL_PEPTIDE_C_REGION",
+      "name": "Signal peptide C-region",
+      "description": "C-terminal region of a signal peptide.",
+      "signatureLibraryRelease": {
+       "library": "PHOBIUS",
+       "version": "1.01"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 28,
+       "end": 31,
+       "representative": false,
+       "location-fragments": [
+        {
+         "start": 28,
+         "end": 31,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "SIGNAL_PEPTIDE_C_REGION"
+    },
+    {
+     "signature": {
+      "accession": "cd06225",
+      "name": "HAMP",
+      "description": "HAMP",
+      "signatureLibraryRelease": {
+       "library": "CDD",
+       "version": "3.20"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 184,
+       "end": 229,
+       "representative": false,
+       "evalue": 6.22566e-06,
+       "score": 41.2759,
+       "location-fragments": [
+        {
+         "start": 184,
+         "end": 229,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "cd06225"
+    },
+    {
+     "signature": {
+      "accession": "SSF47384",
+      "name": "Homodimeric domain of signal transducing histidine kinase",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "SUPERFAMILY",
+       "version": "1.75"
+      },
+      "entry": {
+       "accession": "IPR036097",
+       "name": "HisK_dim/P_sf",
+       "description": "Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily",
+       "type": "HOMOLOGOUS_SUPERFAMILY",
+       "goXRefs": [
+        {
+         "name": "phosphorelay sensor kinase activity",
+         "databaseName": "GO",
+         "category": "MOLECULAR_FUNCTION",
+         "id": "GO:0000155"
+        },
+        {
+         "name": "signal transduction",
+         "databaseName": "GO",
+         "category": "BIOLOGICAL_PROCESS",
+         "id": "GO:0007165"
+        }
+       ]
+      }
+     },
+     "locations": [
+      {
+       "start": 238,
+       "end": 313,
+       "representative": false,
+       "hmmLength": 89,
+       "location-fragments": [
+        {
+         "start": 238,
+         "end": 313,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 5.3e-17,
+     "model-ac": "0052096"
+    },
+    {
+     "signature": {
+      "accession": "SIGNAL_PEPTIDE",
+      "name": "Signal Peptide",
+      "description": "Signal peptide region",
+      "signatureLibraryRelease": {
+       "library": "PHOBIUS",
+       "version": "1.01"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 1,
+       "end": 31,
+       "representative": false,
+       "location-fragments": [
+        {
+         "start": 1,
+         "end": 31,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "SIGNAL_PEPTIDE"
+    },
+    {
+     "signature": {
+      "accession": "PR00344",
+      "name": "BCTRLSENSOR",
+      "description": "Bacterial sensor protein C-terminal signature",
+      "signatureLibraryRelease": {
+       "library": "PRINTS",
+       "version": "42.0"
+      },
+      "entry": {
+       "accession": "IPR004358",
+       "name": "Sig_transdc_His_kin-like_C",
+       "description": "Signal transduction histidine kinase-related protein, C-terminal",
+       "type": "DOMAIN",
+       "goXRefs": [
+        {
+         "name": "transferase activity, transferring phosphorus-containing groups",
+         "databaseName": "GO",
+         "category": "MOLECULAR_FUNCTION",
+         "id": "GO:0016772"
+        },
+        {
+         "name": "phosphorylation",
+         "databaseName": "GO",
+         "category": "BIOLOGICAL_PROCESS",
+         "id": "GO:0016310"
+        }
+       ]
+      }
+     },
+     "locations": [
+      {
+       "start": 395,
+       "end": 409,
+       "representative": false,
+       "pvalue": 7.48e-06,
+       "score": 36.79,
+       "motifNumber": 1,
+       "location-fragments": [
+        {
+         "start": 395,
+         "end": 409,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      },
+      {
+       "start": 413,
+       "end": 423,
+       "representative": false,
+       "pvalue": 0.000132,
+       "score": 34.99,
+       "motifNumber": 2,
+       "location-fragments": [
+        {
+         "start": 413,
+         "end": 423,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      },
+      {
+       "start": 430,
+       "end": 448,
+       "representative": false,
+       "pvalue": 4.89e-11,
+       "score": 52.71,
+       "motifNumber": 3,
+       "location-fragments": [
+        {
+         "start": 430,
+         "end": 448,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      },
+      {
+       "start": 454,
+       "end": 467,
+       "representative": false,
+       "pvalue": 5.94e-05,
+       "score": 35.35,
+       "motifNumber": 4,
+       "location-fragments": [
+        {
+         "start": 454,
+         "end": 467,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 4.1e-18,
+     "graphscan": "IIII",
+     "model-ac": "PR00344"
+    },
+    {
+     "signature": {
+      "accession": "SM00387",
+      "name": "HKATPase_4",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "SMART",
+       "version": "9.0"
+      },
+      "entry": {
+       "accession": "IPR003594",
+       "name": "HATPase_dom",
+       "description": "Histidine kinase/HSP90-like ATPase domain",
+       "type": "DOMAIN",
+       "goXRefs": []
+      }
+     },
+     "locations": [
+      {
+       "start": 358,
+       "end": 470,
+       "representative": false,
+       "hmmStart": 1,
+       "hmmEnd": 130,
+       "hmmLength": 130,
+       "hmmBounds": "COMPLETE",
+       "evalue": 4.5e-41,
+       "score": 152.5,
+       "location-fragments": [
+        {
+         "start": 358,
+         "end": 470,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 4.5e-41,
+     "score": 152.5,
+     "model-ac": "SM00387"
+    },
+    {
+     "signature": {
+      "accession": "SM00388",
+      "name": "HisKA_10",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "SMART",
+       "version": "9.0"
+      },
+      "entry": {
+       "accession": "IPR003661",
+       "name": "HisK_dim/P_dom",
+       "description": "Signal transduction histidine kinase, dimerisation/phosphoacceptor domain",
+       "type": "DOMAIN",
+       "goXRefs": [
+        {
+         "name": "phosphorelay sensor kinase activity",
+         "databaseName": "GO",
+         "category": "MOLECULAR_FUNCTION",
+         "id": "GO:0000155"
+        },
+        {
+         "name": "signal transduction",
+         "databaseName": "GO",
+         "category": "BIOLOGICAL_PROCESS",
+         "id": "GO:0007165"
+        }
+       ]
+      }
+     },
+     "locations": [
+      {
+       "start": 249,
+       "end": 313,
+       "representative": false,
+       "hmmStart": 1,
+       "hmmEnd": 89,
+       "hmmLength": 89,
+       "hmmBounds": "COMPLETE",
+       "evalue": 1.4e-17,
+       "score": 74.4,
+       "location-fragments": [
+        {
+         "start": 249,
+         "end": 313,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 1.4e-17,
+     "score": 74.4,
+     "model-ac": "SM00388"
+    },
+    {
+     "signature": {
+      "accession": "SSF158472",
+      "name": "HAMP domain-like",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "SUPERFAMILY",
+       "version": "1.75"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 181,
+       "end": 231,
+       "representative": false,
+       "hmmLength": 54,
+       "location-fragments": [
+        {
+         "start": 181,
+         "end": 231,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 1.7e-07,
+     "model-ac": "0053704"
+    },
+    {
+     "signature": {
+      "accession": "G3DSA:3.30.565.10",
+      "name": "",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "GENE3D",
+       "version": "4.3.0"
+      },
+      "entry": {
+       "accession": "IPR036890",
+       "name": "HATPase_C_sf",
+       "description": "Histidine kinase/HSP90-like ATPase superfamily",
+       "type": "HOMOLOGOUS_SUPERFAMILY",
+       "goXRefs": []
+      }
+     },
+     "locations": [
+      {
+       "start": 322,
+       "end": 475,
+       "representative": false,
+       "hmmStart": 28,
+       "hmmEnd": 156,
+       "hmmLength": 171,
+       "hmmBounds": "COMPLETE",
+       "evalue": 1.4e-43,
+       "score": 150.1,
+       "envelopeStart": 322,
+       "envelopeEnd": 475,
+       "postProcessed": true,
+       "location-fragments": [
+        {
+         "start": 322,
+         "end": 475,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 8.4e-44,
+     "score": 150.7,
+     "model-ac": "4u7oB02"
+    },
+    {
+     "signature": {
+      "accession": "SM00304",
+      "name": "HAMP_11",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "SMART",
+       "version": "9.0"
+      },
+      "entry": {
+       "accession": "IPR003660",
+       "name": "HAMP_dom",
+       "description": "HAMP domain",
+       "type": "DOMAIN",
+       "goXRefs": [
+        {
+         "name": "membrane",
+         "databaseName": "GO",
+         "category": "CELLULAR_COMPONENT",
+         "id": "GO:0016020"
+        },
+        {
+         "name": "signal transduction",
+         "databaseName": "GO",
+         "category": "BIOLOGICAL_PROCESS",
+         "id": "GO:0007165"
+        }
+       ]
+      }
+     },
+     "locations": [
+      {
+       "start": 181,
+       "end": 234,
+       "representative": false,
+       "hmmStart": 1,
+       "hmmEnd": 53,
+       "hmmLength": 53,
+       "hmmBounds": "COMPLETE",
+       "evalue": 1e-10,
+       "score": 51.6,
+       "location-fragments": [
+        {
+         "start": 181,
+         "end": 234,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 1e-10,
+     "score": 51.6,
+     "model-ac": "SM00304"
+    },
+    {
+     "signature": {
+      "accession": "SSF55874",
+      "name": "ATPase domain of HSP90 chaperone/DNA topoisomerase II/histidine kinase",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "SUPERFAMILY",
+       "version": "1.75"
+      },
+      "entry": {
+       "accession": "IPR036890",
+       "name": "HATPase_C_sf",
+       "description": "Histidine kinase/HSP90-like ATPase superfamily",
+       "type": "HOMOLOGOUS_SUPERFAMILY",
+       "goXRefs": []
+      }
+     },
+     "locations": [
+      {
+       "start": 302,
+       "end": 468,
+       "representative": false,
+       "hmmLength": 190,
+       "location-fragments": [
+        {
+         "start": 302,
+         "end": 468,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 4.71e-44,
+     "model-ac": "0039624"
+    },
+    {
+     "signature": {
+      "accession": "G3DSA:1.10.287.130:FF:000001",
+      "name": null,
+      "description": "Two-component sensor histidine kinase",
+      "signatureLibraryRelease": {
+       "library": "FUNFAM",
+       "version": "4.3.0"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 246,
+       "end": 314,
+       "representative": false,
+       "hmmStart": 3,
+       "hmmEnd": 71,
+       "hmmLength": 72,
+       "hmmBounds": "COMPLETE",
+       "evalue": 6.1e-21,
+       "score": 76.1,
+       "envelopeStart": 246,
+       "envelopeEnd": 314,
+       "postProcessed": false,
+       "location-fragments": [
+        {
+         "start": 246,
+         "end": 314,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 3e-21,
+     "score": 77.1,
+     "model-ac": "1.10.287.130-FF-000001"
+    },
+    {
+     "signature": {
+      "accession": "PIRSR026389-1",
+      "name": "PIRSR026389-1",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "PIRSR",
+       "version": "2023_05"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 397,
+       "end": 462,
+       "representative": false,
+       "hmmStart": 513,
+       "hmmEnd": 579,
+       "hmmLength": 740,
+       "evalue": 3.1e-06,
+       "score": 11.5,
+       "envelopeStart": 1,
+       "envelopeEnd": 2,
+       "location-fragments": [
+        {
+         "start": 397,
+         "end": 462,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 3.1e-06,
+     "score": 11.5,
+     "scope": null,
+     "model-ac": "PIRSR026389-1"
+    },
+    {
+     "signature": {
+      "accession": "G3DSA:1.10.287.130",
+      "name": "",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "GENE3D",
+       "version": "4.3.0"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 236,
+       "end": 314,
+       "representative": false,
+       "hmmStart": 8,
+       "hmmEnd": 86,
+       "hmmLength": 90,
+       "hmmBounds": "C_TERMINAL_COMPLETE",
+       "evalue": 1.8e-17,
+       "score": 65.0,
+       "envelopeStart": 233,
+       "envelopeEnd": 314,
+       "postProcessed": true,
+       "location-fragments": [
+        {
+         "start": 236,
+         "end": 314,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "evalue": 9.4e-18,
+     "score": 66.0,
+     "model-ac": "4jauA01"
+    },
+    {
+     "signature": {
+      "accession": "PTHR45436",
+      "name": "SENSOR HISTIDINE KINASE YKOH",
+      "description": null,
+      "signatureLibraryRelease": {
+       "library": "PANTHER",
+       "version": "18.0"
+      },
+      "entry": {
+       "accession": "IPR050428",
+       "name": "TCS_sensor_his_kinase",
+       "description": "Two-component system sensor histidine kinase",
+       "type": "FAMILY",
+       "goXRefs": []
+      }
+     },
+     "locations": [
+      {
+       "start": 8,
+       "end": 473,
+       "representative": false,
+       "hmmStart": 5,
+       "hmmEnd": 461,
+       "hmmLength": 0,
+       "hmmBounds": "INCOMPLETE",
+       "envelopeStart": 1,
+       "envelopeEnd": 476,
+       "location-fragments": [
+        {
+         "start": 8,
+         "end": 473,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "accession": "PTHR45436:SF5",
+     "name": "SENSOR HISTIDINE KINASE TRCS",
+     "evalue": 7e-96,
+     "score": 333.8,
+     "proteinClass": "PC00265",
+     "graftPoint": "MYCTU|Gene_OrderedLocusName=Rv0758|UniProtKB=P71815",
+     "goXRefs": [
+      {
+       "name": "phosphorelay signal transduction system",
+       "databaseName": "GO",
+       "category": "BIOLOGICAL_PROCESS",
+       "id": "GO:0000160"
+      },
+      {
+       "name": "plasma membrane",
+       "databaseName": "GO",
+       "category": "CELLULAR_COMPONENT",
+       "id": "GO:0005886"
+      }
+     ],
+     "model-ac": "PTHR45436:SF5"
+    },
+    {
+     "signature": {
+      "accession": "SIGNAL_PEPTIDE_H_REGION",
+      "name": "Signal peptide H-region",
+      "description": "Hydrophobic region of a signal peptide.",
+      "signatureLibraryRelease": {
+       "library": "PHOBIUS",
+       "version": "1.01"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 15,
+       "end": 27,
+       "representative": false,
+       "location-fragments": [
+        {
+         "start": 15,
+         "end": 27,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "SIGNAL_PEPTIDE_H_REGION"
+    },
+    {
+     "signature": {
+      "accession": "PS50885",
+      "name": "HAMP",
+      "description": "HAMP domain profile.",
+      "signatureLibraryRelease": {
+       "library": "PROSITE_PROFILES",
+       "version": "2023_05"
+      },
+      "entry": {
+       "accession": "IPR003660",
+       "name": "HAMP_dom",
+       "description": "HAMP domain",
+       "type": "DOMAIN",
+       "goXRefs": [
+        {
+         "name": "membrane",
+         "databaseName": "GO",
+         "category": "CELLULAR_COMPONENT",
+         "id": "GO:0016020"
+        },
+        {
+         "name": "signal transduction",
+         "databaseName": "GO",
+         "category": "BIOLOGICAL_PROCESS",
+         "id": "GO:0007165"
+        }
+       ]
+      }
+     },
+     "locations": [
+      {
+       "start": 181,
+       "end": 234,
+       "representative": true,
+       "score": 10.308855,
+       "alignment": "RRSLRPLAEFEQTAAAIGAGQLDRRVPQwHpRTEVGRLSLALNGMLAQIQRAVA",
+       "location-fragments": [
+        {
+         "start": 181,
+         "end": 234,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "PS50885"
+    },
+    {
+     "signature": {
+      "accession": "CYTOPLASMIC_DOMAIN",
+      "name": "Cytoplasmic domain",
+      "description": "Region of a membrane-bound protein predicted to be outside the membrane, in the cytoplasm.",
+      "signatureLibraryRelease": {
+       "library": "PHOBIUS",
+       "version": "1.01"
+      },
+      "entry": null
+     },
+     "locations": [
+      {
+       "start": 181,
+       "end": 485,
+       "representative": false,
+       "location-fragments": [
+        {
+         "start": 181,
+         "end": 485,
+         "dc-status": "CONTINUOUS"
+        }
+       ]
+      }
+     ],
+     "model-ac": "CYTOPLASMIC_DOMAIN"
+    }
+   ],
+   "xref": [
+    {
+     "name": "EMBOSS_001",
+     "id": "EMBOSS_001"
+    }
+   ]
+  }
+ ]
+}

@@ -6,9 +6,9 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from playwright.sync_api import expect
-from test_predictions import prediction_data  # noqa: F401
 
 from amigo3.api import create_app
+from tests.test_predictions import prediction_data  # noqa: F401
 
 
 @pytest.fixture

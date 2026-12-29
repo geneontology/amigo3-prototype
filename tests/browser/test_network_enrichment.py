@@ -2,6 +2,9 @@ import re
 
 from playwright.sync_api import expect
 
+from tests.browser.links import stored_params
+from tests.browser.waiting import wait_until
+
 
 def test_network_gene_set_workflow_edges_export_and_share(page, tmp_path):
     page.goto(
@@ -49,7 +52,7 @@ def test_network_gene_set_workflow_edges_export_and_share(page, tmp_path):
     assert "connections\tby_fdr\tneighbor_ids\toverlap_ids" in text
     assert "# network_null:" in text and "# network_policy:" in text
     assert "# counts:" in text and "# truncated: false" in text
-    expect(page).to_have_url(re.compile(r"network_taxon=NCBITaxon%3A9606"))
+    assert stored_params(page)["network_taxon"] == "NCBITaxon:9606"
     expect(page).to_have_url(re.compile(r"view="))
     # Follow a real source link, then return via the exact shared URL.
     shared_url = page.url
@@ -90,8 +93,8 @@ def test_network_mobile_and_unavailable_species(page):
     expect(page.locator("#network-summary")).to_be_visible()
     page.locator("#show-all").check()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.locator("#species").select_option("pombe")
-    expect(page.locator("#network-options-status")).to_contain_text("No catalog-mapped GO-CAM network")
+    # Species without a GO-CAM network cannot be chosen for network methods.
+    expect(page.locator("#species option[value=pombe]")).to_have_attribute("disabled", "")
 
 
 def test_network_source_text_is_escaped(page):
@@ -156,6 +159,7 @@ def test_network_graph_counts_roles_evidence_export_and_shared_view(page):
     with page.expect_download() as download:
         page.locator("#network-png").click()
     assert download.value.path().read_bytes().startswith(b"\x89PNG")
+    assert download.value.suggested_filename.startswith("connections-GO-")
     page.locator("#network-fit").click()
     page.locator("#graph-term").select_option("GO:0004672")
     expect(page).to_have_url(re.compile(r"graph_term=GO%3A0004672"))
@@ -197,7 +201,7 @@ def test_network_graph_overlap_and_rerun_uses_new_pairs(page):
     page.locator("#genes").fill("GENE1,GENE2")
     page.locator("#enrichment-form button[type=submit]").click()
     expect(page.locator("#network-summary")).to_contain_text("Exhaustive comparison")
-    page.wait_for_function(NETWORK_CY + "?.nodes('.both').length === 1")
+    wait_until(page, NETWORK_CY + "?.nodes('.both').length === 1")
     assert page.evaluate(NETWORK_CY + ".nodes('.study').length") == 1
     # No gene is in both sets merely because its neighbor is annotated.
     assert page.evaluate(NETWORK_CY + ".nodes('.neighbor').length") == 0

@@ -4,9 +4,11 @@ import hashlib
 import json
 from collections import Counter, defaultdict, deque
 from functools import lru_cache
-from itertools import combinations
 
 import networkx as nx
+
+from amigo3.db import has_table
+from amigo3.gene_network import read_network
 
 POLICY = "gocam-local-pagerank-v1"
 RESTART = 0.15
@@ -81,10 +83,56 @@ def local_neighborhood(
     return best, best_score, fallback
 
 
+def gene_pairs(edges) -> tuple:
+    return tuple(sorted({tuple(sorted((a, b))) for a, b in edges if a != b}))
+
+
+def collection_id(taxon, pairs) -> str:
+    """Names the neighborhoods of one graph under this policy, before they are computed."""
+    settings = [POLICY, RESTART, EPSILON, MAX_SIZE, WHOLE_COMPONENT_THRESHOLD, taxon, pairs]
+    return hashlib.sha256(json.dumps(settings).encode()).hexdigest()
+
+
 def communities(taxon, edges):
     """Legacy entry point; returns overlapping sets, not a disjoint partition."""
-    pairs = tuple(sorted({tuple(sorted((a, b))) for a, b in edges if a != b}))
-    return _communities(taxon, pairs)
+    return _communities(taxon, gene_pairs(edges))
+
+
+def load_neighborhoods(db) -> list[dict]:
+    """Store every taxon's neighborhoods in the build, since finding them takes seconds per request."""
+    db.execute("CREATE TABLE network_neighborhoods(collection_id VARCHAR, taxon VARCHAR, document VARCHAR)")
+    graph, report = read_network(db), []
+    genes = defaultdict(set)
+    for species, taxon, gene in db.execute("SELECT species, taxon_id, id FROM genes").fetchall():
+        if taxon in graph.coverage:
+            genes[species, taxon].add(gene)
+    for (species, taxon), ids in sorted(genes.items()):
+        _, edges = graph.catalog_graph(taxon, ids)
+        if not edges:
+            continue
+        memberships, metadata = communities(taxon, [(a, b) for a, b, _ in edges])
+        db.execute(
+            "INSERT INTO network_neighborhoods VALUES (?, ?, ?)",
+            [metadata["collection_id"], taxon, json.dumps([memberships, metadata])],
+        )
+        report.append(
+            {"species": species, "taxon": taxon}
+            | {k: metadata[k] for k in ("reference_nodes", "reference_edges", "communities")}
+        )
+    return report
+
+
+def stored_communities(db, taxon, edges):
+    """`communities`, read from the build when it holds them for exactly this graph and policy."""
+    if has_table(db, "network_neighborhoods"):
+        row = db.execute(
+            "SELECT document FROM network_neighborhoods WHERE collection_id=?",
+            [collection_id(taxon, gene_pairs(edges))],
+        ).fetchone()
+        if row:
+            memberships, metadata = json.loads(row[0])
+            return tuple((ident, tuple(genes)) for ident, genes in memberships), metadata
+    return communities(taxon, edges)
 
 
 @lru_cache(maxsize=8)
@@ -110,9 +158,7 @@ def _communities(taxon, pairs):
     memberships = tuple(
         ("GN:" + hashlib.sha256(json.dumps([taxon, gs]).encode()).hexdigest()[:16], gs) for gs in groups
     )
-    collection_id = hashlib.sha256(
-        json.dumps([POLICY, RESTART, EPSILON, MAX_SIZE, WHOLE_COMPONENT_THRESHOLD, taxon, pairs]).encode()
-    ).hexdigest()
+    collection = collection_id(taxon, pairs)
     metadata = {
         "policy": POLICY,
         "algorithm": "Personalized PageRank with a bounded conductance sweep",
@@ -129,8 +175,8 @@ def _communities(taxon, pairs):
         "deduplication": "identical reference memberships only",
         "fallback_policy": "seed plus first neighbor if no eligible sweep prefix",
         "weighted": False,
-        "collection_id": collection_id,
-        "partition_id": collection_id,  # Compatibility alias; no longer a partition.
+        "collection_id": collection,
+        "partition_id": collection,  # Compatibility alias; no longer a partition.
         "reference_nodes": graph.number_of_nodes(),
         "reference_edges": len(pairs),
         "communities": len(groups),
@@ -183,15 +229,18 @@ def describe(memberships, adjacency, labels, go_sets, go_labels, metadata=None):
 
 
 def overview(ctx, terms, returned):
+    """Every background neighborhood, and the background members of the returned ones.
+
+    Lines between neighborhoods count shared genes. There are tens of thousands of such
+    pairs and a page draws few of them, so it counts them from the members it needs.
+    """
     by_gene = defaultdict(set)
     for ident, genes in ctx["communities"].items():
         for gene in genes & ctx["universe"]:
             by_gene[gene].add(ident)
-    internal, shared = Counter(), Counter()
+    internal = Counter()
     for a, b, _ in ctx["edges"]:
         internal.update(by_gene[a] & by_gene[b])
-    for neighborhoods in by_gene.values():
-        shared.update(combinations(sorted(neighborhoods), 2))
     scores = {t["id"]: t for t in terms}
     nodes = []
     for ident, reference in ctx["communities"].items():
@@ -208,6 +257,7 @@ def overview(ctx, terms, returned):
                 "internal_edges": internal[ident],
                 "tested": score is not None,
                 "returned": ident in returned,
+                **({"members": sorted(members)} if ident in returned else {}),
                 **{k: score[k] if score else None for k in ("connections", "expected", "p_value", "by_fdr")},
             }
         )
@@ -215,8 +265,5 @@ def overview(ctx, terms, returned):
         **{k: v for k, v in ctx["partition"].items() if k != "definitions"},
         "nodes": nodes,
         "edge_kind": "shared_genes",
-        "edges": [
-            {"source": a, "target": b, "shared_genes": count} for (a, b), count in sorted(shared.items())
-        ],
         "go_context_policy": "Descriptive BP overlap (all evidence), ranked by Jaccard on reference graph; no GO significance test",
     }

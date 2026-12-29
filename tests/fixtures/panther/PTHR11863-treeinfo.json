@@ -1,0 +1,1365 @@
+{
+ "search": {
+  "product": {
+   "source": "PANTHERDB",
+   "version": 19
+  },
+  "search_type": "Tree information for family",
+  "parameters": {
+   "taxonFltr": "9606,10090,7227,6239,284812,559292,3702,44689,367110,3694",
+   "family": "PTHR11863"
+  },
+  "tree_topology": {
+   "annotation_node": {
+    "prop_sf_id": "PTHR11863:SF226",
+    "event_type": "HORIZ_TRANSFER",
+    "persistent_id": "PTN004315657",
+    "children": {
+     "annotation_node": [
+      {
+       "prop_sf_id": "PTHR11863:SF226",
+       "event_type": "SPECIATION",
+       "persistent_id": "PTN008528768",
+       "species": "Eukaryota",
+       "children": {
+        "annotation_node": [
+         {
+          "persistent_id": "PTN000221192",
+          "branch_length": 0.887,
+          "prop_sf_id": "PTHR11863:SF226",
+          "event_type": "SPECIATION",
+          "species": "Opisthokonts",
+          "children": {
+           "annotation_node": [
+            {
+             "persistent_id": "PTN000221199",
+             "branch_length": 0.911,
+             "prop_sf_id": "PTHR11863:SF226",
+             "event_type": "SPECIATION",
+             "species": "Euarchontoglires",
+             "children": {
+              "annotation_node": [
+               {
+                "persistent_id": "PTN002484054",
+                "organism": "Homo sapiens",
+                "gene_symbol": "SC5D",
+                "node_name": "HUMAN|HGNC=10547|UniProtKB=O75845",
+                "branch_length": 0.917,
+                "prop_sf_id": "PTHR11863:SF226",
+                "tree_node_type": "LEAF",
+                "definition": "Lathosterol oxidase",
+                "gene_id": "HGNC:10547",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               },
+               {
+                "persistent_id": "PTN000221206",
+                "organism": "Mus musculus",
+                "gene_symbol": "Sc5d",
+                "node_name": "MOUSE|MGI=MGI=1353611|UniProtKB=O88822",
+                "branch_length": 0.928,
+                "prop_sf_id": "PTHR11863:SF226",
+                "tree_node_type": "LEAF",
+                "definition": "Lathosterol oxidase",
+                "gene_id": "MGI:MGI=1353611",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "taxonomic_range": "Euarchontoglires",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            },
+            {
+             "prop_sf_id": "PTHR11863:SF226",
+             "event_type": "DUPLICATION",
+             "persistent_id": "PTN000221227",
+             "children": {
+              "annotation_node": [
+               {
+                "persistent_id": "PTN000221228",
+                "organism": "Neurospora crassa",
+                "gene_symbol": "NCU04983",
+                "node_name": "NEUCR|EnsemblGenome=NCU04983|UniProtKB=Q7S102",
+                "branch_length": 1.08,
+                "prop_sf_id": "PTHR11863:SF215",
+                "tree_node_type": "LEAF",
+                "definition": "Lathosterol oxidase",
+                "gene_id": "EnsemblGenome:NCU04983",
+                "sf_name": "DELTA(7)-STEROL 5(6)-DESATURASE ERG3C"
+               },
+               {
+                "persistent_id": "PTN000221218",
+                "branch_length": 0.249,
+                "prop_sf_id": "PTHR11863:SF226",
+                "event_type": "SPECIATION",
+                "species": "Ascomycota",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN000221219",
+                   "branch_length": 0.113,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "event_type": "SPECIATION",
+                   "species": "Pezizomycotina-Saccharomycotina",
+                   "children": {
+                    "annotation_node": [
+                     {
+                      "persistent_id": "PTN000221221",
+                      "organism": "Saccharomyces cerevisiae",
+                      "gene_symbol": "ERG3",
+                      "node_name": "YEAST|SGD=S000004046|UniProtKB=P32353",
+                      "branch_length": 0.312,
+                      "prop_sf_id": "PTHR11863:SF226",
+                      "tree_node_type": "LEAF",
+                      "definition": "Delta(7)-sterol 5(6)-desaturase ERG3",
+                      "gene_id": "SGD:S000004046",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                     },
+                     {
+                      "persistent_id": "PTN000221229",
+                      "organism": "Neurospora crassa",
+                      "gene_symbol": "NCU06207",
+                      "node_name": "NEUCR|EnsemblGenome=NCU06207|UniProtKB=Q7SBB6",
+                      "branch_length": 0.326,
+                      "prop_sf_id": "PTHR11863:SF226",
+                      "tree_node_type": "LEAF",
+                      "definition": "Probable Delta(7)-sterol 5(6)-desaturase",
+                      "gene_id": "EnsemblGenome:NCU06207",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                     }
+                    ]
+                   },
+                   "tree_node_type": "INTERNAL",
+                   "taxonomic_range": "Pezizomycotina-Saccharomycotina",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  },
+                  {
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "event_type": "DUPLICATION",
+                   "persistent_id": "PTN000221230",
+                   "children": {
+                    "annotation_node": [
+                     {
+                      "persistent_id": "PTN000221231",
+                      "organism": "Schizosaccharomyces pombe",
+                      "gene_symbol": "erg32",
+                      "node_name": "SCHPO|PomBase=SPBC27B12.03c|UniProtKB=O13666",
+                      "branch_length": 0.394,
+                      "prop_sf_id": "PTHR11863:SF226",
+                      "tree_node_type": "LEAF",
+                      "definition": "Delta(7)-sterol 5(6)-desaturase erg32",
+                      "gene_id": "PomBase:SPBC27B12.03c",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                     },
+                     {
+                      "persistent_id": "PTN000221232",
+                      "organism": "Schizosaccharomyces pombe",
+                      "gene_symbol": "erg31",
+                      "node_name": "SCHPO|PomBase=SPAC1687.16c|UniProtKB=O94457",
+                      "branch_length": 0.316,
+                      "prop_sf_id": "PTHR11863:SF222",
+                      "tree_node_type": "LEAF",
+                      "definition": "Delta(7)-sterol 5(6)-desaturase erg31",
+                      "gene_id": "PomBase:SPAC1687.16c",
+                      "sf_name": "DELTA(7)-STEROL 5(6)-DESATURASE ERG31"
+                     }
+                    ]
+                   },
+                   "tree_node_type": "INTERNAL",
+                   "branch_length": 0.186,
+                   "taxonomic_range": "Schizosaccharomyces",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "taxonomic_range": "Ascomycota",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "branch_length": 0.912,
+             "taxonomic_range": "Dikarya",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            }
+           ]
+          },
+          "tree_node_type": "INTERNAL",
+          "taxonomic_range": "Opisthokonts",
+          "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+         },
+         {
+          "prop_sf_id": "PTHR11863:SF226",
+          "event_type": "DUPLICATION",
+          "persistent_id": "PTN008528778",
+          "children": {
+           "annotation_node": [
+            {
+             "prop_sf_id": "PTHR11863:SF193",
+             "event_type": "DUPLICATION",
+             "persistent_id": "PTN004315661",
+             "children": {
+              "annotation_node": [
+               {
+                "persistent_id": "PTN004315736",
+                "branch_length": 1.2790000000000001,
+                "prop_sf_id": "PTHR11863:SF66",
+                "event_type": "SPECIATION",
+                "species": "eurosids",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN000221426",
+                   "organism": "Arabidopsis thaliana",
+                   "gene_symbol": "CER3",
+                   "node_name": "ARATH|TAIR=locus=2174368|UniProtKB=Q8H1Z0",
+                   "branch_length": 1.366,
+                   "prop_sf_id": "PTHR11863:SF66",
+                   "tree_node_type": "LEAF",
+                   "definition": "Very-long-chain aldehyde decarbonylase CER3",
+                   "gene_id": "TAIR:locus=2174368",
+                   "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER3"
+                  },
+                  {
+                   "prop_sf_id": "PTHR11863:SF66",
+                   "event_type": "DUPLICATION",
+                   "persistent_id": "PTN007544342",
+                   "children": {
+                    "annotation_node": [
+                     {
+                      "persistent_id": "PTN002275143",
+                      "organism": "Populus trichocarpa",
+                      "gene_symbol": "POPTR_006G177500",
+                      "node_name": "POPTR|EnsemblGenome=POPTR_006G177500v3|UniProtKB=A0A2K2A3Y7",
+                      "branch_length": 0.127,
+                      "prop_sf_id": "PTHR11863:SF66",
+                      "tree_node_type": "LEAF",
+                      "definition": "Fatty acid hydroxylase domain-containing protein",
+                      "gene_id": "EnsemblGenome:POPTR_006G177500v3",
+                      "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER3"
+                     },
+                     {
+                      "persistent_id": "PTN007544343",
+                      "organism": "Populus trichocarpa",
+                      "gene_symbol": "POPTR_018G099400",
+                      "node_name": "POPTR|EnsemblGenome=POPTR_018G099400v3|UniProtKB=A0A2K1WYP2",
+                      "branch_length": 0.116,
+                      "prop_sf_id": "PTHR11863:SF66",
+                      "tree_node_type": "LEAF",
+                      "definition": "Fatty acid hydroxylase domain-containing protein",
+                      "gene_id": "EnsemblGenome:POPTR_018G099400v3",
+                      "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER3"
+                     }
+                    ]
+                   },
+                   "tree_node_type": "INTERNAL",
+                   "branch_length": 1.3350000000000002,
+                   "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER3"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "taxonomic_range": "eurosids",
+                "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER3"
+               },
+               {
+                "prop_sf_id": "PTHR11863:SF193",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN008528797",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "prop_sf_id": "PTHR11863:SF230",
+                   "event_type": "DUPLICATION",
+                   "persistent_id": "PTN002275146",
+                   "children": {
+                    "annotation_node": [
+                     {
+                      "persistent_id": "PTN002275148",
+                      "organism": "Populus trichocarpa",
+                      "gene_symbol": "POPTR_014G152900",
+                      "node_name": "POPTR|EnsemblGenome=POPTR_014G152900v3|UniProtKB=U5FT01",
+                      "branch_length": 0.016,
+                      "prop_sf_id": "PTHR11863:SF230",
+                      "tree_node_type": "LEAF",
+                      "definition": "Fatty acid hydroxylase domain-containing protein",
+                      "gene_id": "EnsemblGenome:POPTR_014G152900v3",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN"
+                     },
+                     {
+                      "persistent_id": "PTN004315939",
+                      "organism": "Populus trichocarpa",
+                      "gene_symbol": "POPTR_014G152600",
+                      "node_name": "POPTR|EnsemblGenome=POPTR_014G152600v3|UniProtKB=A0A2K1XW83",
+                      "branch_length": 0.005,
+                      "prop_sf_id": "PTHR11863:SF230",
+                      "tree_node_type": "LEAF",
+                      "definition": "Fatty acid hydroxylase domain-containing protein",
+                      "gene_id": "EnsemblGenome:POPTR_014G152600v3",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN"
+                     },
+                     {
+                      "persistent_id": "PTN004315940",
+                      "organism": "Populus trichocarpa",
+                      "gene_symbol": "POPTR_014G152300",
+                      "node_name": "POPTR|EnsemblGenome=POPTR_014G152300v3|UniProtKB=A0A2K1XW77",
+                      "branch_length": 0.005,
+                      "prop_sf_id": "PTHR11863:SF230",
+                      "tree_node_type": "LEAF",
+                      "definition": "Fatty acid hydroxylase domain-containing protein",
+                      "gene_id": "EnsemblGenome:POPTR_014G152300v3",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN"
+                     }
+                    ]
+                   },
+                   "tree_node_type": "INTERNAL",
+                   "branch_length": 1.3110000000000002,
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN"
+                  },
+                  {
+                   "persistent_id": "PTN004315908",
+                   "branch_length": 0.027,
+                   "prop_sf_id": "PTHR11863:SF193",
+                   "event_type": "SPECIATION",
+                   "species": "eurosids",
+                   "children": {
+                    "annotation_node": [
+                     {
+                      "prop_sf_id": "PTHR11863:SF193",
+                      "event_type": "DUPLICATION",
+                      "persistent_id": "PTN004315911",
+                      "children": {
+                       "annotation_node": [
+                        {
+                         "prop_sf_id": "PTHR11863:SF199",
+                         "event_type": "DUPLICATION",
+                         "persistent_id": "PTN008528799",
+                         "children": {
+                          "annotation_node": [
+                           {
+                            "persistent_id": "PTN000221435",
+                            "organism": "Arabidopsis thaliana",
+                            "gene_symbol": "At1g02190",
+                            "node_name": "ARATH|TAIR=locus=2204813|UniProtKB=F4HVX7",
+                            "branch_length": 0.194,
+                            "prop_sf_id": "PTHR11863:SF199",
+                            "tree_node_type": "LEAF",
+                            "definition": "Protein CER1-like 1",
+                            "gene_id": "TAIR:locus=2204813",
+                            "sf_name": "PROTEIN CER1-LIKE 1-RELATED"
+                           },
+                           {
+                            "persistent_id": "PTN000221434",
+                            "organism": "Arabidopsis thaliana",
+                            "gene_symbol": "At2g37700",
+                            "node_name": "ARATH|TAIR=locus=2040666|UniProtKB=F4IR05",
+                            "branch_length": 0.086,
+                            "prop_sf_id": "PTHR11863:SF199",
+                            "tree_node_type": "LEAF",
+                            "definition": "Protein CER1-like 2",
+                            "gene_id": "TAIR:locus=2040666",
+                            "sf_name": "PROTEIN CER1-LIKE 1-RELATED"
+                           }
+                          ]
+                         },
+                         "tree_node_type": "INTERNAL",
+                         "branch_length": 0.125,
+                         "sf_name": "PROTEIN CER1-LIKE 1-RELATED"
+                        },
+                        {
+                         "persistent_id": "PTN000221436",
+                         "organism": "Arabidopsis thaliana",
+                         "gene_symbol": "CER1",
+                         "node_name": "ARATH|TAIR=locus=2827068|UniProtKB=F4HVY0",
+                         "branch_length": 0.157,
+                         "prop_sf_id": "PTHR11863:SF193",
+                         "tree_node_type": "LEAF",
+                         "definition": "Very-long-chain aldehyde decarbonylase CER1",
+                         "gene_id": "TAIR:locus=2827068",
+                         "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER1"
+                        }
+                       ]
+                      },
+                      "tree_node_type": "INTERNAL",
+                      "branch_length": 0.104,
+                      "taxonomic_range": "Brassicaceae",
+                      "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER1"
+                     },
+                     {
+                      "persistent_id": "PTN007544491",
+                      "organism": "Populus trichocarpa",
+                      "gene_symbol": "POPTR_014G180300",
+                      "node_name": "POPTR|EnsemblGenome=POPTR_014G180300v3|UniProtKB=A0A2K1XXT6",
+                      "branch_length": 0.119,
+                      "prop_sf_id": "PTHR11863:SF193",
+                      "tree_node_type": "LEAF",
+                      "definition": "Fatty acid hydroxylase domain-containing protein",
+                      "gene_id": "EnsemblGenome:POPTR_014G180300v3",
+                      "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER1"
+                     }
+                    ]
+                   },
+                   "tree_node_type": "INTERNAL",
+                   "taxonomic_range": "eurosids",
+                   "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER1"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 1.219,
+                "taxonomic_range": "eurosids",
+                "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER1"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "branch_length": 1.175,
+             "taxonomic_range": "Embryophyta",
+             "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE CER1"
+            },
+            {
+             "persistent_id": "PTN004315618",
+             "branch_length": 1.037,
+             "prop_sf_id": "PTHR11863:SF226",
+             "event_type": "SPECIATION",
+             "species": "eurosids",
+             "children": {
+              "annotation_node": [
+               {
+                "prop_sf_id": "PTHR11863:SF226",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN001373678",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN000221244",
+                   "organism": "Arabidopsis thaliana",
+                   "gene_symbol": "HDF7",
+                   "node_name": "ARATH|TAIR=locus=2076899|UniProtKB=Q9M883",
+                   "branch_length": 1.159,
+                   "prop_sf_id": "PTHR11863:SF136",
+                   "tree_node_type": "LEAF",
+                   "definition": "Putative Delta(7)-sterol-C5(6)-desaturase 2",
+                   "gene_id": "TAIR:locus=2076899",
+                   "sf_name": "DELTA(7)-STEROL-C5(6)-DESATURASE 2-RELATED"
+                  },
+                  {
+                   "persistent_id": "PTN001373679",
+                   "organism": "Arabidopsis thaliana",
+                   "gene_symbol": "STE1",
+                   "node_name": "ARATH|TAIR=locus=2076884|UniProtKB=Q39208",
+                   "branch_length": 1.165,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Delta(7)-sterol-C5(6)-desaturase 1",
+                   "gene_id": "TAIR:locus=2076884",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 1.117,
+                "taxonomic_range": "Brassicaceae",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               },
+               {
+                "prop_sf_id": "PTHR11863:SF226",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN002275157",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN002275158",
+                   "organism": "Populus trichocarpa",
+                   "gene_symbol": "POPTR_017G116600",
+                   "node_name": "POPTR|EnsemblGenome=POPTR_017G116600v3|UniProtKB=U5GFZ7",
+                   "branch_length": 0.054,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Fatty acid hydroxylase domain-containing protein",
+                   "gene_id": "EnsemblGenome:POPTR_017G116600v3",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  },
+                  {
+                   "persistent_id": "PTN001724683",
+                   "organism": "Populus trichocarpa",
+                   "gene_symbol": "POPTR_004G097500",
+                   "node_name": "POPTR|EnsemblGenome=POPTR_004G097500v3|UniProtKB=B9H316",
+                   "branch_length": 0.024,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Fatty acid hydroxylase domain-containing protein",
+                   "gene_id": "EnsemblGenome:POPTR_004G097500v3",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 1.067,
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "taxonomic_range": "eurosids",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            }
+           ]
+          },
+          "tree_node_type": "INTERNAL",
+          "branch_length": 1.006,
+          "taxonomic_range": "SAR/HA_supergroup",
+          "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+         }
+        ]
+       },
+       "tree_node_type": "INTERNAL",
+       "branch_length": 0.579,
+       "taxonomic_range": "Eukaryota",
+       "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+      },
+      {
+       "persistent_id": "PTN000221246",
+       "branch_length": 0.553,
+       "prop_sf_id": "PTHR11863:SF226",
+       "event_type": "SPECIATION",
+       "species": "Eukaryota",
+       "children": {
+        "annotation_node": [
+         {
+          "persistent_id": "PTN000221247",
+          "branch_length": 0.492,
+          "prop_sf_id": "PTHR11863:SF226",
+          "event_type": "SPECIATION",
+          "species": "Unikonts",
+          "children": {
+           "annotation_node": [
+            {
+             "persistent_id": "PTN000221313",
+             "branch_length": 0.103,
+             "prop_sf_id": "PTHR11863:SF226",
+             "event_type": "SPECIATION",
+             "species": "Opisthokonts",
+             "children": {
+              "annotation_node": [
+               {
+                "prop_sf_id": "PTHR11863:SF226",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN000221248",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN000221250",
+                   "branch_length": 0.217,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "event_type": "SPECIATION",
+                   "species": "Bilateria",
+                   "children": {
+                    "annotation_node": [
+                     {
+                      "persistent_id": "PTN000221259",
+                      "branch_length": 0.235,
+                      "prop_sf_id": "PTHR11863:SF226",
+                      "event_type": "SPECIATION",
+                      "species": "Euarchontoglires",
+                      "children": {
+                       "annotation_node": [
+                        {
+                         "persistent_id": "PTN002484041",
+                         "organism": "Homo sapiens",
+                         "gene_symbol": "FAXDC2",
+                         "node_name": "HUMAN|HGNC=1334|UniProtKB=Q96IV6",
+                         "branch_length": 0.241,
+                         "prop_sf_id": "PTHR11863:SF226",
+                         "tree_node_type": "LEAF",
+                         "definition": "Fatty acid hydroxylase domain-containing protein 2",
+                         "gene_id": "HGNC:1334",
+                         "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                        },
+                        {
+                         "persistent_id": "PTN004315328",
+                         "organism": "Mus musculus",
+                         "gene_symbol": "Faxdc2",
+                         "node_name": "MOUSE|MGI=MGI=3651124|UniProtKB=A0A1W2P6W1",
+                         "branch_length": 0.405,
+                         "prop_sf_id": "PTHR11863:SF226",
+                         "tree_node_type": "LEAF",
+                         "definition": "Predicted gene 12248",
+                         "gene_id": "MGI:MGI=3651124",
+                         "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                        }
+                       ]
+                      },
+                      "tree_node_type": "INTERNAL",
+                      "taxonomic_range": "Euarchontoglires",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                     },
+                     {
+                      "persistent_id": "PTN000221288",
+                      "branch_length": 0.396,
+                      "prop_sf_id": "PTHR11863:SF226",
+                      "event_type": "SPECIATION",
+                      "species": "Ecdysozoa",
+                      "children": {
+                       "annotation_node": [
+                        {
+                         "prop_sf_id": "PTHR11863:SF226",
+                         "event_type": "DUPLICATION",
+                         "persistent_id": "PTN000221289",
+                         "children": {
+                          "annotation_node": [
+                           {
+                            "persistent_id": "PTN000221291",
+                            "organism": "Caenorhabditis elegans",
+                            "gene_symbol": "CELE_F49E12.10",
+                            "node_name": "CAEEL|WormBase=WBGene00009903|UniProtKB=Q20612",
+                            "branch_length": 0.818,
+                            "prop_sf_id": "PTHR11863:SF36",
+                            "tree_node_type": "LEAF",
+                            "definition": "Fatty acid hydroxylase domain-containing protein",
+                            "gene_id": "WormBase:WBGene00009903",
+                            "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN"
+                           },
+                           {
+                            "persistent_id": "PTN000221294",
+                            "organism": "Caenorhabditis elegans",
+                            "gene_symbol": "drd-1",
+                            "node_name": "CAEEL|WormBase=WBGene00009902|UniProtKB=Q20611",
+                            "branch_length": 0.8059999999999999,
+                            "prop_sf_id": "PTHR11863:SF226",
+                            "tree_node_type": "LEAF",
+                            "definition": "Fatty acid hydroxylase domain-containing protein",
+                            "gene_id": "WormBase:WBGene00009902",
+                            "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                           }
+                          ]
+                         },
+                         "tree_node_type": "INTERNAL",
+                         "branch_length": 0.73,
+                         "taxonomic_range": "Caenorhabditis",
+                         "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                        },
+                        {
+                         "prop_sf_id": "PTHR11863:SF226",
+                         "event_type": "DUPLICATION",
+                         "persistent_id": "PTN000221297",
+                         "children": {
+                          "annotation_node": [
+                           {
+                            "persistent_id": "PTN000221298",
+                            "organism": "Drosophila melanogaster",
+                            "gene_symbol": "DmelCG11162",
+                            "node_name": "DROME|FlyBase=FBgn0030509|UniProtKB=Q9VYA2",
+                            "branch_length": 0.692,
+                            "prop_sf_id": "PTHR11863:SF226",
+                            "tree_node_type": "LEAF",
+                            "definition": "Fatty acid hydroxylase domain-containing protein",
+                            "gene_id": "FlyBase:FBgn0030509",
+                            "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                           },
+                           {
+                            "persistent_id": "PTN000221299",
+                            "organism": "Drosophila melanogaster",
+                            "gene_symbol": "DmelCG1998",
+                            "node_name": "DROME|FlyBase=FBgn0030485|UniProtKB=Q9VYD2",
+                            "branch_length": 0.382,
+                            "prop_sf_id": "PTHR11863:SF226",
+                            "tree_node_type": "LEAF",
+                            "definition": "RE26969p",
+                            "gene_id": "FlyBase:FBgn0030485",
+                            "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                           }
+                          ]
+                         },
+                         "tree_node_type": "INTERNAL",
+                         "branch_length": 0.396,
+                         "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                        }
+                       ]
+                      },
+                      "tree_node_type": "INTERNAL",
+                      "taxonomic_range": "Ecdysozoa",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                     }
+                    ]
+                   },
+                   "tree_node_type": "INTERNAL",
+                   "taxonomic_range": "Bilateria",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  },
+                  {
+                   "prop_sf_id": "PTHR11863:SF225",
+                   "event_type": "DUPLICATION",
+                   "persistent_id": "PTN002484044",
+                   "children": {
+                    "annotation_node": [
+                     {
+                      "sf_id": "PTHR11863:SF206",
+                      "persistent_id": "PTN000221314",
+                      "branch_length": 1.081,
+                      "prop_sf_id": "PTHR11863:SF206",
+                      "event_type": "SPECIATION",
+                      "species": "Bilateria",
+                      "children": {
+                       "annotation_node": [
+                        {
+                         "persistent_id": "PTN000221322",
+                         "branch_length": 1.121,
+                         "prop_sf_id": "PTHR11863:SF213",
+                         "event_type": "SPECIATION",
+                         "species": "Euarchontoglires",
+                         "children": {
+                          "annotation_node": [
+                           {
+                            "persistent_id": "PTN002484045",
+                            "organism": "Homo sapiens",
+                            "gene_symbol": "CH25H",
+                            "node_name": "HUMAN|HGNC=1907|UniProtKB=O95992",
+                            "branch_length": 1.126,
+                            "prop_sf_id": "PTHR11863:SF213",
+                            "tree_node_type": "LEAF",
+                            "definition": "Cholesterol 25-hydroxylase",
+                            "gene_id": "HGNC:1907",
+                            "sf_name": "CHOLESTEROL 25-HYDROXYLASE"
+                           },
+                           {
+                            "persistent_id": "PTN000221329",
+                            "organism": "Mus musculus",
+                            "gene_symbol": "Ch25h",
+                            "node_name": "MOUSE|MGI=MGI=1333869|UniProtKB=Q9Z0F5",
+                            "branch_length": 1.193,
+                            "prop_sf_id": "PTHR11863:SF213",
+                            "tree_node_type": "LEAF",
+                            "definition": "Cholesterol 25-hydroxylase",
+                            "gene_id": "MGI:MGI=1333869",
+                            "sf_name": "CHOLESTEROL 25-HYDROXYLASE"
+                           }
+                          ]
+                         },
+                         "tree_node_type": "INTERNAL",
+                         "taxonomic_range": "Euarchontoglires",
+                         "sf_name": "CHOLESTEROL 25-HYDROXYLASE"
+                        },
+                        {
+                         "persistent_id": "PTN000221382",
+                         "organism": "Caenorhabditis elegans",
+                         "gene_symbol": "F35C8.5",
+                         "node_name": "CAEEL|WormBase=WBGene00018036|UniProtKB=Q20027",
+                         "branch_length": 1.113,
+                         "prop_sf_id": "PTHR11863:SF206",
+                         "tree_node_type": "LEAF",
+                         "definition": "Cholesterol 25-hydroxylase-like protein",
+                         "gene_id": "WormBase:WBGene00018036",
+                         "sf_name": "CHOLESTEROL 25-HYDROXYLASE-LIKE PROTEIN"
+                        }
+                       ]
+                      },
+                      "tree_node_type": "INTERNAL",
+                      "taxonomic_range": "Bilateria",
+                      "sf_name": "CHOLESTEROL 25-HYDROXYLASE-LIKE PROTEIN"
+                     },
+                     {
+                      "persistent_id": "PTN000221356",
+                      "branch_length": 0.192,
+                      "prop_sf_id": "PTHR11863:SF225",
+                      "event_type": "SPECIATION",
+                      "species": "Euarchontoglires",
+                      "children": {
+                       "annotation_node": [
+                        {
+                         "persistent_id": "PTN002484047",
+                         "organism": "Homo sapiens",
+                         "gene_symbol": "MSMO1",
+                         "node_name": "HUMAN|HGNC=10545|UniProtKB=Q15800",
+                         "branch_length": 0.192,
+                         "prop_sf_id": "PTHR11863:SF225",
+                         "tree_node_type": "LEAF",
+                         "definition": "Methylsterol monooxygenase 1",
+                         "gene_id": "HGNC:10545",
+                         "sf_name": "METHYLSTEROL MONOOXYGENASE 1"
+                        },
+                        {
+                         "persistent_id": "PTN000221365",
+                         "organism": "Mus musculus",
+                         "gene_symbol": "Msmo1",
+                         "node_name": "MOUSE|MGI=MGI=1913484|UniProtKB=Q9CRA4",
+                         "branch_length": 0.224,
+                         "prop_sf_id": "PTHR11863:SF225",
+                         "tree_node_type": "LEAF",
+                         "definition": "Methylsterol monooxygenase 1",
+                         "gene_id": "MGI:MGI=1913484",
+                         "sf_name": "METHYLSTEROL MONOOXYGENASE 1"
+                        }
+                       ]
+                      },
+                      "tree_node_type": "INTERNAL",
+                      "taxonomic_range": "Euarchontoglires",
+                      "sf_name": "METHYLSTEROL MONOOXYGENASE 1"
+                     }
+                    ]
+                   },
+                   "tree_node_type": "INTERNAL",
+                   "branch_length": 0.192,
+                   "taxonomic_range": "Bilateria",
+                   "sf_name": "METHYLSTEROL MONOOXYGENASE 1"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 0.127,
+                "taxonomic_range": "Eumetazoa",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               },
+               {
+                "persistent_id": "PTN000221384",
+                "branch_length": 0.209,
+                "prop_sf_id": "PTHR11863:SF226",
+                "event_type": "SPECIATION",
+                "species": "Ascomycota",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN000221385",
+                   "branch_length": 0.15,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "event_type": "SPECIATION",
+                   "species": "Pezizomycotina-Saccharomycotina",
+                   "children": {
+                    "annotation_node": [
+                     {
+                      "persistent_id": "PTN000221387",
+                      "organism": "Saccharomyces cerevisiae",
+                      "gene_symbol": "ERG25",
+                      "node_name": "YEAST|SGD=S000003292|UniProtKB=P53045",
+                      "branch_length": 0.28,
+                      "prop_sf_id": "PTHR11863:SF226",
+                      "tree_node_type": "LEAF",
+                      "definition": "C-4 methylsterol oxidase ERG25",
+                      "gene_id": "SGD:S000003292",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                     },
+                     {
+                      "prop_sf_id": "PTHR11863:SF226",
+                      "event_type": "DUPLICATION",
+                      "persistent_id": "PTN002627310",
+                      "children": {
+                       "annotation_node": [
+                        {
+                         "persistent_id": "PTN002275164",
+                         "organism": "Neurospora crassa",
+                         "gene_symbol": "NCU07910",
+                         "node_name": "NEUCR|EnsemblGenome=NCU07910|UniProtKB=Q7SA07",
+                         "branch_length": 0.708,
+                         "prop_sf_id": "PTHR11863:SF107",
+                         "tree_node_type": "LEAF",
+                         "definition": "Fatty acid hydroxylase domain-containing protein",
+                         "gene_id": "EnsemblGenome:NCU07910",
+                         "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN"
+                        },
+                        {
+                         "persistent_id": "PTN002275165",
+                         "organism": "Neurospora crassa",
+                         "gene_symbol": "NCU06402",
+                         "node_name": "NEUCR|EnsemblGenome=NCU06402|UniProtKB=V5INY4",
+                         "branch_length": 0.332,
+                         "prop_sf_id": "PTHR11863:SF226",
+                         "tree_node_type": "LEAF",
+                         "definition": "C-4 methylsterol oxidase",
+                         "gene_id": "EnsemblGenome:NCU06402",
+                         "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                        }
+                       ]
+                      },
+                      "tree_node_type": "INTERNAL",
+                      "branch_length": 0.113,
+                      "taxonomic_range": "Pezizomycotina",
+                      "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                     }
+                    ]
+                   },
+                   "tree_node_type": "INTERNAL",
+                   "taxonomic_range": "Pezizomycotina-Saccharomycotina",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  },
+                  {
+                   "persistent_id": "PTN000221396",
+                   "organism": "Schizosaccharomyces pombe",
+                   "gene_symbol": "erg25",
+                   "node_name": "SCHPO|PomBase=SPAC630.08c|UniProtKB=Q9UUH4",
+                   "branch_length": 0.32699999999999996,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "C-4 methylsterol oxidase erg25",
+                   "gene_id": "PomBase:SPAC630.08c",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "taxonomic_range": "Ascomycota",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "taxonomic_range": "Opisthokonts",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            },
+            {
+             "prop_sf_id": "PTHR11863:SF226",
+             "event_type": "DUPLICATION",
+             "persistent_id": "PTN000933421",
+             "children": {
+              "annotation_node": [
+               {
+                "persistent_id": "PTN000933423",
+                "organism": "Dictyostelium discoideum",
+                "gene_symbol": "DDB_G0279611",
+                "node_name": "DICDI|dictyBase=DDB_G0279611|UniProtKB=Q54WK0",
+                "branch_length": 0.311,
+                "prop_sf_id": "PTHR11863:SF37",
+                "tree_node_type": "LEAF",
+                "definition": "Sterol desaturase family protein",
+                "gene_id": "dictyBase:DDB_G0279611",
+                "sf_name": "STEROL DESATURASE FAMILY PROTEIN"
+               },
+               {
+                "prop_sf_id": "PTHR11863:SF226",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN000221397",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN000221399",
+                   "organism": "Dictyostelium discoideum",
+                   "gene_symbol": "DDB_G0270946",
+                   "node_name": "DICDI|dictyBase=DDB_G0270946|UniProtKB=Q55D52",
+                   "branch_length": 0.222,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Putative methylsterol monooxygenase DDB_G0270946",
+                   "gene_id": "dictyBase:DDB_G0270946",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  },
+                  {
+                   "persistent_id": "PTN000221400",
+                   "organism": "Dictyostelium discoideum",
+                   "gene_symbol": "DDB_G0269788",
+                   "node_name": "DICDI|dictyBase=DDB_G0269788|UniProtKB=Q55D54",
+                   "branch_length": 0.157,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Putative methylsterol monooxygenase DDB_G0269788",
+                   "gene_id": "dictyBase:DDB_G0269788",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 0.232,
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "branch_length": 0.195,
+             "taxonomic_range": "Dictyostelium",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            }
+           ]
+          },
+          "tree_node_type": "INTERNAL",
+          "taxonomic_range": "Unikonts",
+          "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+         },
+         {
+          "prop_sf_id": "PTHR11863:SF226",
+          "event_type": "DUPLICATION",
+          "persistent_id": "PTN000747038",
+          "children": {
+           "annotation_node": [
+            {
+             "persistent_id": "PTN004315438",
+             "branch_length": 1.2690000000000001,
+             "prop_sf_id": "PTHR11863:SF226",
+             "event_type": "SPECIATION",
+             "species": "eurosids",
+             "children": {
+              "annotation_node": [
+               {
+                "prop_sf_id": "PTHR11863:SF226",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN000221417",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN004315446",
+                   "organism": "Arabidopsis thaliana",
+                   "gene_symbol": "SMO1-3",
+                   "node_name": "ARATH|TAIR=locus=6532565841|UniProtKB=F4JLZ6",
+                   "branch_length": 1.3880000000000001,
+                   "prop_sf_id": "PTHR11863:SF238",
+                   "tree_node_type": "LEAF",
+                   "definition": "Methylsterol monooxygenase 1-3",
+                   "gene_id": "TAIR:locus=6532565841",
+                   "sf_name": "METHYLSTEROL MONOOXYGENASE 1-3"
+                  },
+                  {
+                   "persistent_id": "PTN000221420",
+                   "organism": "Arabidopsis thaliana",
+                   "gene_symbol": "SMO1-1",
+                   "node_name": "ARATH|TAIR=locus=2118121|UniProtKB=Q8L7W5",
+                   "branch_length": 1.361,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Methylsterol monooxygenase 1-1",
+                   "gene_id": "TAIR:locus=2118121",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  },
+                  {
+                   "persistent_id": "PTN000221419",
+                   "organism": "Arabidopsis thaliana",
+                   "gene_symbol": "SMO1-2",
+                   "node_name": "ARATH|TAIR=locus=505006515|UniProtKB=Q1EC69",
+                   "branch_length": 1.344,
+                   "prop_sf_id": "PTHR11863:SF197",
+                   "tree_node_type": "LEAF",
+                   "definition": "Methylsterol monooxygenase 1-2",
+                   "gene_id": "TAIR:locus=505006515",
+                   "sf_name": "METHYLSTEROL MONOOXYGENASE 1-2"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 1.312,
+                "taxonomic_range": "Brassicaceae",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               },
+               {
+                "prop_sf_id": "PTHR11863:SF226",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN002484050",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN004315471",
+                   "organism": "Populus trichocarpa",
+                   "gene_symbol": "POPTR_003G116000",
+                   "node_name": "POPTR|EnsemblGenome=POPTR_003G116000v3|UniProtKB=A0A2K2B5K4",
+                   "branch_length": 0.083,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Fatty acid hydroxylase domain-containing protein",
+                   "gene_id": "EnsemblGenome:POPTR_003G116000v3",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  },
+                  {
+                   "persistent_id": "PTN002275175",
+                   "organism": "Populus trichocarpa",
+                   "gene_symbol": "POPTR_014G069500",
+                   "node_name": "POPTR|EnsemblGenome=POPTR_014G069500v3|UniProtKB=B9IBZ7",
+                   "branch_length": 0.317,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Fatty acid hydroxylase domain-containing protein",
+                   "gene_id": "EnsemblGenome:POPTR_014G069500v3",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  },
+                  {
+                   "persistent_id": "PTN002275177",
+                   "organism": "Populus trichocarpa",
+                   "gene_symbol": "POPTR_001G116500",
+                   "node_name": "POPTR|EnsemblGenome=POPTR_001G116500v3|UniProtKB=U5GP18",
+                   "branch_length": 0.066,
+                   "prop_sf_id": "PTHR11863:SF226",
+                   "tree_node_type": "LEAF",
+                   "definition": "Fatty acid hydroxylase domain-containing protein",
+                   "gene_id": "EnsemblGenome:POPTR_001G116500v3",
+                   "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 1.2690000000000001,
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "taxonomic_range": "eurosids",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            },
+            {
+             "persistent_id": "PTN004315532",
+             "branch_length": 1.227,
+             "prop_sf_id": "PTHR11863:SF214",
+             "event_type": "SPECIATION",
+             "species": "eurosids",
+             "children": {
+              "annotation_node": [
+               {
+                "prop_sf_id": "PTHR11863:SF214",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN008528861",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN000221442",
+                   "organism": "Arabidopsis thaliana",
+                   "gene_symbol": "SMO2-1",
+                   "node_name": "ARATH|TAIR=locus=2043132|UniProtKB=Q9ZW22",
+                   "branch_length": 1.32,
+                   "prop_sf_id": "PTHR11863:SF144",
+                   "tree_node_type": "LEAF",
+                   "definition": "Methylsterol monooxygenase 2-1",
+                   "gene_id": "TAIR:locus=2043132",
+                   "sf_name": "METHYLSTEROL MONOOXYGENASE 2-1"
+                  },
+                  {
+                   "persistent_id": "PTN000221443",
+                   "organism": "Arabidopsis thaliana",
+                   "gene_symbol": "SMO2-2",
+                   "node_name": "ARATH|TAIR=locus=2024982|UniProtKB=Q8VWZ8",
+                   "branch_length": 1.325,
+                   "prop_sf_id": "PTHR11863:SF214",
+                   "tree_node_type": "LEAF",
+                   "definition": "Methylsterol monooxygenase 2-2",
+                   "gene_id": "TAIR:locus=2024982",
+                   "sf_name": "METHYLSTEROL MONOOXYGENASE 2-2"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 1.304,
+                "taxonomic_range": "Brassicaceae",
+                "sf_name": "METHYLSTEROL MONOOXYGENASE 2-2"
+               },
+               {
+                "prop_sf_id": "PTHR11863:SF214",
+                "event_type": "DUPLICATION",
+                "persistent_id": "PTN007544610",
+                "children": {
+                 "annotation_node": [
+                  {
+                   "persistent_id": "PTN007544611",
+                   "organism": "Populus trichocarpa",
+                   "gene_symbol": "POPTR_009G037400",
+                   "node_name": "POPTR|Gene_ORFName=POPTR_009G037400|UniProtKB=A0A3N7FK97",
+                   "branch_length": 0.065,
+                   "prop_sf_id": "PTHR11863:SF214",
+                   "tree_node_type": "LEAF",
+                   "definition": "Fatty acid hydroxylase domain-containing protein",
+                   "gene_id": "Gene_ORFName:POPTR_009G037400",
+                   "sf_name": "METHYLSTEROL MONOOXYGENASE 2-2"
+                  },
+                  {
+                   "persistent_id": "PTN001724769",
+                   "organism": "Populus trichocarpa",
+                   "gene_symbol": "POPTR_001G245300",
+                   "node_name": "POPTR|EnsemblGenome=POPTR_001G245300v3|UniProtKB=B9GJ78",
+                   "branch_length": 0.049,
+                   "prop_sf_id": "PTHR11863:SF214",
+                   "tree_node_type": "LEAF",
+                   "definition": "Fatty acid hydroxylase domain-containing protein",
+                   "gene_id": "EnsemblGenome:POPTR_001G245300v3",
+                   "sf_name": "METHYLSTEROL MONOOXYGENASE 2-2"
+                  }
+                 ]
+                },
+                "tree_node_type": "INTERNAL",
+                "branch_length": 1.2810000000000001,
+                "sf_name": "METHYLSTEROL MONOOXYGENASE 2-2"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "taxonomic_range": "eurosids",
+             "sf_name": "METHYLSTEROL MONOOXYGENASE 2-2"
+            }
+           ]
+          },
+          "tree_node_type": "INTERNAL",
+          "branch_length": 1.2160000000000002,
+          "taxonomic_range": "Streptophyta",
+          "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+         }
+        ]
+       },
+       "tree_node_type": "INTERNAL",
+       "taxonomic_range": "Eukaryota",
+       "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+      },
+      {
+       "persistent_id": "PTN000933267",
+       "branch_length": 1.264,
+       "prop_sf_id": "PTHR11863:SF226",
+       "event_type": "SPECIATION",
+       "species": "Eukaryota",
+       "children": {
+        "annotation_node": [
+         {
+          "persistent_id": "PTN000221171",
+          "branch_length": 1.443,
+          "prop_sf_id": "PTHR11863:SF226",
+          "event_type": "SPECIATION",
+          "species": "Ascomycota",
+          "children": {
+           "annotation_node": [
+            {
+             "persistent_id": "PTN000221172",
+             "branch_length": 0.157,
+             "prop_sf_id": "PTHR11863:SF226",
+             "event_type": "SPECIATION",
+             "species": "Pezizomycotina-Saccharomycotina",
+             "children": {
+              "annotation_node": [
+               {
+                "persistent_id": "PTN000221174",
+                "organism": "Saccharomyces cerevisiae",
+                "gene_symbol": "SUR2",
+                "node_name": "YEAST|SGD=S000002705|UniProtKB=P38992",
+                "branch_length": 0.42900000000000005,
+                "prop_sf_id": "PTHR11863:SF226",
+                "tree_node_type": "LEAF",
+                "definition": "Sphingolipid C4-hydroxylase SUR2",
+                "gene_id": "SGD:S000002705",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               },
+               {
+                "persistent_id": "PTN000221178",
+                "organism": "Neurospora crassa",
+                "gene_symbol": "NCU06465",
+                "node_name": "NEUCR|EnsemblGenome=NCU06465|UniProtKB=Q7RYV4",
+                "branch_length": 0.395,
+                "prop_sf_id": "PTHR11863:SF226",
+                "tree_node_type": "LEAF",
+                "definition": "SUR2",
+                "gene_id": "EnsemblGenome:NCU06465",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "taxonomic_range": "Pezizomycotina-Saccharomycotina",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            },
+            {
+             "persistent_id": "PTN000221179",
+             "organism": "Schizosaccharomyces pombe",
+             "gene_symbol": "sur2",
+             "node_name": "SCHPO|PomBase=SPBC887.15c|UniProtKB=O94298",
+             "branch_length": 1.673,
+             "prop_sf_id": "PTHR11863:SF226",
+             "tree_node_type": "LEAF",
+             "definition": "Sphingolipid C4-hydroxylase sur2",
+             "gene_id": "PomBase:SPBC887.15c",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            }
+           ]
+          },
+          "tree_node_type": "INTERNAL",
+          "taxonomic_range": "Ascomycota",
+          "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+         },
+         {
+          "prop_sf_id": "PTHR11863:SF226",
+          "event_type": "DUPLICATION",
+          "persistent_id": "PTN007544629",
+          "children": {
+           "annotation_node": [
+            {
+             "prop_sf_id": "PTHR11863:SF226",
+             "event_type": "DUPLICATION",
+             "persistent_id": "PTN008528873",
+             "children": {
+              "annotation_node": [
+               {
+                "persistent_id": "PTN002275183",
+                "organism": "Arabidopsis thaliana",
+                "gene_symbol": "SBH2",
+                "node_name": "ARATH|TAIR=locus=2012512|UniProtKB=Q9AST3",
+                "branch_length": 1.4260000000000002,
+                "prop_sf_id": "PTHR11863:SF129",
+                "tree_node_type": "LEAF",
+                "definition": "Sphinganine C4-monooxygenase 2",
+                "gene_id": "TAIR:locus=2012512",
+                "sf_name": "SPHINGANINE C4-MONOOXYGENASE 2"
+               },
+               {
+                "persistent_id": "PTN001373687",
+                "organism": "Arabidopsis thaliana",
+                "gene_symbol": "SBH1",
+                "node_name": "ARATH|TAIR=locus=2026756|UniProtKB=Q8VYI1",
+                "branch_length": 1.461,
+                "prop_sf_id": "PTHR11863:SF226",
+                "tree_node_type": "LEAF",
+                "definition": "Sphinganine C4-monooxygenase 1",
+                "gene_id": "TAIR:locus=2026756",
+                "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "branch_length": 1.4040000000000001,
+             "taxonomic_range": "Brassicaceae",
+             "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+            },
+            {
+             "prop_sf_id": "PTHR11863:SF133",
+             "event_type": "DUPLICATION",
+             "persistent_id": "PTN004315160",
+             "children": {
+              "annotation_node": [
+               {
+                "persistent_id": "PTN001724788",
+                "organism": "Populus trichocarpa",
+                "gene_symbol": "POPTR_002G061400",
+                "node_name": "POPTR|EnsemblGenome=POPTR_002G061400v3|UniProtKB=B9GT50",
+                "branch_length": 0.081,
+                "prop_sf_id": "PTHR11863:SF133",
+                "tree_node_type": "LEAF",
+                "definition": "Fatty acid hydroxylase domain-containing protein",
+                "gene_id": "EnsemblGenome:POPTR_002G061400v3",
+                "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE GL1-9"
+               },
+               {
+                "persistent_id": "PTN004315162",
+                "organism": "Populus trichocarpa",
+                "gene_symbol": "POPTR_005G200000",
+                "node_name": "POPTR|EnsemblGenome=POPTR_005G200000v3|UniProtKB=A0A2K2AJC9",
+                "branch_length": 0.039,
+                "prop_sf_id": "PTHR11863:SF133",
+                "tree_node_type": "LEAF",
+                "definition": "Fatty acid hydroxylase domain-containing protein",
+                "gene_id": "EnsemblGenome:POPTR_005G200000v3",
+                "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE GL1-9"
+               }
+              ]
+             },
+             "tree_node_type": "INTERNAL",
+             "branch_length": 1.4320000000000002,
+             "sf_name": "VERY-LONG-CHAIN ALDEHYDE DECARBONYLASE GL1-9"
+            }
+           ]
+          },
+          "tree_node_type": "INTERNAL",
+          "branch_length": 1.368,
+          "taxonomic_range": "Magnoliophyta",
+          "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+         }
+        ]
+       },
+       "tree_node_type": "INTERNAL",
+       "taxonomic_range": "Eukaryota",
+       "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+      }
+     ]
+    },
+    "tree_node_type": "INTERNAL",
+    "branch_length": 0.684,
+    "sf_name": "FATTY ACID HYDROXYLASE DOMAIN-CONTAINING PROTEIN 2-RELATED"
+   }
+  }
+ }
+}

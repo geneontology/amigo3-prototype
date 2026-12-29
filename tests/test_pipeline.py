@@ -1,11 +1,16 @@
+import ast
 import json
+from pathlib import Path
 
 import duckdb
 import pytest
+import yaml
 
-from amigo3.build import integrate_entities, read_reviews
+import amigo3.build
+from amigo3.build import CODE_INPUTS, build, integrate_entities, read_reviews
 from amigo3.catalog import Catalog
 from amigo3.parse import annotation_method, gaf_rows, gpi_rows, identifier_variants
+from amigo3.sources import source_entries
 
 
 def test_identifiers_and_context_survive(built_data):
@@ -141,3 +146,68 @@ def test_reviews_attach_by_rnacentral_or_uniprot_accession(tmp_path, review_id, 
     path.parent.mkdir(parents=True)
     path.write_text(f"id: {review_id}\ndescription: A review.\n")
     assert [r["gene_id"] for r in read_reviews(tmp_path / "genes", [gene])] == [gene["id"]]
+
+
+def test_reviews_tolerate_null_review_and_action(tmp_path):
+    path = tmp_path / "genes" / "human" / "X" / "X-ai-review.yaml"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "id: P04637\nexisting_annotations:\n"
+        "- term: {id: 'GO:1'}\n  review:\n"
+        "- term: {id: 'GO:2'}\n  review: {action: }\n"
+        "- term: {id: 'GO:3'}\n  review: {action: ACCEPT}\n"
+    )
+    gene = {"id": "HGNC:11998", "identifiers": ["UniProtKB:P04637"]}
+    (row,) = read_reviews(tmp_path / "genes", [gene])
+    assert row["review_actions"] == ["ACCEPT", "PENDING"]
+
+
+def test_build_identity_covers_build_time_package_files():
+    """Every package module the build imports, and every package YAML those read, is hashed."""
+    package = Path(amigo3.build.__file__).parent
+    # Reached only through query-time code in satisfiability.py.
+    read_time_only = {"enrichment"}
+    seen, pending = set(), ["build"]
+    while pending:
+        module = pending.pop()
+        if module in seen or module in read_time_only:
+            continue
+        seen.add(module)
+        for node in ast.parse((package / f"{module}.py").read_text()).body:
+            if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("amigo3."):
+                pending.append(node.module.split(".")[1])
+    data_files = {
+        path.name
+        for path in package.glob("*.yaml")
+        if any(f'"{path.name}"' in (package / f"{module}.py").read_text() for module in seen)
+    }
+    assert {"metrics", "parse"} <= seen and "annotation_methods.yaml" in data_files
+    assert {f"{module}.py" for module in seen} | data_files <= set(CODE_INPUTS)
+
+
+@pytest.mark.parametrize("gene_prefixes, kept", [(("FB:FBgn",), True), ((), False)])
+def test_declared_provider_genes_are_kept_without_annotations(tmp_path, gene_prefixes, kept):
+    path = tmp_path / "fly.gpi"
+    path.write_text(
+        "!gpi-version: 2.0\n"
+        + "\t".join(["FB:FBgn0000008", "a", "", "", "PR:000000001", "NCBITaxon:7227", "", "", "", "", ""])
+        + "\n"
+    )
+    issues = []
+    entities = list(gpi_rows(path, {"id": "fly_gpi", "species": "fly"}, issues))
+    genes, mappings, _ = integrate_entities(entities, [], issues, set(), gene_prefixes)
+    assert [g["id"] for g in genes] == (["FB:FBgn0000008"] if kept else [])
+    if kept:
+        assert {m["mapping_status"] for m in mappings} == {"provider_primary"}
+
+
+def test_build_refuses_a_manifest_older_than_its_config(tmp_path):
+    species = {"fly": {"label": "Fruit fly", "taxon": "NCBITaxon:7227"}}
+    (tmp_path / "sources.json").write_text(
+        json.dumps({"taxonomy": source_entries({"species": species, "sources": []})[0]})
+    )
+    species["fly"]["gene_id_prefix"] = "FB:FBgn"
+    config = tmp_path / "sources.yaml"
+    config.write_text(yaml.safe_dump({"species": species, "sources": []}))
+    with pytest.raises(ValueError, match="changed since the last fetch"):
+        build(tmp_path, config=config)

@@ -31,7 +31,7 @@ Parts are conjunctive (AND); variant sets are disjunctive branch points (OR).
 | `part_count` | AND parts across all levels |
 | `variant_set_count` | OR branch points across all levels |
 | `variant_count` | Alternatives across all variant sets |
-| `realization_count` | Distinct combinations the module admits (variability). Per node: product over parts (an optional part doubles), times per variant set: sum of alternatives (`EXACTLY_ONE`, also used when absent), product of (1 + alternative) minus 1 (`ONE_OR_MORE`), or that product (`ZERO_OR_MORE`). Saturates at 10^12 |
+| `realization_count` | Distinct combinations the module admits (variability). Per node: product over parts (an optional part counts one more, for leaving it out), times per variant set: sum of alternatives (`EXACTLY_ONE`, also used when absent), product of (1 + alternative) minus 1 (`ONE_OR_MORE`), or that product (`ZERO_OR_MORE`). Saturates at 10^12 |
 | `max_depth` | Deepest nesting below the root |
 | `annoton_count`, `connection_count` | Leaf activities and curated connections across all levels |
 | `longest_path_length` | As for GO-CAMs, over connections (except `PART_OF`) plus implicit succession between consecutively ordered sibling parts |

@@ -6,6 +6,7 @@ from collections import defaultdict
 import pyarrow as pa
 
 from amigo3.gene import matches
+from amigo3.loading import load_table
 from amigo3.parse import review_subject_id
 
 
@@ -28,9 +29,7 @@ def index_reviews(db, reviews):
             key = source["gene_id"], (entry.get("term") or {}).get("id"), entry.get("evidence_type")
             candidates[key].append((item, entry))
     schema = pa.schema([(key, pa.string()) for key in ("id", "path", "sha256", "subject_id", "entry_json")])
-    db.register("review_entry_batch", pa.Table.from_pylist(list(entries.values()), schema=schema))
-    db.execute("CREATE TABLE annotation_review_entries AS SELECT * FROM review_entry_batch")
-    db.unregister("review_entry_batch")
+    load_table(db, "annotation_review_entries", pa.Table.from_pylist(list(entries.values()), schema=schema))
     links = set()
     # Read only annotations whose gene has a review. Candidate keys avoid a
     # quadratic scan, and the shared matcher retains reference/isoform/NOT rules.
@@ -47,14 +46,13 @@ def index_reviews(db, reviews):
             if matches(annotation, entry, item["subject_id"], annotation["gene_identifiers"]):
                 links.add((annotation["id"], item["id"]))
     link_schema = pa.schema([("annotation_id", pa.string()), ("review_entry_id", pa.string())])
-    db.register(
-        "review_link_batch",
+    load_table(
+        db,
+        "annotation_review_links",
         pa.Table.from_pylist(
             [{"annotation_id": a, "review_entry_id": r} for a, r in sorted(links)], schema=link_schema
         ),
     )
-    db.execute("CREATE TABLE annotation_review_links AS SELECT * FROM review_link_batch")
-    db.unregister("review_link_batch")
     summaries = defaultdict(list)
     for annotation_id, review_id in sorted(links):
         summaries[annotation_id].append(entries[review_id])

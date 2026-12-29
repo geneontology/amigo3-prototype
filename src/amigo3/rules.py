@@ -6,9 +6,12 @@ import hashlib
 import json
 from collections import Counter
 
-import duckdb
 import pyarrow as pa
 import yaml
+
+from amigo3.db import open_build
+from amigo3.loading import gene_aliases, load_table, read_verified
+from amigo3.parse import normalize_id
 
 STRINGS = (
     "id",
@@ -192,17 +195,10 @@ def typed_ids(value):
 def load_rules(db, root, expected):
     db.execute("CREATE TABLE rule_documents(id VARCHAR, document_json VARCHAR)")
     db.execute("CREATE TABLE rule_sources(path VARCHAR, sha256 VARCHAR, raw_text VARCHAR)")
-    aliases = {}
-    for gene, identifiers in db.execute("SELECT id, identifiers FROM genes").fetchall():
-        for alias in identifiers:
-            aliases.setdefault(alias, set()).add(gene)
+    aliases = gene_aliases(db)
     records, documents, sources, seen = [], [], [], set()
     for path in input_paths(root):
-        relative = str(path.relative_to(root))
-        raw = path.read_bytes()
-        checksum = hashlib.sha256(raw).hexdigest()
-        if expected.get(relative) != checksum:
-            raise ValueError(f"Rule/mapping source changed during build: {path}")
+        relative, raw, checksum = read_verified(path, root, expected, "Rule/mapping source")
         source = yaml.load(raw, Loader=yaml.CSafeLoader)
         sources.append((relative, checksum, raw.decode("utf-8")))
         duplicates = Counter()
@@ -247,7 +243,7 @@ def load_rules(db, root, expected):
                 {":".join(i.split(":")[:2]) for i in ids if i.startswith("PANTHER:PTHR")}
             )
             record["taxon_ids"] = sorted(i for i in ids if i.startswith("NCBITaxon:"))
-            record["gene_ids"] = sorted({g for i in ids for g in aliases.get(i, [])})
+            record["gene_ids"] = sorted({g for i in ids for g in aliases.get(normalize_id(i), [])})
             sets = document.get("rule", {}).get("condition_sets") or []
             record["premise_ids"] = sorted(
                 {
@@ -261,9 +257,7 @@ def load_rules(db, root, expected):
             record["description"] = str(record["description"] or "")[:600]
             documents.append((identifier, encoded(document)))
             records.append(record)
-    db.register("_rules", pa.Table.from_pylist(records, schema=SCHEMA))
-    db.execute("CREATE TABLE rules AS SELECT * FROM _rules")
-    db.unregister("_rules")
+    load_table(db, "rules", pa.Table.from_pylist(records, schema=SCHEMA))
     if documents:
         db.executemany("INSERT INTO rule_documents VALUES (?, ?)", documents)
     if sources:
@@ -278,7 +272,7 @@ def load_rules(db, root, expected):
 def rule_detail(path, record):
     from amigo3.details import related
 
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         document = json.loads(
             db.execute("SELECT document_json FROM rule_documents WHERE id=?", [record["id"]]).fetchone()[0]
         )

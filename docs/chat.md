@@ -1,5 +1,9 @@
 # Agentic research chat
 
+For the EC2 pilot, see [hosted research chat and access tiers](chat-access.md).
+That mode uses Claude's API with fixed read-only tools and per-account budgets.
+The local ACP agent integration documented below remains available separately.
+
 The `/chat` page connects to an ACP agent through the local FastAPI server. It
 supports multi-turn sessions, streamed responses, Markdown and record links,
 plans, tool input/output, explicit permission choices, cancellation, a session
@@ -62,6 +66,22 @@ the previous conversation available in the Sessions sidebar. Explicit deletion,
 server shutdown, or 30 minutes continuously disconnected terminates the adapter
 process group and removes its temporary directory.
 
+When the connection drops, the page tries again after 1.5 seconds, then at doubling
+intervals up to 30 seconds. The conversation stays on screen, and its transcript can
+be downloaded, until the server restores it. If the server no longer has the session
+(it restarted, or 30 minutes passed), the page keeps the conversation for download
+instead of replacing it with an empty one. The bridge refuses another website's
+handshake outright. It accepts its own pages and then closes with a code and reason,
+because browsers hide both when a handshake is refused:
+
+| Code | Meaning | The page |
+| --- | --- | --- |
+| 4401 | Not signed in, or the login ended | Asks to sign in |
+| 4403 | Account not approved for chat | Shows the reason and stops |
+| 4409 | Session open in another page | Shows the reason; attaches once that page lets go |
+| 1008 | Chat not enabled, or an invalid connection | Shows the reason and stops |
+| 1011, 1013 | Agent failed to start; no free session | Shows the reason and tries again |
+
 The MCP server can also be used directly by other agents:
 
 ```bash
@@ -72,18 +92,84 @@ It provides:
 
 - `database_schema(table?)`: table and column discovery, optionally for one table.
 - `query_sql(sql, limit=100)`: one SELECT or WITH query, up to 500 rows and 100KB
-  of row data, with column types, SQL, build ID, and explicit truncation.
+  of row data, with column types, SQL, build ID, and explicit truncation. Infinite
+  and undefined numbers, as from `3/0`, are returned as the text `Infinity` or `NaN`.
 - `build_manifest()`: counts, source versions, and checksum provenance.
 - `ui_skill(name="ui-links")`: the packaged UI integration skill for constructing
   enrichment, record and search links, with parameter definitions and examples.
+- `enrichment_themes(query, threshold=0.05)`: for an enrichment query ID or link,
+  passing terms grouped into themes of redundant terms (each term joins the theme
+  whose leading term's study genes it overlaps most, Jaccard ≥ 0.3), driver genes
+  per theme, study genes no passing term explains, and flags for very general
+  terms (≥ 500 genes or 2% of the background) and terms resting on 1–2 genes,
+  plus the unexplained genes' own annotations (most specific first). `terms`
+  (optional GO IDs, such as curated expected terms) adds each one's rank, p/FDR,
+  theme and genes. All tested terms are read, not only the 2,000 the result lists.
+  MGSA terms pass and rank by their posterior (≥ 1 − threshold), which is included;
+  a term merged into another names it under `same_genes_as`. Genes are named by
+  symbol, with the ID added where study genes share one.
+- `gene_reviews(genes, species?)`: AI gene review summaries for up to 25 genes:
+  description, core functions with their GO terms, annotation action counts, each
+  changed annotation with its action and reason, and proposed new terms.
+- `annotate_sequences(fasta, blast=false, wait_seconds=0)`: annotates protein
+  sequences through the [Sequences](sequence-annotation.md) backend and returns that
+  run's JSON twin and short link (`/sequences/q/{id}`). Proteins in UniProtKB are
+  matched exactly; new ones are searched with InterProScan (and BLAST with `blast`),
+  which takes minutes: the run says `complete: false` and lists pending sequences
+  until the server's job runner finishes them. `wait_seconds` (up to 120) waits; else
+  re-read the link with `amigo_get`. Terms carry evidence and confidence.
+- `landscape_coverage(aspect="all", species?, term?, terms?)`: coverage of the
+  [GO landscape](landscape.md): totals and the map clusters with the most
+  experimentally annotated genes on terms no GO-CAM uses; with `term`, its cluster,
+  counts and nearest terms on the map; with `terms`, the coverage of that set.
+- `amigo_get(url_or_id)`: the JSON twin of any AmiGO page (see below) or a stored
+  query ID. Large results keep their shape, with cut lists named under `trimmed`.
+
+The structured tools answer the standard enrichment and review questions in one
+call each, so an agent need not reconstruct them from SQL over review documents.
+They are served by an in-process copy of the app on the same build and query
+store (`--state`), with every feature visible.
 
 SQL runs against a read-only attachment using a private DuckDB connection.
 External access is disabled, configuration is locked, queries are interrupted
 after 15 seconds, and memory/threads are limited. Writes, multi-statement SQL,
 file/URL reads, and extension loading are rejected. These restrictions apply to
 **the database tools**, not to all capabilities of the selected ACP agent.
-Agents can have their own filesystem, shell, or network tools; their permissions
-remain governed by the agent and its ACP permission requests.
+
+For Claude Code ACP agents (`claude-agent-acp`), the bridge also sends session
+options (`_meta.claudeCode.options`, replacing any the browser sends): the AmiGO
+tools are pre-approved and loaded up front (`ENABLE_TOOL_SEARCH=false`), so
+normal research needs no ToolSearch step and no approval. Of Claude Code's own
+tools only Write is offered, still behind approval, to save a file the user asks
+for in the session workspace; shell, file-reading, web and subagent tools are not
+offered. Other ACP agents ignore these options and keep their own tools, governed
+by their permission requests.
+
+## Short query links and JSON twins
+
+Running an enrichment stores its parameters and gives the page a short link,
+`/enrichment/q/{query_id}`. The ID is the first 100 bits (20 base32 characters) of
+a SHA-256 over the normalized parameters: validated, defaults and display settings
+removed, gene lists deduplicated (case-insensitively) and sorted. The same
+analysis therefore keeps the same ID across releases; the build that computed a
+result is reported beside it (`build_id`, and `created_build` for the first run).
+Display settings (`fdr`, `show_all`, graph view, `view`) stay as URL parameters.
+A long `/enrichment?genes=...` link that runs redirects to its short form; prefill
+links (`run=0`) are unchanged. `POST /api/queries {kind, params}` stores a query,
+`GET /api/queries/{id}` returns it, `/result` computes it and `/themes` digests it.
+
+Queries live in SQLite under `AMIGO3_STATE_DIR` (default `data/state`), outside
+the release data. New IDs are limited to 120 per client address per 10 minutes
+(repeats are free), parameters to 64 KB, and the store to 200,000 entries, beyond
+which the longest-unused tenth is forgotten. The server keeps recently read enrichment
+results in memory (up to 64 MB compressed, by query and build), so reading `/result`
+and `/themes` again does not repeat the analysis.
+
+Every page also answers as JSON at its own URL: send `Accept: application/json`
+(without `text/html`) or add `?format=json`. Pages advertise it with
+`<link rel="alternate" type="application/json">`. The twin is the API route the
+page itself calls (for example `/genes/{id}` → `/api/genes/{id}`, `/` →
+`/api/search`), so it has the same data, access checks and view profile.
 
 ## Moving between chat and components
 
@@ -96,19 +182,52 @@ oversized gene lists. Links use the server's pinned build, not historical snapsh
 
 For example, `/enrichment?genes=GENE1%2CGENE2&species=human&aspect=F&run=0`
 prefills the form for review. The user clicks **Run enrichment** to execute it.
-Existing links without `run=0` retain their automatic execution behavior.
+Existing links without `run=0` retain their automatic execution behavior, unless their
+species cannot be analysed in this build: the page then fills in the form and says why.
 
-**Chat about this** appears on annotation search results, evidence dialogs and
-gene-page annotations when chat is enabled and the user can access it. With GitHub
-login configured, it requires sign-in; local installations without login keep their
-existing chat access. The action opens a fresh session with an editable draft,
+**Chat about this** actions start a conversation from the component in front of you.
+They appear when chat is enabled and the user can access it. With GitHub login
+configured, they require sign-in; local installations without login keep their
+existing chat access. Each action opens a fresh session with an editable draft,
 leaving previous conversations and drafts intact. No prompt is sent until **Send**.
 
-The handoff URL is `/chat?annotation={id}&build={build_id}&from={page_path}&breadcrumbs={json}`,
-with percent-encoded values. Chat fetches the annotation from the record API and
-includes its full record, build ID, source page URL (including filters/hash), and
-breadcrumbs in the draft. A stale build or unavailable record produces an error;
-external source-page URLs are rejected. Navigation context is treated as data.
+| Where | Action | Draft asks the agent to | Context in the draft |
+| --- | --- | --- | --- |
+| Annotation search results, evidence dialogs, gene-page annotations | Chat about this | Evaluate the annotation against its cited papers and any AI gene review assessment | Annotation record, matched review assessments, cited papers (metadata and cached abstract) |
+| Enrichment results | Chat about these results | Group terms into themes, name driver and unexplained genes, flag weak terms, and check gene annotations and reviews for missed functions, keeping the statistics as the anchor | Query ID and short link, parameters, counts, up to 25 passing terms with IDs, statistics and up to 25 genes each, each study gene once (symbol to ID), inputs not analysed |
+| Reference pages | Chat about this paper | Summarise the paper and check the annotations and reviews that rely on it | Bibliographic record, cached abstract, review assessments and quotations, annotated genes and terms |
+| Gene-page review references | Chat about this paper | The same, for how this gene's review uses the paper | As above, limited to this gene's review |
+| Gene-page review summary | Chat about this review | Assess core functions and annotation decisions, find missed evidence, list suggested changes | Review paths, description, core functions, assessment action counts |
+| Unmatched and proposed review assessments | Chat about this assessment | Check one review decision and say what the review should say instead | Assessment entry, cited paper and its assessment in the review |
+| Research reports | Chat about this report | Separate supported conclusions, new hypotheses and contradictions | Report metadata, contents, original question, report text excerpt |
+
+Assessments matched to an upstream row travel with that annotation's action rather
+than adding a second button. The enrichment draft follows the conclusion of
+[TALISMAN](https://arxiv.org/abs/2305.13338): language-model gene set summaries
+can be plausible, but they do not give reliable scores and are no replacement for
+statistical enrichment. The draft therefore anchors interpretation on the computed
+table and the build's annotations and reviews. Papers are discussed from the
+cached abstract only; AmiGO does not publish full text, and the draft asks the
+agent to say when a judgement needs it.
+
+The handoff URL is `/chat?about={kind}&id={id}&build={build_id}&from={page_path}&breadcrumbs={json}`,
+with percent-encoded values. `kind` is `annotation`, `reference` (optionally with
+`gene`), `review` (optionally with a review `entry` ID), `report` or `enrichment`.
+The older `/chat?annotation={id}` form still works. Chat fetches the canonical
+record for the kind from the API rather than trusting page state, and includes
+it with the build ID, source page URL (including filters/hash) and breadcrumbs.
+A source URL longer than 300 characters, such as an enrichment link carrying a
+pasted gene list, is reduced to its page path: the context already holds its values.
+Enrichment results have no record URL: the page stores a summary of the completed
+run, with the threshold its table shows, in the tab's sessionStorage under a
+one-time `handoff` key, which chat reads and removes. Form edits made after the
+run do not change the handoff; its source page is the run's own link. A
+stale build, unavailable record or missing handoff produces an error; external
+source-page URLs are rejected. Navigation context is treated as data. Hosted chat
+limits a turn to 20,000 characters, and the first turn also carries the agent
+instructions, so the composer and handoff drafts reserve their length. Context
+that does not fit is trimmed, largest lists and texts first, and the cuts are
+listed under `trimmed_for_chat_draft`.
 After the draft is saved, the handoff parameters are removed from the current URL,
 so reload restores the same session and draft. At the session limit, delete a
 conversation and reload the handoff URL to try again.

@@ -2,14 +2,13 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const number = n => Number(n || 0).toLocaleString();
+  const {esc, numberOrZero: number, fetchJSON} = AmigoCommon;
   let catalog, selected, offset = 0, serial = 0;
   const pageSize = 50;
   let filters = {}, gene = "";
   const state = () => new URLSearchParams({set: selected.id, view: catalog.build_id, gene, ...Object.fromEntries(Object.entries(filters).map(([k,v])=>[k,v.join(',')])), q: $('search').value});
-  const apiParams = () => { const p = state(); p.delete('set'); p.set('view', catalog.build_id); return p; };
-  async function get(url) { const r = await fetch(url); const data = await r.json(); if (!r.ok) throw new Error(data.detail || 'Comparison unavailable'); return data; }
+  const apiParams = () => { const p = state(); p.delete('set'); return p; };
+  const get = url => fetchJSON(url, {}, 'Comparison unavailable');
   function error(e) { $('error').textContent = e.message; $('error').hidden = false; }
   function renderSet() {
     const s = selected.summary;

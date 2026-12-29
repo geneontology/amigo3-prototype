@@ -1,9 +1,12 @@
 import hashlib
 
+import duckdb
+import pytest
+import yaml
 from fastapi.testclient import TestClient
 
 from amigo3.api import create_app
-from amigo3.rules import entries, identity
+from amigo3.rules import entries, identity, load_rules
 
 
 def test_rules_mapping_semantics_reviews_and_provenance(built_data):
@@ -57,3 +60,21 @@ def test_mapping_identity_and_arbitrary_predicate():
     first = [identity("a", row) for _, _, row in entries("a", source)]
     second = [identity("a", row) for _, _, row in entries("a", dict(mappings=[b, a]))]
     assert first == second[::-1]
+
+
+def test_rule_gene_references_resolve_through_normalized_aliases(tmp_path):
+    path = tmp_path / "interpro/pfam/PF1/PF1-review.yaml"
+    path.parent.mkdir(parents=True)
+    accessions = ("uniprotkb:P00002", "MGI:MGI:7", "UniProtKB:P00009")
+    proposal = dict(term=dict(id="GO:0004672"), counter_examples=[dict(accession=a) for a in accessions])
+    path.write_text(yaml.safe_dump(dict(pfam_id="PF1", proposed_annotations=[proposal])))
+    expected = {str(path.relative_to(tmp_path)): hashlib.sha256(path.read_bytes()).hexdigest()}
+    with duckdb.connect() as db:
+        db.execute("CREATE TABLE genes(id VARCHAR, identifiers VARCHAR[])")
+        db.execute("""INSERT INTO genes VALUES ('HGNC:2', ['HGNC:2', 'UniProtKB:P00002']),
+            ('MGI:7', ['MGI:7', 'MGI:MGI:7'])""")
+        assert load_rules(db, tmp_path, expected)["records"] == 1
+        assert db.execute("SELECT gene_ids FROM rules").fetchone()[0] == ["HGNC:2", "MGI:7"]
+    with duckdb.connect() as db, pytest.raises(ValueError, match="Rule/mapping source changed during build"):
+        db.execute("CREATE TABLE genes(id VARCHAR, identifiers VARCHAR[])")
+        load_rules(db, tmp_path, {})

@@ -4,8 +4,13 @@ window.amigoAuth = (async () => {
   if (!response.ok) throw new Error('Unable to check sign-in status');
   const auth = await response.json();
   if (!auth.login_enabled) return auth;
-  const returnTo = location.pathname + location.search + location.hash;
-  const loginUrl = '/auth/github?return_to=' + encodeURIComponent(returnTo);
+  // The address changes as the user searches or switches tabs, so the link is brought up to
+  // date whenever it is about to be used: by any mouse button, the keyboard or a context menu.
+  function signInLink(link) {
+    const update = () => { link.href = '/auth/github?return_to=' + encodeURIComponent(location.pathname + location.search + location.hash); };
+    update();
+    for (const event of ['pointerdown', 'focus', 'contextmenu', 'click']) link.addEventListener(event, update);
+  }
   const nav = document.querySelector('.site-nav');
   if (nav) {
     const account = document.createElement('span'); account.className = 'account-controls';
@@ -27,13 +32,13 @@ window.amigoAuth = (async () => {
       };
       account.append(name, logout);
     } else {
-      const login = document.createElement('a'); login.href = loginUrl; login.textContent = 'Sign in with GitHub';
+      const login = document.createElement('a'); login.textContent = 'Sign in with GitHub'; signInLink(login);
       account.append(login);
     }
     nav.append(account);
   }
   const prompt = document.querySelector('#github-login');
-  if (prompt && !auth.user) { prompt.hidden = false; prompt.querySelector('a').href = loginUrl; }
+  if (prompt && !auth.user) { prompt.hidden = false; signInLink(prompt.querySelector('a')); }
   if (new URLSearchParams(location.search).get('login_error') === 'cancelled') {
     const notice = document.createElement('p'); notice.className = 'login-notice'; notice.setAttribute('role', 'status');
     notice.textContent = 'GitHub sign-in was cancelled. You can sign in again whenever you’re ready.';

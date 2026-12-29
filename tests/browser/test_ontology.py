@@ -7,6 +7,7 @@ import pytest
 from playwright.sync_api import expect
 
 from amigo3.api import create_app
+from tests.browser.waiting import wait_until
 
 CY = "document.getElementById('ontology-canvas')._cy"
 
@@ -30,7 +31,7 @@ def test_ancestry_drilldown_counts_and_filter_links(page, serve_app, ontology_da
         assert page.evaluate(CY + ".elements('.faded').length") > 0
         expect(page.locator("#ontology-open")).to_have_attribute("href", "/terms/GO%3A9000002")
         page.get_by_role("button", name="Add protein kinase activity paths to graph").click()
-        page.wait_for_function(CY + ".nodes().length === 5")
+        wait_until(page, CY + ".nodes().length === 5")
         assert page.evaluate(CY + ".edges().length") == 5
         expect(page.locator("#ontology-node")).to_have_value("GO:0004672")
         page.get_by_role("button", name="Enlarge", exact=True).click()
@@ -40,7 +41,7 @@ def test_ancestry_drilldown_counts_and_filter_links(page, serve_app, ontology_da
         assert page.evaluate(CY + ".nodes().length") == 4
         expect(page.locator("#ontology-node")).to_have_value("GO:0016301")
         page.get_by_role("button", name="Add protein kinase activity paths to graph").click()
-        page.wait_for_function(CY + ".nodes().length === 5")
+        wait_until(page, CY + ".nodes().length === 5")
         page.locator("#ontology-species").select_option("human")
         expect(page.locator("#ontology-count-status")).to_contain_text("2 annotations")
         page.locator("#ontology-not").uncheck()
@@ -74,13 +75,14 @@ def test_ancestry_drilldown_counts_and_filter_links(page, serve_app, ontology_da
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.screenshot(path=f"/tmp/amigo-ontology-{width}.png", full_page=True)
         page.set_viewport_size({"width": 390 if width == 1440 else 1440, "height": 1000})
-        page.wait_for_function(
+        wait_until(
+            page,
             CY
             + ".nodes().every(n=>{const b=n.renderedBoundingBox();return b.x1>=0 && b.x2<="
             + CY
             + ".width() && b.y1>=0 && b.y2<="
             + CY
-            + ".height();})"
+            + ".height();})",
         )
 
 

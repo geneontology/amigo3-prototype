@@ -1,0 +1,23 @@
+{
+  "build_id": "cbc23895b3d898af",
+  "scope": "Matching only; does not measure successful routing or solver optimality.",
+  "matcher_sha256": "e36c6263a31fc48c6175a21ddd966c63a30e3b3676707722898eb3faee5a5160",
+  "template_sha256": "5444071b56cfbeef4d0ca1d14ec5db71bf2c91e61b2072b85a473348d3a00e8e",
+  "total_models": 2036,
+  "counts": {
+    "panels": 1733,
+    "scaffold": 264,
+    "unavailable": 39
+  },
+  "variants": {
+    "neuronal-compartments": 61
+  },
+  "display_default_models": 72,
+  "display_default_activities": 136,
+  "fully_unresolved": 186,
+  "limits": {
+    "activities": 24,
+    "connections": 96,
+    "matches": 128
+  }
+}

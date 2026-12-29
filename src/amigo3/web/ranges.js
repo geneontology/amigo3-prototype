@@ -79,7 +79,7 @@ function distributionCard(field,h) {
   return `<section class="chart-card distribution-card"><div class="chart-heading"><h3>${esc(label)}</h3><span>range ${esc(rangeText(h.min,h.max))} · ${scale}</span></div><div class="histogram" role="group" aria-label="${esc(label)} distribution">${columns}</div>${h.missing?`<p class="chart-note">${number(h.missing)} ${esc(dashboardNoun())} have no value.</p>`:''}</section>`;
 }
 function jointCard(h) {
-  const d=state.dashboard,options=Object.keys(rangeConfig()).map(f=>`<option value="${esc(f)}">${esc(rangeLabel(f))}</option>`).join('');
+  const options=Object.keys(rangeConfig()).map(f=>`<option value="${esc(f)}">${esc(rangeLabel(f))}</option>`).join('');
   const controls=`<div class="joint-controls"><label>Rows<select id="dashboard-joint-x">${options}</select></label><label>Columns<select id="dashboard-joint-y">${options}</select></label></div>`;
   let body='<p class="empty">Choose two different measures.</p>';
   if(h && h.min!==null) {

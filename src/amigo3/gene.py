@@ -3,9 +3,9 @@
 import json
 from pathlib import Path
 
-import duckdb
-
+from amigo3.db import open_build
 from amigo3.parse import review_subject_id
+from amigo3.references import FLAGGED_CORRECTNESS, review_citations
 
 
 def matches(annotation: dict, entry: dict, accession: str, identifiers: list[str]) -> bool:
@@ -88,8 +88,34 @@ def _core_function_terms(core_fn: dict) -> list[dict]:
     return found
 
 
-def gene_detail(path: Path, record: dict) -> dict:
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+def review_sources(db, gene_id: str) -> tuple[bool, list[tuple[str, str, str]]]:
+    """Whether the build froze review documents, and this gene's (path, sha256, raw JSON)."""
+    # Earlier builds have only gene-level summaries. Do not read mutable YAML
+    # to silently enrich a frozen build with newer review decisions.
+    columns = db.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_name='reviews'"
+    ).fetchall()
+    if ("review_document",) not in columns:
+        return False, []
+    return True, db.execute(
+        "SELECT review_path, review_sha256, review_document FROM reviews WHERE gene_id=? ORDER BY review_path",
+        [gene_id],
+    ).fetchall()
+
+
+def review_documents(path: Path, gene_id: str) -> list[dict]:
+    """A gene's frozen review documents alone, not matched to its annotations."""
+    with open_build(path) as db:
+        sources = review_sources(db, gene_id)[1]
+    return [
+        {"id": checksum[:16], "path": source, "sha256": checksum, "document": json.loads(raw)}
+        for source, checksum, raw in sources
+    ]
+
+
+def gene_detail(path: Path, record: dict, include_reviews: bool = True) -> dict:
+    """A gene page's data; without reviews it reads as a gene nobody has reviewed."""
+    with open_build(path) as db:
         annotations = (
             db.execute(
                 """SELECT * EXCLUDE (search_text, gene_identifiers, is_a_closure)
@@ -99,20 +125,29 @@ def gene_detail(path: Path, record: dict) -> dict:
             .to_arrow_table()
             .to_pylist()
         )
-        # Earlier builds have only gene-level summaries. Do not read mutable YAML
-        # to silently enrich a frozen build with newer review decisions.
-        columns = db.execute(
-            "SELECT column_name FROM information_schema.columns WHERE table_name='reviews'"
-        ).fetchall()
-        has_snapshots = ("review_document",) in columns
-        sources = (
-            db.execute(
-                "SELECT review_path, review_sha256, review_document FROM reviews WHERE gene_id=? ORDER BY review_path",
-                [record["id"]],
-            ).fetchall()
-            if has_snapshots
-            else []
-        )
+        if not include_reviews:
+            # How a review judges a gene's citation is review content; a paper's status is not.
+            for a in annotations:
+                if a.get("reference_flags") is not None:
+                    a["reference_flags"] = [
+                        f for f in a["reference_flags"] if f.rsplit(" ", 1)[-1] not in FLAGGED_CORRECTNESS
+                    ]
+                    a["reference_status"] = [s for s in a["reference_status"] if s not in FLAGGED_CORRECTNESS]
+        rule_ids = sorted({r for a in annotations for r in a.get("rule_violations") or []})
+        go_rules = {
+            identifier: {"label": label, "fail_mode": fail_mode}
+            for identifier, label, fail_mode in (
+                db.execute(
+                    "SELECT id, label, fail_mode FROM go_rules WHERE id IN (SELECT unnest(?::VARCHAR[]))",
+                    [rule_ids],
+                ).fetchall()
+                if rule_ids
+                else []
+            )
+        }
+        has_snapshots, sources = review_sources(db, record["id"])
+        if not include_reviews:
+            sources = []
         reviews, entries = [], []
         core_term_ids: set[str] = set()
         for source, checksum, raw in sources:
@@ -132,6 +167,29 @@ def gene_detail(path: Path, record: dict) -> dict:
                         "annotation_ids": [],
                     }
                 )
+        # Paper status of references cited by these annotations or listed in the
+        # reviews; builds predating the retraction check have no such column.
+        cited = {r for a in annotations for r in a["references"]} | {
+            identifier
+            for review in reviews
+            for identifier, role, _ in review_citations(review["document"])
+            if role == "bibliography"
+        }
+        checked = ("retraction_status",) in db.execute(
+            "SELECT column_name FROM information_schema.columns WHERE table_name='references'"
+        ).fetchall()
+        reference_statuses = {
+            identifier: {"status": status, "notice_ids": notice_ids}
+            for identifier, status, notice_ids in (
+                db.execute(
+                    """SELECT id, retraction_status, retraction_notice_ids FROM "references"
+                    WHERE retraction_status <> '' AND id IN (SELECT unnest(?::VARCHAR[]))""",
+                    [sorted(cited)],
+                ).fetchall()
+                if checked and cited
+                else []
+            )
+        }
         term_closures: dict[str, set[str]] = {}
         if core_term_ids:
             placeholders = ",".join("?" for _ in core_term_ids)
@@ -259,6 +317,8 @@ def gene_detail(path: Path, record: dict) -> dict:
 
     iba_core_function = None
     if not all_core_closures and positive_iba:
+        from amigo3.evolution import resolve_nodes
+
         active_iba = [a for a in positive_iba if not a["is_redundant"]] or positive_iba
         seen_terms: set[str] = set()
         by_aspect: dict[str, list[dict]] = {"F": [], "P": [], "C": []}
@@ -285,7 +345,8 @@ def gene_detail(path: Path, record: dict) -> dict:
             "molecular_functions": by_aspect.get("F", []),
             "directly_involved_in": by_aspect.get("P", []),
             "locations": by_aspect.get("C", []),
-            "panther_families": panther_ids,
+            # Ancestral PANTHER nodes (PTN IDs) cited in with/from, resolved to families where loaded.
+            "panther_nodes": resolve_nodes(path, panther_ids),
             "references": refs,
         }
 
@@ -353,5 +414,7 @@ def gene_detail(path: Path, record: dict) -> dict:
         "core_iba_agreements": core_iba_agreements,
         "iba_core_function": iba_core_function,
         "review_snapshots_available": has_snapshots,
+        "go_rules": go_rules,
+        "reference_statuses": reference_statuses,
         "review_match_policy": "Context matched by subject, term, evidence, reference, negation and isoform; relation, extensions and with/from are not adjudicated by this match. Decisions are not applied.",
     }

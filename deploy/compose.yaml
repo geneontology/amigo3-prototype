@@ -26,12 +26,31 @@ services:
       AMIGO3_AUTH_ORIGIN: https://${AMIGO_HOSTNAME:?Set hostname}
       AMIGO3_SITE_ACCESS: ${SITE_ACCESS:-private}
       AMIGO3_GITHUB_ALLOWLIST_FILE: /etc/amigo3/allowlist.json
+      # Starting views only; users choose their own (docs/profiles.md). A missing
+      # assignments file assigns nobody.
+      AMIGO3_PROFILE: ${PROFILE:-public}
+      AMIGO3_PROFILE_ASSIGNMENTS_FILE: /etc/amigo3/profiles.json
+      AMIGO3_CHAT_POLICY_FILE: ${CHAT_POLICY_FILE:-}
+      AMIGO3_HOSTED_CHAT_CONFIG: ${HOSTED_CHAT_CONFIG:-}
+      # Only Caddy reaches the app (no published port), so its X-Forwarded-For names the
+      # client: per-address limits (new short links) then count visitors, not the proxy.
+      FORWARDED_ALLOW_IPS: "*"
+      # Short enrichment links (/enrichment/q/{id}) outlive releases.
+      AMIGO3_STATE_DIR: /var/lib/amigo3/queries
+      # New-sequence searches (docs/sequence-annotation.md). Empty email: searching is off.
+      AMIGO3_SEQUENCE_BACKEND: ${SEQUENCE_BACKEND:-ebi}
+      AMIGO3_EBI_EMAIL: ${EBI_EMAIL:-}
+      AMIGO3_SEQUENCE_DATA: /var/lib/amigo3/sequence-search
     volumes:
       - ${RELEASE_DIR}/data:/data:ro
-      # Mount directory so atomic replacement of the allowlist is visible.
+      # Mount directory so atomic replacement of the allowlist and profiles is visible.
       - /etc/amigo3/access:/etc/amigo3:ro
+      - /var/lib/amigo3/chat:/var/lib/amigo3/chat
+      - /var/lib/amigo3/queries:/var/lib/amigo3/queries
+      # The lean sequence-search backend's data (docs/deployment.md); empty unless fetched.
+      - /var/lib/amigo3/sequence-search:/var/lib/amigo3/sequence-search:ro
     read_only: true
-    tmpfs: [/tmp:size=256m,mode=1777]
+    tmpfs: ["/tmp:size=256m,mode=1777"]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     mem_limit: 3g
@@ -45,7 +64,7 @@ services:
       timeout: 10s
       retries: 12
   caddy:
-    image: caddy:2.10.2
+    image: caddy:2.11.9
     restart: unless-stopped
     ports: ["80:80", "443:443"]
     volumes:

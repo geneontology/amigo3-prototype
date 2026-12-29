@@ -32,8 +32,13 @@ The module is read as an and/or tree:
 - Annotons with neither a function term nor a named participant are **not
   scorable** and do not count against their parent.
 
-Status rolls up as satisfied > gap (candidates exist) > not scorable > missing:
-the minimum over required children, the maximum over variants.
+Status rolls up as the minimum over required children and the maximum over
+variants, ranked satisfied > gap (candidates exist) > missing:
+- Required children that are not scorable are skipped. A node whose required
+  children are all unscorable is itself not scorable.
+- A variant that is not scorable ranks below missing, so it cannot hide a missing
+  alternative: a required variant set with one missing and one unscorable variant
+  reports missing.
 
 ## Gap filling
 
@@ -61,7 +66,15 @@ nothing is written back to annotations, reviews, or the repository.
 - Annotons on one node are treated conjunctively (complex subunits, co-acting
   partners). Redundant paralogs modelled as separate annotons on the same node
   will look stricter than they are; variant sets are the right way to model them.
+  The [flux model](dynamics.md#flux-engine-constraint-based-models) reads the same
+  annotons as alternatives, as ai-gene-review does: it asks what a loss does to a
+  step, while this page asks whether a species has everything the step lists.
 - PANTHER inventories in the repository are cached subsets, so family support is
   only present when the species' protein is in the cached list.
-- Module `context.taxa` restrictions are not applied; variants intended for other
-  lineages are simply not realized.
+- A step that a species does not satisfy is **not expected**, rather than missing,
+  when it is outside the step's taxon scope. That is the case when the taxa in the
+  `context.taxa` of the step or a node above it, or the participant's `taxon`, are all
+  clades that exclude the species, or when the step is an alternative on a taxon axis
+  that only other species realize. Steps that are not expected get no candidates and
+  do not count against their parent. Taxa without a label and single organisms do not
+  restrict: they say where a step was studied, not where it stops.

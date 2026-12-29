@@ -6,10 +6,10 @@ import uuid
 from pathlib import Path
 
 import pytest
-from test_release import release
 
 from amigo3.catalog import Catalog
 from amigo3.solr import publish
+from tests.test_release import release
 
 
 @pytest.mark.skipif(not os.getenv("AMIGO3_RELEASE_TEST_SOLR_HOME"), reason="Needs an isolated Solr home")

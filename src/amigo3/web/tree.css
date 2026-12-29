@@ -1,0 +1,77 @@
+/* PANTHER gene tree viewer (tree.js) and the gene page Evolution panel. */
+:root {
+  --tree-line: #7b8698;
+  --tree-speciation: #4252af;
+  --tree-duplication: #b05a0e;
+  --tree-transfer: #7b3fa0;
+  --tree-experimental: #28652e;
+  --tree-iba: #4252af;
+  --tree-curated: #2f7f86;
+  --tree-iea: #9aa5b4;
+  --tree-other: #cdd6e5;
+  --tree-not: #b42318;
+  --tree-gain: #28652e;
+  --tree-gain-shade: rgba(40, 101, 46, 0.1);
+  --tree-loss-shade: rgba(180, 35, 24, 0.1);
+  --tree-band-a: #c9d6f0;
+  --tree-band-b: #e4c9a8;
+  --tree-band-c: #cfe3cf;
+  --tree-band-d: #e6cfe6;
+}
+.amigo-tree { display: grid; gap: 8px; }
+.tree-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tree-toolbar .tree-search { flex: 1 1 220px; min-width: 180px; padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+.tree-toolbar select, .tree-buttons button, .tree-toolbar .view-mode-group button {
+  padding: 4px 9px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+}
+.tree-toolbar .view-mode-group { display: inline-flex; }
+.tree-toolbar .view-mode-group button + button { margin-left: -1px; }
+.tree-toolbar [aria-pressed="true"] { background: var(--surface-blue); border-color: var(--go-blue); font-weight: 700; }
+.tree-buttons { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.tree-status { margin: 0; color: var(--text-muted); font-size: 13px; }
+.tree-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; align-items: start; }
+.tree-scroll {
+  overflow: auto; max-height: 75vh; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.tree-scroll svg { display: block; }
+.tree-scroll .tree-hit { cursor: pointer; }
+.tree-scroll .tree-column { cursor: pointer; }
+.tree-scroll .tree-column:focus-visible polygon { stroke: var(--go-blue); stroke-width: 2; }
+.tree-scroll .tree-column:hover polygon { fill: rgba(66, 82, 175, 0.08); }
+.tree-details { border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; background: var(--surface-muted); font-size: 13px; position: sticky; top: 8px; }
+.tree-details h3 { margin: 4px 0 8px; font-size: 15px; }
+.tree-details ul { margin: 0; padding-left: 18px; }
+.tree-facts { margin: 0; }
+.tree-facts dt { margin-top: 6px; color: var(--text-muted); font-size: 12px; }
+.tree-facts dd { margin: 0; overflow-wrap: anywhere; }
+.tree-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-muted); }
+.tree-legend span { display: inline-flex; gap: 4px; align-items: center; }
+.tree-table summary { color: var(--go-blue); }
+@media (max-width: 900px) { .tree-layout { grid-template-columns: 1fr; } .tree-details { position: static; } }
+
+/* Gene page Evolution panel */
+.evolution-family { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; margin: 0 0 12px; }
+.evolution-family .family-name { font-size: 16px; font-weight: 700; }
+.relation-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.relation-chips button { padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.relation-chips button[aria-pressed="true"] { background: var(--surface-blue); border-color: var(--go-blue); font-weight: 700; }
+.call-badge { display: inline-block; padding: 0 6px; border-radius: 3px; font-size: 11px; font-weight: 700; background: var(--surface-blue); color: var(--go-blue-dark); }
+.call-badge.ldo { background: var(--go-green); color: #fff; }
+.call-badge.conflict { background: #fbe4e2; color: #8a1c13; }
+.call-badge.tree { background: var(--surface-muted); color: var(--text); border: 1px dashed var(--border); }
+.comparison-table td.evidence { text-align: center; white-space: nowrap; }
+.comparison-table tbody th { text-align: left; font-weight: 400; }
+.comparison-table thead th:first-child { text-align: left; }
+.comparison-table tr.iba-supported td:first-child { box-shadow: inset 4px 0 0 var(--tree-experimental); }
+.comparison-table th.focus-column, .comparison-table td.focus-column { background: var(--surface-blue); }
+.evidence-badge { display: inline-block; min-width: 18px; padding: 0 3px; margin: 1px; border-radius: 3px; font-size: 11px; font-weight: 700; color: #fff; }
+.evidence-badge.experimental { background: var(--tree-experimental); }
+.evidence-badge.iba { background: var(--tree-iba); }
+.evidence-badge.curated { background: var(--tree-curated); }
+.evidence-badge.iea { background: var(--tree-iea); color: #1f2733; }
+.evidence-badge.other { background: var(--tree-other); color: #1f2733; }
+.evidence-badge.not { background: #fff; color: var(--tree-not); border: 1px solid var(--tree-not); }
+.evidence-badge.indirect { opacity: 0.75; }
+.seed-mark { color: var(--go-gold); font-weight: 700; text-shadow: 0 0 1px #6b5200; }
+.evolution-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; }
+.iba-node-list { margin: 0; padding-left: 18px; }

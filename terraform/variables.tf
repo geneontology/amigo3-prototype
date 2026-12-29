@@ -14,11 +14,11 @@ variable "name" {
 }
 
 variable "hostname" {
-  description = "DNS name you control. Point its A record to the output public_ip."
+  description = "DNS name you control, or an empty string to serve HTTPS on the allocated Elastic IP."
   type        = string
   validation {
-    condition     = length(var.hostname) < 254 && can(regex("^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$", var.hostname))
-    error_message = "Supply a lowercase DNS hostname, without scheme, path, port or trailing dot."
+    condition     = var.hostname == "" || (length(var.hostname) < 254 && can(regex("^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$", var.hostname)))
+    error_message = "Supply a lowercase DNS hostname without scheme, path, port or trailing dot; use an empty string for the allocated IP."
   }
 }
 
@@ -32,7 +32,7 @@ variable "github_user_ids" {
 }
 
 variable "site_access" {
-  description = "private requires login everywhere; public allows anonymous browsing. Chat is disabled in both."
+  description = "private requires login everywhere; public allows anonymous browsing. Hosted chat is configured separately (docs/chat-access.md)."
   type        = string
   default     = "private"
   validation {

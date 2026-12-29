@@ -10,12 +10,26 @@ from amigo3.sources import write_json
 
 # Species as config/sources.yaml declares them; lineages come from a UniProt-shaped fixture.
 SPECIES = {
-    "human": {"label": "Human", "taxon": "NCBITaxon:9606"},
-    "pombe": {"label": "Fission yeast", "taxon": "NCBITaxon:4896", "aliases": ["SCHPO"]},
-    "worm": {"label": "C. elegans", "taxon": "NCBITaxon:6239"},
+    "human": {"label": "Human", "taxon": "NCBITaxon:9606", "gene_id_prefix": "HGNC:"},
+    "pombe": {
+        "label": "Fission yeast",
+        "taxon": "NCBITaxon:4896",
+        "gene_id_prefix": "PomBase:",
+        "aliases": ["SCHPO"],
+    },
+    "worm": {"label": "C. elegans", "taxon": "NCBITaxon:6239", "gene_id_prefix": "WB:WBGene"},
     "PSEPK": {"label": "P. putida KT2440", "taxon": "NCBITaxon:160488", "aliases": ["PSEPU"]},
 }
 TAXONOMY = Path(__file__).parent / "fixtures/uniprot-taxonomy.json"
+
+
+@pytest.fixture(scope="session", autouse=True)
+def full_view_profile():
+    """Most tests describe every feature; tests/test_profiles.py covers the public default."""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("AMIGO3_PROFILE", "go_central")
+        patch.delenv("AMIGO3_PROFILE_ASSIGNMENTS_FILE", raising=False)
+        yield
 
 
 @pytest.fixture(scope="session")
@@ -47,6 +61,57 @@ def reaction_data(built_data, tmp_path_factory):
             "path": path.name,
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "url": "https://example.org/" + identifier,
+        }
+    write_json(data / "sources.json", manifest)
+    build(data, repository=data / "review_repo")
+    return data
+
+
+@pytest.fixture(scope="session")
+def panther_data(built_data, tmp_path_factory):
+    """PANTHER bulk files over the shared catalog, with IBA rows citing tree nodes."""
+    from tests.panther_fixtures import GENOMES, IBA_ROWS, POMBE_COLLAPSED_GAIN_ROW, POMBE_IBA_ROW, write_bulk
+
+    data = tmp_path_factory.mktemp("panther") / "data"
+    shutil.copytree(built_data, data)
+    manifest = json.loads((data / "sources.json").read_text())
+    with (data / "human_gaf.txt").open("a") as stream:
+        for subject, symbol, term, relation, with_from, aspect in IBA_ROWS:
+            row = gaf(
+                subject,
+                symbol,
+                term,
+                "IBA",
+                relation,
+                with_from=with_from,
+                reference="GO_REF:0000033",
+                aspect=aspect,
+            )
+            stream.write(row + "\n")
+    with (data / "pombe_gaf.txt").open("a") as stream:
+        stream.write(
+            gaf("PomBase:SPTEST.1", "test1", "GO:0004672", species="pombe", reference="PMID:456") + "\n"
+        )
+        for subject, symbol, term, relation, with_from in (POMBE_IBA_ROW, POMBE_COLLAPSED_GAIN_ROW):
+            row = gaf(
+                subject,
+                symbol,
+                term,
+                "IBA",
+                relation,
+                with_from=with_from,
+                species="pombe",
+                reference="GO_REF:0000033",
+            )
+            stream.write(row + "\n")
+    for source_id in ("human_gaf", "pombe_gaf"):
+        manifest[source_id]["sha256"] = hashlib.sha256((data / f"{source_id}.txt").read_bytes()).hexdigest()
+    for key, genome in GENOMES.items():
+        manifest["taxonomy"]["loaded_species"][key] = {**SPECIES[key], "panther_genome": genome}
+    for source_id, entry in write_bulk(data).items():
+        manifest[source_id] = {
+            **entry,
+            "sha256": hashlib.sha256((data / entry["path"]).read_bytes()).hexdigest(),
         }
     write_json(data / "sources.json", manifest)
     build(data, repository=data / "review_repo")
@@ -171,6 +236,7 @@ def gaf(
     with_from="",
     species="human",
     reference="PMID:123",
+    aspect="F",
 ):
     db, local = subject.split(":", 1)
     fields = [
@@ -182,11 +248,11 @@ def gaf(
         reference,
         evidence,
         with_from,
-        "F",
+        aspect,
         symbol + " protein",
         "",
         "protein",
-        "taxon:9606" if species == "human" else "NCBITaxon:4896",
+        {"human": "taxon:9606", "worm": "taxon:6239"}.get(species, "NCBITaxon:4896"),
         "20260101",
         "TestDB",
         extensions,
@@ -573,7 +639,7 @@ GO:0016301 PANTHER:PTHR00001 gomodel:test
     (projects / "TEST/notes.md").write_text("Not a standalone project")
     (projects / "TEST/results/run1").mkdir(parents=True)
     (projects / "TEST/results/run1/index.html").write_text("<html>Run 1</html>")
-    from rule_fixtures import write_rules
+    from tests.rule_fixtures import write_rules
 
     write_rules(repository)
     build(data, reviews, repository)
@@ -791,4 +857,215 @@ def biology_data(chemical_data, tmp_path_factory):
         }
     write_json(data / "sources.json", manifest)
     build(data, repository=data / "review_repo")
+    return data
+
+
+@pytest.fixture(scope="session")
+def pattern_data(biology_data, tmp_path_factory):
+    """GO-plus axioms for each kind of pattern match: a chemical, nesting, conjugate forms, a miss."""
+    data = tmp_path_factory.mktemp("pattern-pages") / "data"
+    shutil.copytree(biology_data, data)
+    manifest = json.loads((data / "sources.json").read_text())
+    go = data / manifest["go"]["path"]
+    with go.open("a") as stream:
+        for identifier, name, parent in (
+            ("GO:0009058", "biosynthetic process", "GO:0008150"),
+            ("GO:0009435", "NAD+ biosynthetic process", "GO:0009058"),
+            ("GO:0042852", "L-alanine biosynthetic process", "GO:0009058"),
+            ("GO:0065007", "biological regulation", "GO:0008150"),
+            ("GO:0045582", "positive regulation of T cell differentiation", "GO:0065007"),
+            ("GO:0048856", "anatomical structure development", "GO:0008150"),
+            ("GO:0001501", "skeletal system development", "GO:0048856"),
+        ):
+            stream.write(
+                f"\n[Term]\nid: {identifier}\nname: {name}\nnamespace: biological_process\nis_a: {parent}\n"
+            )
+        for identifier, name, parent in (
+            ("GO:0003824", "catalytic activity", "GO:0003674"),
+            ("GO:0099001", "test NAD-dependent catalytic activity", "GO:0003824"),
+            ("GO:0005215", "transporter activity", "GO:0003674"),
+            ("GO:0022857", "transmembrane transporter activity", "GO:0005215"),
+            ("GO:0015267", "channel activity", "GO:0022857"),
+            ("GO:0008519", "ammonium channel activity", "GO:0015267"),
+            ("GO:0005488", "binding", "GO:0003674"),
+            ("GO:0046812", "host cell surface binding", "GO:0005488"),
+        ):
+            stream.write(
+                f"\n[Term]\nid: {identifier}\nname: {name}\nnamespace: molecular_function\nis_a: {parent}\n"
+            )
+        stream.write("\n[Term]\nid: GO:0044228\nname: host cell surface\nnamespace: cellular_component\n")
+    manifest["go"]["sha256"] = hashlib.sha256(go.read_bytes()).hexdigest()
+    obo = "http://purl.obolibrary.org/obo/"
+    plus = json.loads((Path(__file__).parent / "fixtures/go-differentiation.json").read_text())
+    graph = plus["graphs"][0]
+    graph.setdefault("nodes", []).extend(
+        {"id": obo + identifier, "lbl": label, "type": "CLASS"}
+        for identifier, label in (
+            ("CHEBI_13389", "NAD"),
+            ("CHEBI_15846", "NAD(+)"),
+            ("CHEBI_57540", "NAD(1-)"),
+            ("CHEBI_16449", "alanine"),
+            ("CHEBI_16977", "L-alanine"),
+            ("CHEBI_57972", "L-alanine zwitterion"),
+            ("UBERON_0001434", "skeletal system"),
+        )
+    )
+    graph["edges"].extend(
+        [
+            {"sub": obo + "CHEBI_15846", "pred": "is_a", "obj": obo + "CHEBI_13389"},
+            {"sub": obo + "CHEBI_57540", "pred": obo + "RO_0018033", "obj": obo + "CHEBI_15846"},
+            {"sub": obo + "CHEBI_16977", "pred": "is_a", "obj": obo + "CHEBI_16449"},
+            {"sub": obo + "CHEBI_16977", "pred": obo + "RO_0018036", "obj": obo + "CHEBI_57972"},
+        ]
+    )
+    graph["logicalDefinitionAxioms"].extend(
+        [
+            {
+                "definedClassId": obo + definition,
+                "genusIds": [obo + genus],
+                "restrictions": [{"propertyId": obo + relation, "fillerId": obo + filler}],
+            }
+            for definition, genus, relation, filler in (
+                ("GO_0009435", "GO_0009058", "RO_0004008", "CHEBI_15846"),
+                ("GO_0042852", "GO_0009058", "RO_0004008", "CHEBI_57972"),
+                ("GO_0045582", "GO_0065007", "RO_0002213", "GO_0030217"),
+                ("GO_0001501", "GO_0048856", "RO_0002296", "UBERON_0001434"),
+                ("GO_0046812", "GO_0005488", "RO_0004009", "GO_0044228"),
+            )
+        ]
+        + [
+            {
+                # Two asserted genera: a channel and a transmembrane transporter activity.
+                "definedClassId": obo + "GO_0008519",
+                "genusIds": [obo + "GO_0015267", obo + "GO_0022857"],
+                "restrictions": [{"propertyId": obo + "RO_0004009", "fillerId": obo + "CHEBI_13389"}],
+            }
+        ]
+    )
+    # A catalytic subclass also maps to the shared reaction; the kinase is not catalytic here.
+    rhea_go = data / manifest["rhea_go"]["path"]
+    with rhea_go.open("a") as stream:
+        stream.write("23260\tUN\t23260\tGO:0099001\n")
+    manifest["rhea_go"]["sha256"] = hashlib.sha256(rhea_go.read_bytes()).hexdigest()
+    path = data / manifest["go_plus"]["path"]
+    path.write_text(json.dumps(plus))
+    manifest["go_plus"]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    write_json(data / "sources.json", manifest)
+    build(data, repository=data / "review_repo")
+    return data
+
+
+@pytest.fixture(scope="session")
+def taxon_data(built_data, tmp_path_factory):
+    """The real AIGR taxon proposals over JAK-STAT terms, with worm, yeast and human rows."""
+    data = tmp_path_factory.mktemp("taxon-proposals") / "data"
+    shutil.copytree(built_data, data)
+    manifest = json.loads((data / "sources.json").read_text())
+    go = data / manifest["go"]["path"]
+    with go.open("a") as stream:
+        for identifier, name, parents in (
+            ("GO:0008150", "biological_process", []),
+            ("GO:0097696", "cell surface receptor signaling pathway via STAT", ["is_a: GO:0008150"]),
+            ("GO:0007259", "cell surface receptor signaling pathway via JAK-STAT", ["is_a: GO:0097696"]),
+            (
+                "GO:0007260",
+                "tyrosine phosphorylation of STAT protein",
+                ["is_a: GO:0008150", "relationship: part_of GO:0007259"],
+            ),
+        ):
+            stream.write(
+                f"\n[Term]\nid: {identifier}\nname: {name}\nnamespace: biological_process\n"
+                + "".join(line + "\n" for line in parents)
+            )
+    manifest["go"]["sha256"] = hashlib.sha256(go.read_bytes()).hexdigest()
+    rows = {
+        "human_gaf": [gaf("UniProtKB:P00001", "GENE1", "GO:0007259", aspect="P")],
+        "pombe_gaf": [
+            gaf("PomBase:SPTEST.1", "test1", "GO:0007260", evidence="IEA", species="pombe", aspect="P")
+        ],
+        # sta-1's IBA is a listed block of TPV-001; sta-2's IDA is not listed but still conflicts.
+        "worm_gaf": [
+            gaf("UniProtKB:Q9NAD6", "sta-1", "GO:0007259", evidence="IBA", species="worm", aspect="P"),
+            gaf("UniProtKB:Q20977", "sta-2", "GO:0007259", species="worm", aspect="P"),
+        ],
+    }
+    for source_id, lines in rows.items():
+        path = data / f"{source_id}.txt"
+        if not path.exists():
+            path.write_text("!gaf-version: 2.2\n")
+            manifest[source_id] = {
+                "id": source_id,
+                "kind": "gaf",
+                "species": "worm",
+                "path": path.name,
+                "url": f"https://example.org/{source_id}",
+            }
+        with path.open("a") as stream:
+            stream.write("".join(line + "\n" for line in lines))
+        manifest[source_id]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    # GO's own constraints, which the AIGR file's existing_go_constraint: null does not
+    # mention: only in Eukaryota on the STAT parent and again on JAK-STAT itself, and
+    # never in Nematoda (as TPV-001 proposes) or Fungi on JAK-STAT. The yeast row on GO:0007260 violates the last.
+    obo = "http://purl.obolibrary.org/obo/"
+    taxa = {2759: "Eukaryota", 33208: "Metazoa", 6231: "Nematoda", 4751: "Fungi"}
+    go_plus = {
+        "graphs": [
+            {
+                "nodes": [{"id": f"{obo}NCBITaxon_{t}", "lbl": label} for t, label in taxa.items()]
+                + [
+                    {
+                        "id": obo + "GO_0007259",
+                        "meta": {
+                            "basicPropertyValues": [
+                                {"pred": obo + "RO_0002161", "val": f"{obo}NCBITaxon_{t}"}
+                                for t in (6231, 4751)
+                            ]
+                        },
+                    }
+                ],
+                "edges": [
+                    {"sub": obo + f"GO_{term}", "pred": obo + "RO_0002162", "obj": obo + "NCBITaxon_2759"}
+                    for term in ("0097696", "0007259")
+                ]
+                + [
+                    {"sub": f"{obo}NCBITaxon_{child}", "pred": "is_a", "obj": f"{obo}NCBITaxon_{parent}"}
+                    for child, parent in (
+                        (9606, 33208),
+                        (6239, 6231),
+                        (6231, 33208),
+                        (33208, 2759),
+                        (4896, 4751),
+                        (4751, 2759),
+                        (2759, 131567),
+                    )
+                ],
+            }
+        ]
+    }
+    for identifier, kind, content in (
+        ("go_plus", "go_plus_json", json.dumps(go_plus)),
+        ("cl", "cl_json", (Path(__file__).parent / "fixtures/cell-types.json").read_text()),
+    ):
+        path = data / f"{identifier}.json"
+        path.write_text(content)
+        manifest[identifier] = {
+            "id": identifier,
+            "kind": kind,
+            "path": path.name,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "url": f"https://example.org/{identifier}",
+        }
+    write_json(data / "sources.json", manifest)
+    repository = data / "review_repo"
+    fixtures = Path(__file__).parent / "fixtures/taxon_proposals"
+    for name, target in (
+        ("proposed_taxon_constraints.yaml", "projects/TAXON_PATHWAY_VARIANCE"),
+        ("signatures.yaml", "projects/PATHWAY_SATISFIABILITY/taxon_absent_component"),
+    ):
+        (repository / target).mkdir(parents=True)
+        shutil.copy(fixtures / name, repository / target / name)
+    family = repository / "interpro/panther/PTHR45807/PTHR45807-review.yaml"
+    family.parent.mkdir(parents=True)
+    family.write_text(json.dumps({"family_id": "PANTHER:PTHR45807", "family_name": "JANUS KINASE"}))
+    build(data, repository=repository)
     return data

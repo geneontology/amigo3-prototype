@@ -8,9 +8,9 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-import duckdb
-
-from amigo3.megamodels import ModelIndex, model_index
+from amigo3.db import has_table, open_build
+from amigo3.errors import RequestError
+from amigo3.megamodels import ModelIndex, model_index, read_models
 from amigo3.parse import normalize_id
 
 # Explicit, versioned policy rather than accepting every predicate found in a
@@ -257,11 +257,25 @@ class GeneNetwork:
                 if isinstance(value, Counter):
                     stats[key] = dict(sorted(value.items()))
 
+    def catalog_graph(self, taxon: str, genes) -> tuple[set, list[tuple]]:
+        """The catalog `genes` on this taxon's network, and its edges between them as (gene, gene, edge)."""
+        nodes = {
+            n["id"]: n["gene_id"]
+            for n in self.nodes.values()
+            if n["taxon"] == taxon and n["resolution"] == "catalog" and n["gene_id"] in genes
+        }
+        edges = [
+            (nodes[edge["source"]], nodes[edge["target"]], edge)
+            for edge in self.edges.values()
+            if edge["source"] in nodes and edge["target"] in nodes
+        ]
+        return set(nodes.values()), edges
+
     def result(self, taxon: str | None = None, summary: bool = False):
         if taxon is not None:
             taxon = normalize_id(taxon)
             if taxon not in self.coverage:
-                raise ValueError("Taxon is not present in the loaded GO-CAM sources")
+                raise RequestError("Taxon is not present in the loaded GO-CAM sources")
         coverage = [s for t, s in self.coverage.items() if taxon is None or t == taxon]
         result = {
             "policy": POLICY,
@@ -303,19 +317,27 @@ class GeneNetwork:
         return result
 
 
+def read_genes(db) -> list[dict]:
+    columns = {r[0] for r in db.execute("DESCRIBE genes").fetchall()}
+    fields = ["id", "symbol", "taxon_id", "identifiers", "record_kind", "annotation_count"]
+    if "gene_product_type_ids" in columns:
+        fields.append("gene_product_type_ids")
+    return [
+        dict(zip(fields, row, strict=True))
+        for row in db.execute("SELECT " + ", ".join(fields) + " FROM genes").fetchall()
+    ]
+
+
+def read_network(db) -> GeneNetwork:
+    """The network over an open integration database, for use while a build is being made."""
+    return GeneNetwork(read_models(db), read_genes(db))
+
+
 @lru_cache(maxsize=2)
 def gene_network(path: Path):
     """Read only the pinned integration snapshot, including its frozen sources."""
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
-        tables = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
-        if "knowledge_sources" not in tables:
-            raise ValueError("This build has no GO-CAM sources; rebuild with --repository")
-        columns = {r[0] for r in db.execute("DESCRIBE genes").fetchall()}
-        fields = ["id", "symbol", "taxon_id", "identifiers", "record_kind", "annotation_count"]
-        if "gene_product_type_ids" in columns:
-            fields.append("gene_product_type_ids")
-        genes = [
-            dict(zip(fields, row, strict=True))
-            for row in db.execute("SELECT " + ", ".join(fields) + " FROM genes").fetchall()
-        ]
+    with open_build(path) as db:
+        if not has_table(db, "knowledge_sources"):
+            raise RequestError("This build has no GO-CAM sources; rebuild with --repository")
+        genes = read_genes(db)
     return GeneNetwork(model_index(path), genes)

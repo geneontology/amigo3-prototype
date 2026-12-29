@@ -1,0 +1,7356 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "adh_step": true,
+   "aldc_step": true,
+   "bdh_step": true,
+   "catabolic_als_step": true,
+   "pdc_carboligation_variant": true,
+   "pdc_step": true
+  },
+  "gpr_capacities": {
+   "adh_step": 1.0,
+   "aldc_activity": 1.0,
+   "aldc_step": 1.0,
+   "bacterial_bdh_activity": 1.0,
+   "bacterial_bdh_variant": 1.0,
+   "bacterial_zinc_adh_activity": 1.0,
+   "bacterial_zinc_adh_variant": 1.0,
+   "bdh_activity": 1.0,
+   "bdh_step": 1.0,
+   "canonical_pdc_variant": 1.0,
+   "carassius_alpha3": 1.0,
+   "carassius_beta2": 1.0,
+   "carassius_pdc_activity": 1.0,
+   "carassius_pdc_variant": 1.0,
+   "catabolic_als_activity": 1.0,
+   "catabolic_als_step": 1.0,
+   "fish_adh8a_activity": 1.0,
+   "fish_adh8a_variant": 1.0,
+   "iron_adh_activity": 1.0,
+   "iron_adh_variant": 1.0,
+   "pdc_activity": 1.0,
+   "pdc_carboligase_activity": 1.0,
+   "pdc_carboligation_variant": 1.0,
+   "pdc_step": 1.0,
+   "yeast_bdh_variant": 1.0,
+   "zinc_adh_activity": 1.0,
+   "zinc_adh_variant": 1.0
+  },
+  "mass_balance_residuals": {
+   "adh_step": 0.0,
+   "aldc_step": 0.0,
+   "bdh_step": 0.0,
+   "catabolic_als_step": 0.0,
+   "pdc_carboligation_variant": 0.0,
+   "pdc_step": 0.0
+  },
+  "reaction_bounds": {
+   "adh_step": 100.0,
+   "aldc_step": 15.0,
+   "bdh_step": 15.0,
+   "catabolic_als_step": 15.0,
+   "pdc_carboligation_variant": 15.0,
+   "pdc_step": 100.0
+  },
+  "reaction_fluxes": {
+   "adh_step": 100.0,
+   "aldc_step": 0.0,
+   "bdh_step": 0.0,
+   "catabolic_als_step": 0.0,
+   "pdc_carboligation_variant": 0.0,
+   "pdc_step": 100.0
+  },
+  "total_export_flux": 100.0,
+  "total_uptake_flux": 100.0,
+  "transition_fluxes": [
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [
+   "adh_step",
+   "bdh_step"
+  ],
+  "entry_reactions": [
+   "pdc_step",
+   "catabolic_als_step"
+  ],
+  "gpr_elements": [
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "pdc_activity",
+    "kind": "annoton",
+    "label": "Pyruvate decarboxylase",
+    "reaction_id": "pdc_step",
+    "representative_genes": [
+     "PDC1 (S. cerevisiae)",
+     "PDC5 (S. cerevisiae)",
+     "PDC6 (S. cerevisiae)",
+     "pdc101 (S. pombe)",
+     "pdc102 (S. pombe)",
+     "pdc201 (S. pombe)",
+     "pdc202 (S. pombe)",
+     "pdc (Zymomonas mobilis ZM4)",
+     "PDC1 (Arabidopsis thaliana)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "canonical_pdc_variant",
+    "kind": "variant",
+    "label": "Canonical thiamine-dependent pyruvate decarboxylase",
+    "reaction_id": "pdc_step",
+    "representative_genes": [
+     "PDC1 (S. cerevisiae)",
+     "PDC5 (S. cerevisiae)",
+     "PDC6 (S. cerevisiae)",
+     "pdc101 (S. pombe)",
+     "pdc102 (S. pombe)",
+     "pdc201 (S. pombe)",
+     "pdc202 (S. pombe)",
+     "pdc (Zymomonas mobilis ZM4)",
+     "PDC1 (Arabidopsis thaliana)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "carassius_pdc_activity",
+    "kind": "annoton",
+    "label": "Inferred E1alpha3/E1beta2 decarboxylase",
+    "reaction_id": "pdc_step",
+    "representative_genes": [
+     "E1alpha3 (Carassius carassius)",
+     "E1beta2 (Carassius carassius)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "carassius_alpha3",
+    "kind": "subunit",
+    "label": "E1alpha3",
+    "reaction_id": "pdc_step",
+    "representative_genes": [
+     "E1alpha3 (Carassius carassius)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "carassius_beta2",
+    "kind": "subunit",
+    "label": "E1beta2",
+    "reaction_id": "pdc_step",
+    "representative_genes": [
+     "E1beta2 (Carassius carassius)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "carassius_pdc_variant",
+    "kind": "variant",
+    "label": "Carassius E1-derived mitochondrial decarboxylase",
+    "reaction_id": "pdc_step",
+    "representative_genes": [
+     "E1alpha3 (Carassius carassius)",
+     "E1beta2 (Carassius carassius)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "zinc_adh_activity",
+    "kind": "annoton",
+    "label": "Zinc alcohol dehydrogenase (fermentative)",
+    "reaction_id": "adh_step",
+    "representative_genes": [
+     "ADH1 (S. cerevisiae)",
+     "adh1 (S. pombe)",
+     "ADH1 (Arabidopsis thaliana)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "zinc_adh_variant",
+    "kind": "variant",
+    "label": "Zinc-dependent medium-chain ADH (ADH1 type)",
+    "reaction_id": "adh_step",
+    "representative_genes": [
+     "ADH1 (S. cerevisiae)",
+     "adh1 (S. pombe)",
+     "ADH1 (Arabidopsis thaliana)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "iron_adh_activity",
+    "kind": "annoton",
+    "label": "Group III alcohol dehydrogenase",
+    "reaction_id": "adh_step",
+    "representative_genes": [
+     "adhB (Zymomonas mobilis ZM4)",
+     "adh4 (S. pombe)",
+     "ADH4 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "iron_adh_variant",
+    "kind": "variant",
+    "label": "Group III ADH implementation",
+    "reaction_id": "adh_step",
+    "representative_genes": [
+     "adhB (Zymomonas mobilis ZM4)",
+     "adh4 (S. pombe)",
+     "ADH4 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "bacterial_zinc_adh_activity",
+    "kind": "annoton",
+    "label": "ethanol-active bacterial AdhA-like zinc alcohol dehydrogenases",
+    "reaction_id": "adh_step",
+    "representative_genes": [
+     "adhA (Zymomonas mobilis ZM4)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "bacterial_zinc_adh_variant",
+    "kind": "variant",
+    "label": "ethanol-active bacterial AdhA-like zinc alcohol dehydrogenases",
+    "reaction_id": "adh_step",
+    "representative_genes": [
+     "adhA (Zymomonas mobilis ZM4)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "fish_adh8a_activity",
+    "kind": "annoton",
+    "label": "ethanol-active ADH8a-like zinc alcohol dehydrogenases",
+    "reaction_id": "adh_step",
+    "representative_genes": [
+     "ADH8a3 (Carassius carassius)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "fish_adh8a_variant",
+    "kind": "variant",
+    "label": "ethanol-active ADH8a-like zinc alcohol dehydrogenases",
+    "reaction_id": "adh_step",
+    "representative_genes": [
+     "ADH8a3 (Carassius carassius)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "acetaldehyde carboligation to acetoin (pyruvate decarboxylase side reaction)",
+    "id": "pdc_carboligase_activity",
+    "kind": "annoton",
+    "label": "Pyruvate decarboxylase acting as acyloin-forming carboligase",
+    "reaction_id": "pdc_carboligation_variant",
+    "representative_genes": [
+     "PDC1 (S. cerevisiae)",
+     "PDC5 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0003984",
+    "function_label": "acetolactate synthase activity",
+    "id": "catabolic_als_activity",
+    "kind": "annoton",
+    "label": "Catabolic acetolactate synthase (AlsS)",
+    "reaction_id": "catabolic_als_step",
+    "representative_genes": [
+     "alsS (Bacillus subtilis 168)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0047605",
+    "function_label": "acetolactate decarboxylase activity",
+    "id": "aldc_activity",
+    "kind": "annoton",
+    "label": "Acetolactate decarboxylase (AlsD)",
+    "reaction_id": "aldc_step",
+    "representative_genes": [
+     "alsD (Bacillus subtilis 168)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0000721",
+    "function_label": "(R,R)-butanediol dehydrogenase activity",
+    "id": "bdh_activity",
+    "kind": "annoton",
+    "label": "(R,R)-butanediol dehydrogenase",
+    "reaction_id": "bdh_step",
+    "representative_genes": [
+     "BDH1 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0000721",
+    "function_label": "(R,R)-butanediol dehydrogenase activity",
+    "id": "yeast_bdh_variant",
+    "kind": "variant",
+    "label": "Fungal Bdh1",
+    "reaction_id": "bdh_step",
+    "representative_genes": [
+     "BDH1 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0000721",
+    "function_label": "(R,R)-butanediol dehydrogenase activity",
+    "id": "bacterial_bdh_activity",
+    "kind": "annoton",
+    "label": "Bacterial R,R-butanediol dehydrogenase",
+    "reaction_id": "bdh_step",
+    "representative_genes": [
+     "bdhA (Bacillus subtilis 168)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0000721",
+    "function_label": "(R,R)-butanediol dehydrogenase activity",
+    "id": "bacterial_bdh_variant",
+    "kind": "variant",
+    "label": "Bacterial BdhA",
+    "reaction_id": "bdh_step",
+    "representative_genes": [
+     "bdhA (Bacillus subtilis 168)"
+    ]
+   }
+  ],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "canonical_pdc_variant",
+       "sub_logic": {
+        "element": "pdc_activity"
+       }
+      },
+      {
+       "element": "carassius_pdc_variant",
+       "sub_logic": {
+        "element": "carassius_pdc_activity",
+        "sub_logic": {
+         "all_of": [
+          {
+           "element": "carassius_alpha3"
+          },
+          {
+           "element": "carassius_beta2"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "gpr_rule_text": "(canonical_pdc_variant[pdc_activity] | carassius_pdc_variant[carassius_pdc_activity[(carassius_alpha3 & carassius_beta2)]])",
+    "id": "pdc_step",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "Pyruvate to acetaldehyde + CO2",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [
+     "acetaldehyde",
+     "CO2"
+    ],
+    "representative_genes": [
+     "PDC1 (S. cerevisiae)",
+     "PDC5 (S. cerevisiae)",
+     "PDC6 (S. cerevisiae)",
+     "pdc101 (S. pombe)",
+     "pdc102 (S. pombe)",
+     "pdc201 (S. pombe)",
+     "pdc202 (S. pombe)",
+     "pdc (Zymomonas mobilis ZM4)",
+     "PDC1 (Arabidopsis thaliana)",
+     "E1alpha3 (Carassius carassius)",
+     "E1beta2 (Carassius carassius)"
+    ],
+    "substrates": [
+     "pyruvate"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "pdc_step"
+    ],
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "zinc_adh_variant",
+       "sub_logic": {
+        "element": "zinc_adh_activity"
+       }
+      },
+      {
+       "element": "iron_adh_variant",
+       "sub_logic": {
+        "element": "iron_adh_activity"
+       }
+      },
+      {
+       "element": "bacterial_zinc_adh_variant",
+       "sub_logic": {
+        "element": "bacterial_zinc_adh_activity"
+       }
+      },
+      {
+       "element": "fish_adh8a_variant",
+       "sub_logic": {
+        "element": "fish_adh8a_activity"
+       }
+      }
+     ]
+    },
+    "gpr_rule_text": "(zinc_adh_variant[zinc_adh_activity] | iron_adh_variant[iron_adh_activity] | bacterial_zinc_adh_variant[bacterial_zinc_adh_activity] | fish_adh8a_variant[fish_adh8a_activity])",
+    "id": "adh_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "Acetaldehyde + NADH to ethanol + NAD+",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [
+     "ethanol",
+     "NAD(+)"
+    ],
+    "representative_genes": [
+     "ADH1 (S. cerevisiae)",
+     "adh1 (S. pombe)",
+     "ADH1 (Arabidopsis thaliana)",
+     "adhB (Zymomonas mobilis ZM4)",
+     "adh4 (S. pombe)",
+     "ADH4 (S. cerevisiae)",
+     "adhA (Zymomonas mobilis ZM4)",
+     "ADH8a3 (Carassius carassius)"
+    ],
+    "substrates": [
+     "acetaldehyde",
+     "NADH"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "pdc_step"
+    ],
+    "function_id": "",
+    "function_label": "acetaldehyde carboligation to acetoin (pyruvate decarboxylase side reaction)",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "pdc_carboligase_activity"
+    },
+    "gpr_rule_text": "pdc_carboligase_activity",
+    "id": "pdc_carboligation_variant",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": true,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "Pyruvate decarboxylase carboligation (yeasts)",
+    "location_id": "GO:0005829",
+    "location_label": "cytosol",
+    "positive_modulators": [],
+    "products": [
+     "acetoin",
+     "CO2"
+    ],
+    "representative_genes": [
+     "PDC1 (S. cerevisiae)",
+     "PDC5 (S. cerevisiae)"
+    ],
+    "substrates": [
+     "acetaldehyde",
+     "pyruvate"
+    ],
+    "upper_bound": 15.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "GO:0003984",
+    "function_label": "acetolactate synthase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "catabolic_als_activity"
+    },
+    "gpr_rule_text": "catabolic_als_activity",
+    "id": "catabolic_als_step",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": true,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "2 pyruvate to (S)-2-acetolactate + CO2",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [
+     "(S)-2-acetolactate",
+     "CO2"
+    ],
+    "representative_genes": [
+     "alsS (Bacillus subtilis 168)"
+    ],
+    "substrates": [
+     "pyruvate"
+    ],
+    "upper_bound": 15.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "catabolic_als_step"
+    ],
+    "function_id": "GO:0047605",
+    "function_label": "acetolactate decarboxylase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "aldc_activity"
+    },
+    "gpr_rule_text": "aldc_activity",
+    "id": "aldc_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": true,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "(S)-2-acetolactate to (R)-acetoin + CO2",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [
+     "(R)-acetoin",
+     "CO2"
+    ],
+    "representative_genes": [
+     "alsD (Bacillus subtilis 168)"
+    ],
+    "substrates": [
+     "(S)-2-acetolactate"
+    ],
+    "upper_bound": 15.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "pdc_carboligation_variant",
+     "aldc_step"
+    ],
+    "function_id": "GO:0000721",
+    "function_label": "(R,R)-butanediol dehydrogenase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "yeast_bdh_variant",
+       "sub_logic": {
+        "element": "bdh_activity"
+       }
+      },
+      {
+       "element": "bacterial_bdh_variant",
+       "sub_logic": {
+        "element": "bacterial_bdh_activity"
+       }
+      }
+     ]
+    },
+    "gpr_rule_text": "(yeast_bdh_variant[bdh_activity] | bacterial_bdh_variant[bacterial_bdh_activity])",
+    "id": "bdh_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": true,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "(R)-acetoin + NADH to (R,R)-2,3-butanediol + NAD+",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [
+     "(R,R)-butane-2,3-diol",
+     "NAD(+)"
+    ],
+    "representative_genes": [
+     "BDH1 (S. cerevisiae)",
+     "bdhA (Bacillus subtilis 168)"
+    ],
+    "substrates": [
+     "(R)-acetoin",
+     "NADH"
+    ],
+    "upper_bound": 15.0
+   }
+  ],
+  "terminal_reactions": [
+   "adh_step",
+   "bdh_step"
+  ],
+  "transitions": [
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "Acetaldehyde from the decarboxylase is the ADH substrate.",
+    "flow_inputs": [
+     "pdc_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "acetaldehyde"
+    ],
+    "source": "pdc_step",
+    "target": "adh_step"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "PDC-derived acetaldehyde can feed the yeast carboligation branch; the bacterial AlsS route independently starts from pyruvate.",
+    "flow_inputs": [
+     "pdc_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": true,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "acetaldehyde"
+    ],
+    "source": "pdc_step",
+    "target": "pdc_carboligation_variant"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "R-acetoin from the bacterial route or the R component of yeast acetoin feeds the R,R product. This edge does not assert uniform stereochemical output for all acetoin-forming routes.",
+    "flow_inputs": [
+     "pdc_carboligation_variant",
+     "aldc_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": true,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "(R)-acetoin"
+    ],
+    "source": "pdc_carboligation_variant",
+    "target": "bdh_step"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "R-acetoin from the bacterial route or the R component of yeast acetoin feeds the R,R product. This edge does not assert uniform stereochemical output for all acetoin-forming routes.",
+    "flow_inputs": [
+     "pdc_carboligation_variant",
+     "aldc_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": true,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "(R)-acetoin"
+    ],
+    "source": "aldc_step",
+    "target": "bdh_step"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "Continuity on (S)-2-acetolactate; no CoA intermediate.",
+    "flow_inputs": [
+     "catabolic_als_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": true,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "(S)-2-acetolactate"
+    ],
+    "source": "catabolic_als_step",
+    "target": "aldc_step"
+   }
+  ]
+ },
+ "ordering_connections": [],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 0.5,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 50.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 50.0,
+    "aldc_step": 0.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 65.0
+   },
+   "settings": {
+    "adh_step": 0.5
+   },
+   "total_export_flux": 65.0,
+   "total_uptake_flux": 65.0,
+   "transition_fluxes": [
+    50.0,
+    15.0,
+    15.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 2.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 200.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "adh_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": false,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 0.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 0.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 15.0
+   },
+   "settings": {
+    "adh_step": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    0.0,
+    15.0,
+    15.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 0.5,
+    "aldc_step": 0.5,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 7.5,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "aldc_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 2.0,
+    "aldc_step": 2.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 30.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "aldc_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": false,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 0.0,
+    "aldc_step": 0.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "aldc_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 0.5,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 7.5,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "aldc_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 2.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 30.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "aldc_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": false,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 0.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "aldc_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 0.5,
+    "bacterial_bdh_variant": 0.5,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_bdh_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 2.0,
+    "bacterial_bdh_variant": 2.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_bdh_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 0.0,
+    "bacterial_bdh_variant": 0.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_bdh_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 0.5,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_bdh_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 2.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_bdh_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 0.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_bdh_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 0.5,
+    "bacterial_zinc_adh_variant": 0.5,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_zinc_adh_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 2.0,
+    "bacterial_zinc_adh_variant": 2.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_zinc_adh_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 0.0,
+    "bacterial_zinc_adh_variant": 0.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_zinc_adh_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 0.5,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_zinc_adh_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 2.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_zinc_adh_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 0.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bacterial_zinc_adh_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 0.5,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 0.5,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bdh_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 2.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 2.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bdh_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 0.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 0.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bdh_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 0.5,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 7.5,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bdh_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 2.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 30.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bdh_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": false,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 0.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "bdh_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 0.5,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "canonical_pdc_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 2.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "canonical_pdc_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 0.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "canonical_pdc_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 0.5,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 0.5,
+    "carassius_pdc_variant": 0.5,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_alpha3": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 2.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_alpha3": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 0.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 0.0,
+    "carassius_pdc_variant": 0.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_alpha3": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 0.5,
+    "carassius_pdc_activity": 0.5,
+    "carassius_pdc_variant": 0.5,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_beta2": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 2.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_beta2": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 0.0,
+    "carassius_pdc_activity": 0.0,
+    "carassius_pdc_variant": 0.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_beta2": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 0.5,
+    "carassius_pdc_variant": 0.5,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_pdc_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 2.0,
+    "carassius_pdc_variant": 2.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_pdc_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 0.0,
+    "carassius_pdc_variant": 0.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_pdc_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 0.5,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_pdc_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 2.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_pdc_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 0.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "carassius_pdc_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 0.5,
+    "catabolic_als_step": 0.5,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 7.5,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "catabolic_als_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 2.0,
+    "catabolic_als_step": 2.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 30.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "catabolic_als_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": false,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 0.0,
+    "catabolic_als_step": 0.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "catabolic_als_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 0.5,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 7.5,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "catabolic_als_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 2.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 30.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "catabolic_als_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": false,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 0.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "catabolic_als_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 0.5,
+    "fish_adh8a_variant": 0.5,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "fish_adh8a_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 2.0,
+    "fish_adh8a_variant": 2.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "fish_adh8a_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 0.0,
+    "fish_adh8a_variant": 0.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "fish_adh8a_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 0.5,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "fish_adh8a_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 2.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "fish_adh8a_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 0.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "fish_adh8a_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 0.5,
+    "iron_adh_variant": 0.5,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "iron_adh_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 2.0,
+    "iron_adh_variant": 2.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "iron_adh_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 0.0,
+    "iron_adh_variant": 0.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "iron_adh_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 0.5,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "iron_adh_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 2.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "iron_adh_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 0.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "iron_adh_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 0.5,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 0.5,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 2.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 2.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 0.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 0.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 0.5,
+    "pdc_carboligation_variant": 0.5,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 7.5,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_carboligase_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 2.0,
+    "pdc_carboligation_variant": 2.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 30.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_carboligase_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": false,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_carboligase_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 0.5,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 7.5,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_carboligation_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 2.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 30.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_carboligation_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": false,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_carboligation_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 0.5,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 50.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 50.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 50.0
+   },
+   "settings": {
+    "pdc_step": 0.5
+   },
+   "total_export_flux": 65.0,
+   "total_uptake_flux": 65.0,
+   "transition_fluxes": [
+    50.0,
+    0.0,
+    0.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 2.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 200.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "pdc_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": false
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 0.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 0.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 0.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "settings": {
+    "pdc_step": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 0.5,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "yeast_bdh_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 2.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "yeast_bdh_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 0.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "yeast_bdh_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 0.5,
+    "zinc_adh_variant": 0.5
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "zinc_adh_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 2.0,
+    "zinc_adh_variant": 2.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "zinc_adh_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 0.0,
+    "zinc_adh_variant": 0.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "zinc_adh_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 0.5
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "zinc_adh_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 2.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "zinc_adh_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 0.0
+   },
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "settings": {
+    "zinc_adh_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": false,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 0.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 0.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "id": "yeast_ethanol_fermentation",
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "model": "alcoholic_fermentation_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "carassius_pdc_variant": false,
+    "catabolic_als_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": false,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": false,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "adh_step": 0.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 0.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "id": "adh_block_acetoin_butanediol_overflow",
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "model": "alcoholic_fermentation_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "adh_step": 0.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 15.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "adh_step": false,
+    "catabolic_als_step": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    0.0,
+    15.0,
+    15.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": false,
+    "pdc_carboligation_variant": true,
+    "pdc_step": true
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 0.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 0.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 1.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "id": "carassius_heteromeric_pdc_active",
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "model": "alcoholic_fermentation_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 100.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 100.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 100.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "canonical_pdc_variant": false,
+    "carassius_alpha3": true,
+    "carassius_beta2": true,
+    "catabolic_als_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": false,
+    "pdc_carboligation_variant": true,
+    "pdc_step": false
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 0.0,
+    "carassius_alpha3": 0.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 0.0,
+    "carassius_pdc_variant": 0.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 0.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 0.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "id": "carassius_alpha3_subunit_loss",
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "model": "alcoholic_fermentation_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 0.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "canonical_pdc_variant": false,
+    "carassius_alpha3": false,
+    "carassius_beta2": true,
+    "catabolic_als_step": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adh_step": true,
+    "aldc_step": true,
+    "bdh_step": true,
+    "catabolic_als_step": true,
+    "pdc_carboligation_variant": true,
+    "pdc_step": false
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "adh_step": 1.0,
+    "aldc_activity": 1.0,
+    "aldc_step": 1.0,
+    "bacterial_bdh_activity": 1.0,
+    "bacterial_bdh_variant": 1.0,
+    "bacterial_zinc_adh_activity": 1.0,
+    "bacterial_zinc_adh_variant": 1.0,
+    "bdh_activity": 1.0,
+    "bdh_step": 1.0,
+    "canonical_pdc_variant": 1.0,
+    "carassius_alpha3": 1.0,
+    "carassius_beta2": 1.0,
+    "carassius_pdc_activity": 1.0,
+    "carassius_pdc_variant": 1.0,
+    "catabolic_als_activity": 1.0,
+    "catabolic_als_step": 1.0,
+    "fish_adh8a_activity": 1.0,
+    "fish_adh8a_variant": 1.0,
+    "iron_adh_activity": 1.0,
+    "iron_adh_variant": 1.0,
+    "pdc_activity": 1.0,
+    "pdc_carboligase_activity": 1.0,
+    "pdc_carboligation_variant": 1.0,
+    "pdc_step": 0.0,
+    "yeast_bdh_variant": 1.0,
+    "zinc_adh_activity": 1.0,
+    "zinc_adh_variant": 1.0
+   },
+   "id": "bacillus_acetolactate_butanediol_route",
+   "mass_balance_residuals": {
+    "adh_step": 0.0,
+    "aldc_step": 0.0,
+    "bdh_step": 0.0,
+    "catabolic_als_step": 0.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "model": "alcoholic_fermentation_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "adh_step": 100.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 15.0,
+    "pdc_step": 0.0
+   },
+   "reaction_fluxes": {
+    "adh_step": 0.0,
+    "aldc_step": 15.0,
+    "bdh_step": 15.0,
+    "catabolic_als_step": 15.0,
+    "pdc_carboligation_variant": 0.0,
+    "pdc_step": 0.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "pdc_step": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    15.0,
+    15.0
+   ]
+  }
+ ],
+ "skipped_connections": [],
+ "structure_problems": []
+}

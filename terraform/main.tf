@@ -2,6 +2,12 @@ data "aws_caller_identity" "this" {}
 data "aws_partition" "this" {}
 data "aws_availability_zones" "this" { state = "available" }
 data "aws_ec2_instance_type" "this" { instance_type = var.instance_type }
+locals {
+  site_host = var.hostname == "" ? aws_eip.this.public_ip : var.hostname
+  caddyfile = templatefile("${path.module}/Caddyfile.tftpl", {
+    host = local.site_host, ip_mode = var.hostname == ""
+  })
+}
 data "aws_ami" "ubuntu" {
   most_recent = true
   owners      = ["099720109477"]
@@ -159,13 +165,13 @@ resource "aws_instance" "this" {
     config = base64encode(jsonencode({
       region     = var.region, bucket = aws_s3_bucket.releases.id,
       repository = aws_ecr_repository.app.repository_url, secret = aws_secretsmanager_secret.github.arn,
-      hostname   = var.hostname, site_access = var.site_access
+      hostname   = local.site_host, site_access = var.site_access
     })),
     allowlist = base64encode(jsonencode({ github_ids = var.github_user_ids })),
     compose   = filebase64("${path.module}/../deploy/compose.yaml"),
     deploy    = filebase64("${path.module}/../deploy/deploy.py"),
     release   = filebase64("${path.module}/../deploy/release.py"),
-    caddyfile = base64encode("${var.hostname} {\n  encode zstd gzip\n  reverse_proxy app:8030\n}\n")
+    caddyfile = base64encode(local.caddyfile)
   }))
   user_data_replace_on_change = true
   tags                        = { Name = var.name }
@@ -180,8 +186,13 @@ resource "aws_instance" "this" {
   }
 }
 resource "aws_eip" "this" {
-  domain   = "vpc"
-  instance = aws_instance.this.id
+  domain = "vpc"
+}
+# Allocate the address before rendering EC2 bootstrap; associate it afterwards.
+# This avoids a dependency cycle when the IP is also the HTTPS/login origin.
+resource "aws_eip_association" "this" {
+  allocation_id = aws_eip.this.id
+  instance_id   = aws_instance.this.id
 }
 
 resource "aws_budgets_budget" "account" {

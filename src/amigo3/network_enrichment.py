@@ -13,21 +13,24 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import duckdb
+import numpy as np
 
+from amigo3.db import open_build
 from amigo3.enrichment import (
-    ASPECTS,
-    EVIDENCE,
-    EXCLUSIONS,
-    METHODS,
     EnrichmentRequest,
     benjamini_hochberg,
     excluded_sets,
     gene_sets,
+    reported_parameters,
     resolve_genes,
 )
+from amigo3.errors import RequestError
 from amigo3.gene_network import gene_network
-from amigo3.neighborhoods import communities, describe, overview
+from amigo3.neighborhoods import describe, overview, stored_communities
 from amigo3.parse import normalize_id
+
+# Dense matrices are built for this many bytes, and at most this many terms or sampled sets, at a time.
+MATRIX_BYTES, MAX_BATCH = 64 * 2**20, 2048
 
 
 class NetworkEdgesRequest(EnrichmentRequest):
@@ -37,7 +40,7 @@ class NetworkEdgesRequest(EnrichmentRequest):
 
 def options(path: Path):
     graph = gene_network(path)
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         species = db.execute("SELECT DISTINCT species, taxon_id FROM genes ORDER BY 1, 2").fetchall()
     return {
         "taxa": [
@@ -50,68 +53,44 @@ def options(path: Path):
     }
 
 
-def unique_matches(mapping):
-    """Aliases of the same gene are a single study/background member."""
-    seen, matched = set(), []
-    for gene in mapping["matched"]:
-        if gene["id"] in seen:
-            mapping["duplicates"].append(gene["input"])
-        else:
-            seen.add(gene["id"])
-            matched.append(gene)
-    mapping["matched"] = matched
-    return mapping
-
-
 def prepare(path: Path, request: EnrichmentRequest):
     neighborhood = request.method == "neighborhood"
-    if request.target != ("neighborhood" if neighborhood else "go"):
-        raise ValueError("Network connectivity currently tests GO terms; choose target='go'")
     if request.min_term_size > request.max_term_size:
-        raise ValueError("min_term_size must not exceed max_term_size")
+        raise RequestError("min_term_size must not exceed max_term_size")
     graph = gene_network(path)
     with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
         rows = db.execute(
             "SELECT id, symbol, taxon_id FROM genes WHERE species=?", [request.species]
         ).fetchall()
         if not rows:
-            raise ValueError("Species is not loaded")
+            raise RequestError("Species is not loaded")
         candidates = sorted(
             {t for _, _, t in rows if t in graph.coverage and graph.coverage[t]["catalog_genes"]}
         )
         taxon = normalize_id(request.network_taxon) if request.network_taxon else None
         if taxon is None:
             if len(candidates) != 1:
-                raise ValueError(
+                raise RequestError(
                     "Choose an exact network_taxon for this species: "
                     + (", ".join(candidates) or "no GO-CAM gene network available")
                 )
             taxon = candidates[0]
         if taxon not in candidates:
-            raise ValueError("The selected network taxon is not available for this species")
+            raise RequestError("The selected network taxon is not available for this species")
         labels = {g: label for g, label, t in rows if t == taxon}
-        study = unique_matches(resolve_genes(db, request.species, request.genes))
+        study = resolve_genes(db, request.species, request.genes, collapse_aliases=True)
         background = (
-            unique_matches(resolve_genes(db, request.species, request.background))
+            resolve_genes(db, request.species, request.background, collapse_aliases=True)
             if request.background is not None
             else None
         )
         study_ids = {g["id"] for g in study["matched"]}
         allowed = {g["id"] for g in background["matched"]} if background is not None else set(labels)
-        nodes = {
-            n["id"]: n["gene_id"]
-            for n in graph.nodes.values()
-            if n["taxon"] == taxon and n["resolution"] == "catalog" and n["gene_id"] in labels
-        }
-        catalog_nodes = set(nodes.values())
-        retained, reference_edges = [], []
+        catalog_nodes, reference_edges = graph.catalog_graph(taxon, labels)
+        retained = []
         reference_adjacency = {g: set() for g in catalog_nodes}
         adjacency = {g: set() for g in catalog_nodes & allowed}
-        for edge in graph.edges.values():
-            if edge["source"] not in nodes or edge["target"] not in nodes:
-                continue
-            a, b = nodes[edge["source"]], nodes[edge["target"]]
-            reference_edges.append((a, b))
+        for a, b, edge in reference_edges:
             reference_adjacency[a].add(b)
             reference_adjacency[b].add(a)
             if a in adjacency and b in adjacency:
@@ -140,20 +119,10 @@ def prepare(path: Path, request: EnrichmentRequest):
                 }
             )
         # GO is descriptive only in neighborhood mode, always on the reference
-        # graph and independent of the study/background and annotation controls.
+        # graph and independent of the study/background. Neighborhood requests
+        # reject the annotation controls, so the defaults (BP, all evidence) apply.
         annotation_request = (
-            request.model_copy(
-                update={
-                    "target": "go",
-                    "method": "network",
-                    "aspect": "P",
-                    "evidence": "all",
-                    "exclude_anti_slim": False,
-                    "exclude_review_flagged": False,
-                }
-            )
-            if neighborhood
-            else request
+            request.model_copy(update={"target": "go", "method": "network"}) if neighborhood else request
         )
         gene_sets(db, annotation_request)
         excluded = excluded_sets(db, annotation_request)
@@ -167,7 +136,7 @@ def prepare(path: Path, request: EnrichmentRequest):
         term_labels = dict(db.execute("SELECT id, label FROM terms").fetchall())
         partition, descriptions, groups = None, {}, {}
         if neighborhood:
-            fixed, partition = communities(taxon, reference_edges)
+            fixed, partition = stored_communities(db, taxon, [(a, b) for a, b, _ in reference_edges])
             groups = {ident: set(gs) for ident, gs in fixed}
             descriptions = describe(groups, reference_adjacency, labels, go_sets, term_labels, partition)
             memberships = {ident: gs & universe for ident, gs in groups.items()}
@@ -205,7 +174,12 @@ def prepare(path: Path, request: EnrichmentRequest):
 
 
 class ConnectivityTest:
-    """Count unique connecting pairs using two orientation bits per graph edge."""
+    """Count unique connecting pairs between gene sets and terms, as matrix products.
+
+    For a set S, a term T and the pairs {a, b} of the graph, the count is the number of
+    neighbors in T summed over S, less the pairs with both ends in S and in T: those
+    connect the set and the term in both directions and are counted once.
+    """
 
     def __init__(self, adjacency, study, memberships):
         self.adjacency, self.study, self.memberships = adjacency, study, memberships
@@ -215,35 +189,48 @@ class ConnectivityTest:
         self.draws = Counter(len(adjacency[g]) for g in study)
         self.strata = [(degree, self.pools[degree], k) for degree, k in sorted(self.draws.items())]
         self.null_size = math.prod(math.comb(len(pool), k) for _, pool, k in self.strata)
-        self.outgoing = {g: 0 for g in adjacency}
-        self.incoming = {g: 0 for g in adjacency}
-        self.even_mask = 0
-        i = 0
-        for a, neighbors in sorted(adjacency.items()):
-            for b in sorted(neighbors):
-                if a >= b:
-                    continue
-                forward, reverse = 1 << (2 * i), 1 << (2 * i + 1)
-                self.outgoing[a] |= forward
-                self.incoming[b] |= forward
-                self.outgoing[b] |= reverse
-                self.incoming[a] |= reverse
-                self.even_mask |= forward
-                i += 1
-        self.term_masks = [self.mask(gs, self.incoming) for gs in memberships.values()]
+        self.index = {g: i for i, g in enumerate(sorted(adjacency))}
+        directed = [(self.index[a], self.index[b]) for a in sorted(adjacency) for b in adjacency[a]]
+        self.directed = np.array(directed, dtype=np.intp).reshape(-1, 2).T
+        self.pairs = self.directed[:, self.directed[0] < self.directed[1]]
+        self.batch = MATRIX_BYTES // (4 * (len(self.index) + 3 * self.pairs.shape[1] + 1))
+        self.batch = min(MAX_BATCH, max(1, self.batch))
+        # Counts are at most twice the number of pairs, which single precision holds exactly.
+        self.dtype = np.float32 if self.directed.shape[1] < 2**24 else np.float64
 
-    @staticmethod
-    def mask(genes, masks):
-        result = 0
-        for g in genes:
-            result |= masks[g]
-        return result
+    def rows(self, sets, count):
+        """One row of bits per gene set, given as `count` lists of gene indexes."""
+        packed = np.zeros((count, (len(self.index) + 7) // 8), dtype=np.uint8)
+        for row, genes in zip(packed, sets, strict=True):
+            chosen = np.zeros(len(self.index), dtype=bool)
+            chosen[genes] = True
+            row[:] = np.packbits(chosen)
+        return packed
+
+    def term_batches(self):
+        """Yield, for each batch of terms in turn, a function that scores rows of gene sets against them."""
+        terms = list(self.memberships.values())
+        a, b = self.pairs
+        sources, starts = np.unique(self.directed[0], return_index=True)
+        for first in range(0, len(terms), self.batch):
+            batch = terms[first : first + self.batch]
+            members = np.zeros((len(self.index), len(batch)), dtype=self.dtype)
+            for column, genes in enumerate(batch):
+                members[[self.index[g] for g in genes], column] = 1
+            neighbors = np.zeros_like(members)
+            if len(sources):
+                neighbors[sources] = np.add.reduceat(members[self.directed[1]], starts, axis=0)
+            both = members[a] * members[b]
+
+            def score(rows, neighbors=neighbors, both=both):
+                chosen = np.unpackbits(rows, axis=1, count=len(self.index)).astype(self.dtype)
+                return chosen @ neighbors - (chosen[:, a] * chosen[:, b]) @ both
+
+            yield score
 
     def scores(self, genes):
-        mask = self.mask(genes, self.outgoing)
-        # If both orientations hit (overlapping sets), count the edge only once.
-        hits = [mask & term for term in self.term_masks]
-        return [((h | (h >> 1)) & self.even_mask).bit_count() for h in hits]
+        rows = self.rows([[self.index[g] for g in genes]], 1)
+        return [int(n) for score in self.term_batches() for n in score(rows)[0]]
 
     def expectation(self, members):
         """Exact expectation under within-degree sampling, including overlap."""
@@ -264,25 +251,34 @@ class ConnectivityTest:
         return max(0.0, total)
 
     def run(self, permutations, seed, alternative):
-        observed = self.scores(self.study)
+        strata = [([self.index[g] for g in pool], k) for _, pool, k in self.strata]
         exact = self.null_size <= permutations
         if exact:
-            combinations = (itertools.combinations(pool, k) for _, pool, k in self.strata)
+            combinations = (itertools.combinations(pool, k) for pool, k in strata)
             samples = (
-                set(itertools.chain.from_iterable(parts)) for parts in itertools.product(*combinations)
+                list(itertools.chain.from_iterable(parts)) for parts in itertools.product(*combinations)
             )
             count = self.null_size
         else:
             rng = random.Random(seed)
             samples = (
-                set(itertools.chain.from_iterable(rng.sample(pool, k) for _, pool, k in self.strata))
+                list(itertools.chain.from_iterable(rng.sample(pool, k) for pool, k in strata))
                 for _ in range(permutations)
             )
             count = permutations
-        extreme = [0] * len(observed)
-        for sample in samples:
-            for i, (value, obs) in enumerate(zip(self.scores(sample), observed, strict=True)):
-                extreme[i] += value >= obs if alternative == "greater" else value <= obs
+        study = self.rows([[self.index[g] for g in self.study]], 1)
+        sampled = self.rows(samples, count)
+        observed, extreme = [], []
+        for score in self.term_batches():
+            target = score(study)
+            hits = np.zeros(target.shape[1], dtype=np.int64)
+            for first in range(0, count, self.batch):
+                values = score(sampled[first : first + self.batch])
+                hits += np.count_nonzero(
+                    values >= target if alternative == "greater" else values <= target, axis=0
+                )
+            observed += target[0].astype(int).tolist()
+            extreme += hits.tolist()
         p_values = [n / count if exact else (n + 1) / (count + 1) for n in extreme]
         return (
             observed,
@@ -356,12 +352,8 @@ def enrich_network(path: Path, request: EnrichmentRequest, build_id: str | None)
     result = {
         "build_id": build_id,
         "parameters": {
-            **request.model_dump(exclude={"genes", "background", "view", "mgsa_samples_per_term"}),
+            **reported_parameters(request),
             "network_taxon": ctx["taxon"],
-            "method_label": METHODS["network"],
-            "target_label": "GO terms",
-            "aspect_label": ASPECTS[request.aspect],
-            "evidence_label": EVIDENCE[request.evidence],
             "background": "connected catalog genes in the GO-CAM graph"
             + (", induced by the custom background" if ctx["background"] is not None else ""),
             "test": "one-sided "
@@ -369,7 +361,6 @@ def enrich_network(path: Path, request: EnrichmentRequest, build_id: str | None)
             + " connectivity against uniformly sampled gene sets with the same exact degree profile",
             "sets": "reflexive is_a/part_of; NOT annotations and roots excluded; each connecting pair counted once",
             "correction": "Benjamini–Yekutieli FDR (displayed), Benjamini–Hochberg FDR and Bonferroni over every set within size bounds",
-            "exclusions": [EXCLUSIONS[k]["label"] for k in EXCLUSIONS if getattr(request, k)],
         },
         "counts": {
             "input": len(request.genes),
@@ -393,10 +384,7 @@ def enrich_network(path: Path, request: EnrichmentRequest, build_id: str | None)
     if ctx["partition"]:
         result["network"]["neighborhoods"] = overview(ctx, all_terms, {t["id"] for t in terms})
         result["parameters"].update(
-            method_label=METHODS["neighborhood"],
-            target_label="Network neighborhoods",
             sets="fixed overlapping local neighborhoods, intersected with background; each connecting pair counted once",
-            exclusions=[],
             annotation_context="Descriptive GO biological process overlap; does not define or score neighborhoods",
         )
     return result
@@ -404,10 +392,10 @@ def enrich_network(path: Path, request: EnrichmentRequest, build_id: str | None)
 
 def edge_details(path: Path, request: NetworkEdgesRequest, build_id: str):
     if request.method not in {"network", "neighborhood"}:
-        raise ValueError("Edge inspection requires method='network' or method='neighborhood'")
+        raise RequestError("Edge inspection requires method='network' or method='neighborhood'")
     ctx = prepare(path, request)
     if request.term_id not in ctx["memberships"]:
-        raise ValueError("Term is not among the sets tested under these filters")
+        raise RequestError("Term is not among the sets tested under these filters")
     hits = connecting_edges(ctx["edges"], ctx["used"], ctx["memberships"][request.term_id])
     counted = {(a, b) for a, b, _ in hits}
     members = ctx["memberships"][request.term_id]

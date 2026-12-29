@@ -1,8 +1,10 @@
 import hashlib
+import shutil
 
 from fastapi.testclient import TestClient
 
 from amigo3.api import create_app
+from amigo3.build import build
 from amigo3.reports import attachments, render_markdown, split_report
 
 
@@ -82,3 +84,50 @@ def test_echoed_prompt_separated_from_report():
     )
     assert body.startswith("## Research report: Pol5")
     assert "Instructions" in prompt and "Original question" in prompt
+
+
+def test_report_links_that_cannot_be_files_are_not_followed(tmp_path):
+    path = tmp_path / "report.md"
+    path.write_text("hello")
+    (tmp_path / "a.csv").write_text("a")
+    body = "[web](https://[doi.org/10.1/x) [null](a%00.csv) [long](" + "A" * 300 + ") [a](a.csv)"
+    found = {name: target for name, _, target in attachments(path, {}, body)}
+    assert found == {"a.csv": tmp_path / "a.csv", "A" * 300: None}
+    html, _ = render_markdown(body, [])
+    assert ">web</a>" in html and "https://[doi.org" not in html
+
+
+def test_links_with_spaces_and_non_ascii_names_reach_their_files(built_data, tmp_path):
+    """Percent-encoded, bracketed and non-ASCII targets resolve on report and project pages alike,
+    and a malformed target in either does not stop the build."""
+    data = tmp_path / "data"
+    shutil.copytree(built_data, data)
+    repository = data / "review_repo"
+    links = (
+        "\n\n[one](FILES/my%20report.html) [two](<FILES/other report.html>) [three](FILES/données.csv)"
+        " [four](FILES/50%25.csv) [bad](https://[doi.org/10.1/x)\n\n![plot](FILES/a%20plot.png)\n"
+    )
+    names = ("my report.html", "other report.html", "données.csv", "50%.csv", "a plot.png")
+    report = repository / "genes/human/GENE1/GENE1-deep-research-openscientist.md"
+    project = repository / "projects/OTHER.md"
+    for page in (report, project):
+        page.write_text(page.read_text() + links)
+        (page.parent / "FILES").mkdir()
+        for name in names:
+            (page.parent / "FILES" / name).write_text(f"{page.stem} {name}")
+    (repository / "projects/My notes.md").write_text(
+        "---\nmanifest:\n  data:\n    - href: https://[example.org/data\n---\n[other](OTHER.md)\n"
+    )
+    project.write_text(project.read_text() + "[notes](My%20notes.md)\n")
+    build(data, repository / "genes", repository)
+    with TestClient(create_app(data, "duckdb")) as client:
+        reports = client.post("/api/query", json={"collection": "reports", "search": report.name}).json()
+        pages = {"reports/" + reports["hits"][0]["id"]: report.stem, "projects/PROJECT:OTHER": project.stem}
+        for url, stem in pages.items():
+            html = client.get("/api/" + url).json()["html"]
+            for label, name in zip(("one", "two", "three", "four"), names, strict=False):
+                asset = hashlib.sha256(f"{stem} {name}".encode()).hexdigest()
+                assert f'<a href="/api/report-assets/{asset}">{label}</a>' in html, (stem, name)
+            image = hashlib.sha256(f"{stem} a plot.png".encode()).hexdigest()
+            assert f'<img src="/api/report-assets/{image}"' in html, stem
+        assert '<a href="/projects/PROJECT%3AMy%20notes">notes</a>' in html

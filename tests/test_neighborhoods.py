@@ -4,13 +4,24 @@ import itertools
 import json
 import shutil
 
+import duckdb
 import networkx as nx
 import pytest
 from fastapi.testclient import TestClient
 
+from amigo3 import neighborhoods
 from amigo3.api import create_app
 from amigo3.build import build
-from amigo3.neighborhoods import EPSILON, MAX_SIZE, RESTART, communities, overview, personalized_pagerank
+from amigo3.catalog import Catalog
+from amigo3.neighborhoods import (
+    EPSILON,
+    MAX_SIZE,
+    RESTART,
+    communities,
+    overview,
+    personalized_pagerank,
+    stored_communities,
+)
 from amigo3.network_enrichment import ConnectivityTest
 
 
@@ -129,17 +140,16 @@ def test_api_neighborhood_identity_membership_context_and_counted_pairs(neighbor
     assert len(scored["edges"]) == 1 and scored["edges"][0]["counted"]
 
 
-def test_partition_and_scores_ignore_annotation_controls_and_partition_ignores_background(
-    neighborhood_client,
-):
+def test_annotation_controls_are_rejected_and_partition_ignores_background(neighborhood_client):
     c = neighborhood_client
     a = c.post("/api/enrichment", json=body()).json()
-    b = c.post(
+    assert not {"aspect", "evidence", "aspect_label", "evidence_label", "exclusions"} & set(a["parameters"])
+    rejected = c.post(
         "/api/enrichment",
         json=body(aspect="F", evidence="experimental", exclude_anti_slim=True, exclude_review_flagged=True),
-    ).json()
-    assert a["terms"] == b["terms"]
-    assert a["network"]["neighborhoods"]["partition_id"] == b["network"]["neighborhoods"]["partition_id"]
+    )
+    assert rejected.status_code == 422
+    assert "aspect, evidence, exclude_anti_slim, exclude_review_flagged do not apply" in rejected.text
     smaller = c.post("/api/enrichment", json=body(background=["GENE1", "GENE2"])).json()
     assert smaller["terms"][0]["id"] == a["terms"][0]["id"]
     assert smaller["terms"][0]["term_size"] == 2
@@ -150,6 +160,52 @@ def test_partition_and_scores_ignore_annotation_controls_and_partition_ignores_b
     other_query = c.post("/api/enrichment", json=body(genes=["GENE2"])).json()
     assert other_query["terms"][0]["id"] == a["terms"][0]["id"]
     assert other_query["terms"][0]["connections"] == 2
+
+
+def test_build_stores_neighborhoods_and_older_builds_compute_them(neighborhood_data, monkeypatch):
+    path = Catalog(neighborhood_data).path
+
+    def result():
+        with TestClient(create_app(neighborhood_data, "duckdb")) as c:
+            response = c.post("/api/enrichment", json=body())
+            assert response.status_code == 200, response.text
+            return response.json()
+
+    def not_computed(*args):
+        raise AssertionError("The build holds these neighborhoods")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(neighborhoods, "communities", not_computed)
+        stored = result()
+    assert len(stored["terms"]) == 1
+    [report] = json.loads((path / "report.json").read_text())["network_neighborhoods"]
+    assert report == {
+        "species": "human", "taxon": "NCBITaxon:9606",
+        "reference_nodes": 3, "reference_edges": 2, "communities": 1,
+    }  # fmt: skip
+    # A row for another graph or policy is not used, and an older build has no table at all.
+    for statement in (
+        "UPDATE network_neighborhoods SET collection_id='other', document='[[], {}]'",
+        "DROP TABLE network_neighborhoods",
+    ):
+        with duckdb.connect(str(path / "integration.duckdb")) as db:
+            db.execute(statement)
+        assert result() == stored
+
+
+def test_stored_neighborhoods_equal_computed_ones():
+    edges = [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "a"), ("c", "f"), ("f", "g")]
+    computed = communities("taxon", edges)
+    with duckdb.connect() as db:
+        db.execute(
+            "CREATE TABLE network_neighborhoods(collection_id VARCHAR, taxon VARCHAR, document VARCHAR)"
+        )
+        assert stored_communities(db, "taxon", edges) == computed
+        db.execute(
+            "INSERT INTO network_neighborhoods VALUES (?, 'taxon', ?)",
+            [computed[1]["collection_id"], json.dumps(computed)],
+        )
+        assert stored_communities(db, "taxon", [(b, a) for a, b in reversed(edges)]) == computed
 
 
 def test_annotation_free_genes_still_define_tested_neighborhoods(neighborhood_data, monkeypatch):
@@ -259,7 +315,7 @@ def test_small_checkpoint_branch_is_not_absorbed_into_large_signaling_region():
     assert {g for pair in counted for g in pair} == {"CDK1", "CDC25A", "CHEK1", "WEE1"}
 
 
-def test_overview_counts_shared_genes_and_internal_edges_for_every_membership():
+def test_overview_counts_internal_edges_and_lists_members_of_returned_neighborhoods():
     ctx = {
         "communities": {"one": set("abc"), "two": set("bcd"), "three": set("ef")},
         "universe": set("abcef"),  # d disappears with the custom background.
@@ -268,10 +324,13 @@ def test_overview_counts_shared_genes_and_internal_edges_for_every_membership():
         "partition": {},
         "descriptions": {k: {"label": k} for k in ["one", "two", "three"]},
     }
-    result = overview(ctx, [], set())
+    result = overview(ctx, [], {"one", "two"})
     assert result["edge_kind"] == "shared_genes"
-    assert result["edges"] == [{"source": "one", "target": "two", "shared_genes": 2}]
     nodes = {n["id"]: n for n in result["nodes"]}
+    # The page counts shared genes from the members of the neighborhoods it draws, not of all pairs.
+    assert "edges" not in result
+    assert nodes["one"]["members"] == ["a", "b", "c"] and nodes["two"]["members"] == ["b", "c"]
+    assert "members" not in nodes["three"]
     assert nodes["one"]["internal_edges"] == 2
     assert nodes["two"]["internal_edges"] == 1
     assert nodes["two"]["size"] == 2
@@ -319,3 +378,4 @@ def test_correction_family_and_overview_do_not_depend_on_result_truncation(monke
     nodes = one["network"]["neighborhoods"]["nodes"]
     assert len(nodes) == 2 and sum(n["returned"] for n in nodes) == 1
     assert all(n["tested"] and n["by_fdr"] is not None for n in nodes)
+    assert [len(n["members"]) for n in nodes if n["returned"]] == [4]

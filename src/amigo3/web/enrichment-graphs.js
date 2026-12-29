@@ -5,7 +5,7 @@ window.AmigoEnrichmentGraphs = (() => {
   let active = params.get('result_view') === 'graphs' || (params.get('method') === 'neighborhood' && params.get('result_view') !== 'table');
   let selected = params.get('graph_term') || '';
   let fullContext = params.get('network_context') === 'full';
-  let result, rows = [], cy, detail, generation = 0, library, drawnTerm = '';
+  let result, rows = [], cy, detail, generation = 0, drawnTerm = '';
   let loadEdges, renderEvidence, onState;
   let overviewCy, overviewGeneration = 0, overviewIds = new Set(), overviewThreshold;
   let overviewLimit = [10, 20, 40, 60].includes(Number(params.get('overview_top'))) ? Number(params.get('overview_top')) : 20;
@@ -26,26 +26,11 @@ window.AmigoEnrichmentGraphs = (() => {
   el('overview-use-fdr').checked = overviewUseFdr;
   const isNeighborhood = () => result?.network?.kind === 'neighborhood';
   const canvas = el('enrichment-network-canvas');
-  const observer = new ResizeObserver(() => {
-    if (cy && canvas.clientWidth) { cy.resize(); cy.fit(undefined, 40); }
-  });
-  observer.observe(canvas);
   const overviewCanvas = el('neighborhood-overview-canvas');
-  new ResizeObserver(() => {
-    if (overviewCy && overviewCanvas.clientWidth) { overviewCy.resize(); overviewCy.fit(undefined, 35); }
-  }).observe(overviewCanvas);
+  const pngOptions = {bg: '#fff', maxWidth: 2400, maxHeight: 2400};
 
-  function loadLibrary() {
-    if (window.cytoscape) return Promise.resolve();
-    if (!library) library = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = '/vendor/cytoscape.min.js';
-      script.onload = resolve;
-      script.onerror = () => { script.remove(); library = null; reject(new Error('Could not load the graph viewer.')); };
-      document.head.append(script);
-    });
-    return library;
-  }
+  // These views use built-in layouts, so they need Cytoscape without the dagre plugin.
+  const loadLibrary = () => AmigoGraph.loadCytoscape().catch(() => { throw new Error('Could not load the graph viewer.'); });
 
   function destroy() {
     generation++;
@@ -80,7 +65,11 @@ window.AmigoEnrichmentGraphs = (() => {
     const shown = ordered.slice(0, overviewLimit);
     overviewIds = new Set(shown.map(n => n.id));
     overviewSelectionNote();
-    const edges = data.edges.filter(e => overviewIds.has(e.source) && overviewIds.has(e.target));
+    // Lines count the genes two shown neighborhoods share in the analysis background.
+    const members = shown.map(n => new Set(n.members));
+    const edges = shown.flatMap((a, i) => shown.slice(i + 1).map(b => ({
+      source: a.id, target: b.id, shared_genes: b.members.filter(g => members[i].has(g)).length,
+    }))).filter(e => e.shared_genes);
     el('overview-fdr-value').textContent = fdrThreshold();
     el('overview-fdr-legend').textContent = 'BY FDR ≤ ' + fdrThreshold();
     el('overview-status').textContent = 'Laying out neighborhoods…';
@@ -104,7 +93,6 @@ window.AmigoEnrichmentGraphs = (() => {
         style: [
           {selector: 'node', style: {label: 'data(label)', width: 'data(size)', height: 'data(size)', 'background-color': 'data(color)', color: '#00174f', 'font-size': 16, 'text-wrap': 'wrap', 'text-max-width': 200, 'text-valign': 'bottom', 'text-margin-y': 8, 'text-background-color': '#fbfcff', 'text-background-opacity': 0.9, 'text-background-padding': 3, 'border-color': '#fff', 'border-width': 2}},
           {selector: 'node.significant', style: {'border-color': '#28652e', 'border-width': 6}},
-          {selector: 'node.untested', style: {'border-style': 'dashed', 'border-color': '#778399'}},
           {selector: 'node:selected', style: {'underlay-color': '#e7bb38', 'underlay-opacity': 0.35, 'underlay-padding': 7}},
           {selector: 'edge', style: {width: 'data(width)', 'line-color': '#b5bfcc', 'opacity': 0.18, 'curve-style': 'bezier'}},
         ],
@@ -118,15 +106,10 @@ window.AmigoEnrichmentGraphs = (() => {
       overviewCy.nodes().positions((n, i) => ({x: (i % columns) * cellWidth, y: Math.floor(i / columns) * cellHeight}));
       overviewCy.fit(undefined, 40);
       overviewCanvas._cy = overviewCy; overviewCanvas.dataset.ready = 'true';
-      const present = new Map(data.nodes.map(n => [n.id,n]));
+      AmigoGraph.observeSize(overviewCanvas, overviewCy, 35, true);
       overviewCy.on('tap', 'node', event => {
-        const n = present.get(event.target.id());
-        if (rows.some(t => t.id === n.id)) {
-          chooseTerm(n.id);
-          el('graph-term').scrollIntoView({block: 'start', behavior: 'smooth'});
-        } else {
-          el('overview-status').textContent = n.label + ': ' + n.size + ' background genes; ' + (n.tested ? 'outside the returned result limit.' : 'not tested: outside size filters or no usable study genes.');
-        }
+        chooseTerm(event.target.id());
+        el('graph-term').scrollIntoView({block: 'start', behavior: 'smooth'});
       });
       overviewCy.on('tap', 'edge', event => {
         el('overview-status').textContent = event.target.data('count') + ' shared genes between these overlapping neighborhoods in the analysis background; this line is not an interaction or an enrichment score.';
@@ -285,6 +268,7 @@ window.AmigoEnrichmentGraphs = (() => {
       });
       // The element handle also supports the same canvas checks as the model viewer.
       canvas._cy = cy; canvas.dataset.ready = 'true';
+      AmigoGraph.observeSize(canvas, cy, 40, true);
       cy.on('tap', 'edge', e => inspectPair(e.target.data('index')));
       cy.on('tap', 'node', e => {
         const node = e.target, gene = genes.get(node.id());
@@ -314,9 +298,8 @@ window.AmigoEnrichmentGraphs = (() => {
   el('overview-fit').addEventListener('click', () => overviewCy ? overviewCy.fit(undefined, 35) : drawOverview());
   el('overview-png').addEventListener('click', () => {
     if (!overviewCy) return;
-    const link = document.createElement('a');
-    link.href = overviewCy.png({full: true, bg: '#fff', maxWidth: 2400, maxHeight: 2400});
-    link.download = 'neighborhood-network.png'; link.click();
+    AmigoGraph.savePng(overviewCy, 'neighborhood-network.png', pngOptions)
+      .catch(error => { el('overview-status').textContent = 'Image export failed: ' + error.message; });
   });
   el('table-tab').addEventListener('click', () => selectView(false));
   el('graphs-tab').addEventListener('click', () => selectView(true));
@@ -342,10 +325,8 @@ window.AmigoEnrichmentGraphs = (() => {
   el('network-retry').addEventListener('click', draw);
   el('network-png').addEventListener('click', () => {
     if (!cy) return;
-    const link = document.createElement('a');
-    link.href = cy.png({full: true, bg: '#fff', maxWidth: 2400, maxHeight: 2400});
-    link.download = 'connections-' + selected.replaceAll(':', '-') + '.png';
-    link.click();
+    AmigoGraph.savePng(cy, 'connections-' + selected.replaceAll(':', '-') + '.png', pngOptions)
+      .catch(error => { el('network-graph-status').textContent = 'Image export failed: ' + error.message; });
   });
   return {update,
     enableFdrFilter: () => { if (isNeighborhood()) { overviewUseFdr = true; el('overview-use-fdr').checked = true; clearOverview(); } },

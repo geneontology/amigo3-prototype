@@ -34,8 +34,10 @@ bundled visually but remain separately inspectable.
 
 Chemical matches require the same known compartment by default: explicit molecule
 location when present, otherwise the activity's location. Alternatives permit
-unknown compartments, or ignore compartments entirely. An explicit list of 16
-common ChEBI metabolites is excluded by default and exposed in the UI/API.
+unknown compartments, or ignore compartments entirely. An explicit list of common
+currency metabolites (water, protons, ATP/ADP/AMP, NAD(P)(H), CoA, phosphate and so on)
+is excluded by default and exposed in the UI/API. It is the curated list in
+`amigo3/currency.py`, shared with [reaction neighbors](reactions.md#neighboring-reactions).
 This is an exact-ID exclusion, not a comprehensive currency-metabolite ontology.
 Compartment agreement alone does not establish transport, availability, reaction
 direction under physiological conditions, or compatible cell state.
@@ -86,7 +88,8 @@ linking options. It consumes every page from the server's active query backend
 returns all matching models and all aggregate edges between them, without the
 local workspace's model, activity or edge limits. Disconnected and source-less
 models remain visible; missing sources are reported explicitly. Aggregates are
-cached for up to three linking configurations per pinned model index.
+counted from the number of activities per model that share a feature, without listing
+each pair, and cached for up to three linking configurations per pinned model index.
 
 `POST /api/megamodels/connection` accepts two `model_ids` plus linking options and
 returns exact criterion counts, source provenance and up to 100 example anchors

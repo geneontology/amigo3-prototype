@@ -47,6 +47,7 @@ def test_neighborhood_network_is_primary_and_sources_export_share(page, tmp_path
     with page.expect_download() as png:
         page.locator("#overview-png").click()
     assert png.value.path().read_bytes().startswith(b"\x89PNG")
+    assert png.value.suggested_filename == "neighborhood-network.png"
     with page.expect_download() as tsv:
         page.locator("#download").click()
     dest = tmp_path / "neighborhood.tsv"
@@ -213,10 +214,11 @@ def test_overview_filters_labels_ranking_and_sharing(page):
                 "by_fdr": 0.6 if i == 1 else 0.9,
                 "p_value": 0.001 if i == 1 else 0.02,
                 "go_context": [{"label": "regulation of mitotic cell cycle phase transition"}],
+                # Only 001 and 003 have genes in common.
+                "members": {1: ["A", "B", "C"], 3: ["A", "B", "D"]}.get(i, [f"only {i}"]),
             }
             for i, t in enumerate(payload["terms"], 1)
         ]
-        data["edges"] = [{"source": "GN:001", "target": "GN:003", "shared_genes": 2}]
         for term, n in zip(payload["terms"], data["nodes"], strict=True):
             term.update(by_fdr=n["by_fdr"], p_value=n["p_value"], study_count=n["study_count"])
         route.fulfill(json=payload)
@@ -242,6 +244,8 @@ def test_overview_filters_labels_ranking_and_sharing(page):
         OVERVIEW + ".getElementById('GN:001').width() > " + OVERVIEW + ".getElementById('GN:003').width()"
     )
     expect(page.locator("#overview-status")).to_contain_text("exploratory; BY FDR filter off")
+    lines = page.evaluate(OVERVIEW + ".edges().map(e => [e.data('source'), e.data('target')])")
+    assert lines == [["GN:001", "GN:003"]]
     page.evaluate(OVERVIEW + ".edges().first().emit('tap')")
     expect(page.locator("#overview-status")).to_contain_text("2 shared genes")
     # A selected detail cannot evade the filters or replace a top-N result.

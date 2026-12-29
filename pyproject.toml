@@ -7,6 +7,14 @@ name = "amigo3"
 version = "0.1.0"
 description = "A schema-driven browser for biological annotations and curation"
 requires-python = ">=3.11"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
 dependencies = [
   "duckdb>=1.4,<2",
   "pyarrow>=19",
@@ -18,8 +26,11 @@ dependencies = [
   "go-standard-annotation-schema==0.0.5",
   "markdown-it-py>=3,<5",
   "rdkit==2025.9.6",
-  "genesets",
+  "genesets>=0.1.1,<0.2",
+  "numpy>=2.0,<3",
   "networkx>=3.6,<4",
+  "z3-solver>=4.15,<5",
+  "gocam>=0.13,<0.14",
 ]
 
 [project.scripts]
@@ -30,11 +41,17 @@ chat = [
     "mcp>=1.20,<2",
     "websockets>=14,<17",
 ]
-
-[tool.uv.sources]
-# MGSA enrichment (Rust, PyO3). Built from source until wheels are on PyPI, so
-# installing needs a Rust toolchain (https://rustup.rs).
-genesets = { git = "https://github.com/monarch-initiative/genesets", subdirectory = "python/genesets-py", rev = "1a5784015bacacb22d080bba79ac1470a1de130e" }
+# The lean local sequence-search backend (docs/sequence-annotation.md): PANTHER
+# placement with TreeGrafter (pyhmmer, EPA-ng in-process) and Pfam with pyhmmer.
+sequence-search = [
+    "pyhmmer>=0.12,<0.13",
+    "treegrafter>=0.1,<0.2; python_version >= '3.12'",
+]
+# Build-time only: GO term embeddings and their 2D projection (amigo3 landscape).
+landscape = [
+    "fastembed>=0.7,<0.9",
+    "umap-learn>=0.5.7,<0.6",
+]
 
 [dependency-groups]
 dev = [
@@ -42,16 +59,71 @@ dev = [
     "ruff>=0.11",
     "playwright>=1.50",
     "typer>=0.27.3",
+    "mypy>=2.5.0",
+    "pytest-cov>=7.1.0",
+    "types-pyyaml>=6.0.12.20261223",
 ]
 
 [tool.ruff]
 line-length = 110
+target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
 ignore = ["E501"]
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "src"]
+# Doctests in src run with the tests; fixture scripts are programs, not modules to import.
+addopts = "--doctest-modules --ignore=tests/fixtures"
 
 [tool.hatch.build.targets.wheel.force-include]
 "schema/amigo3.yaml" = "amigo3/schema.yaml"
 "schema/biology.yaml" = "amigo3/biology.yaml"
+# In-app help renders these (amigo3.help); a source checkout reads them in place.
+"docs" = "amigo3/docs"
+"README.md" = "amigo3/README.md"
+
+[tool.mypy]
+files = ["src/amigo3"]
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+# Several dependencies (DuckDB's rows, RDKit, Z3, MarkdownIt plugins) ship no usable types.
+ignore_missing_imports = true
+warn_unused_ignores = true
+# Empty dicts and lists whose contents are clear from the next lines.
+disable_error_code = ["var-annotated"]
+
+# Modules with type errors from before the check was added. Fix one and take it off the list;
+# do not add to it.
+[[tool.mypy.overrides]]
+module = [
+    "amigo3.api",
+    "amigo3.boolean",
+    "amigo3.build",
+    "amigo3.chat",
+    "amigo3.duck",
+    "amigo3.enrichment",
+    "amigo3.evolution",
+    "amigo3.fba",
+    "amigo3.gene_network",
+    "amigo3.genesets",
+    "amigo3.help",
+    "amigo3.interpretation",
+    "amigo3.knowledge",
+    "amigo3.megamodels",
+    "amigo3.panther",
+    "amigo3.predictions",
+    "amigo3.profiles",
+    "amigo3.prune",
+    "amigo3.queries",
+    "amigo3.references",
+    "amigo3.satisfiability",
+    "amigo3.sequence_jobs",
+    "amigo3.sequence_search",
+    "amigo3.sequences",
+    "amigo3.solr",
+    "amigo3.sources",
+    "amigo3.spatial",
+    "amigo3.uniprot_status",
+    "amigo3.web_assets",
+]
+ignore_errors = true

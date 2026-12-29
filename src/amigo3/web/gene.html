@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gene · AmiGO 3</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/gene.css"><link rel="stylesheet" href="/predictions.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gene · AmiGO 3</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/gene.css"><link rel="stylesheet" href="/predictions.css"><link rel="stylesheet" href="/tree.css"></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
@@ -8,17 +8,15 @@
     <a class="go-home" href="https://geneontology.org/" aria-label="Gene Ontology website"><img src="/assets/go-logo.png" alt="" width="43" height="43"></a>
     <a class="brand" href="/" aria-label="AmiGO 3 home">AmiGO <span class="three">3</span></a>
     <span class="header-note">Gene Ontology browser</span>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/">Search</a><a href="/chat">Chat</a><a href="/?collection=terms">Ontology</a><a href="/megamodels">Megamodels</a><a href="/enrichment">Enrichment</a><a href="/api/manifest">Data sources</a><a href="/docs">API</a><a href="https://geneontology.org/search.html">GO Help ↗</a>
-    </nav>
+    <!-- site-nav -->
   </div>
 </header>
 <main id="main-content" class="gene-page">
 <a id="back-results" class="back-link" href="/">← Search results</a>
 <div id="gene-loading" role="status">Loading gene and annotations…</div><div id="gene-error" role="alert" hidden></div>
 <div id="gene-content" hidden>
-<section class="gene-intro"><div class="gene-heading"><p class="eyebrow" id="gene-species"></p><h1 id="gene-symbol"></h1><p class="subtitle" id="gene-name"></p><div id="review-overview" hidden></div><div id="identifiers" aria-label="Identifiers"><div id="gene-identifiers" class="id-list"></div><div id="gene-synonyms"></div></div></div></section>
-<div class="gene-nav" role="tablist" aria-label="Gene details">
+<section class="gene-intro"><div class="gene-heading"><p class="eyebrow" id="gene-species"></p><h1 id="gene-symbol"></h1><p class="subtitle" id="gene-name"></p><p id="gene-exemplar" class="exemplar-note" hidden></p><p id="gene-retired" class="retired-note" role="note" hidden></p><div id="review-overview" hidden></div><div id="identifiers" aria-label="Identifiers"><div id="gene-identifiers" class="id-list"></div><div id="gene-synonyms"></div></div></div></section>
+<div class="gene-nav" role="tablist" aria-label="Gene details" data-profile-page="gene">
   <a id="tab-core" href="#overview" role="tab" aria-controls="overview" aria-selected="true">Core Functions</a>
   <a id="tab-annotations" href="#annotations" role="tab" aria-controls="annotations" aria-selected="false" tabindex="-1">Annotations</a>
   <a id="tab-predictions" href="#predictions" role="tab" aria-controls="predictions" aria-selected="false" tabindex="-1">Predictions</a>
@@ -39,8 +37,8 @@
 </section>
 <section id="predictions" class="gene-section" role="tabpanel" aria-labelledby="tab-predictions" tabindex="0" hidden><h2>Predictions</h2><p>External claims linked through mapped proteins. Comparisons remain specific to each protein; upstream annotations are unchanged.</p><p id="gene-prediction-error" role="alert" hidden></p><div id="gene-prediction-links" class="gene-prediction-links"></div><div id="gene-prediction-identifiers"></div><div id="gene-prediction-categories" class="gene-prediction-categories" aria-label="Prediction comparison categories"></div><div class="prediction-pagination"><span id="gene-prediction-count" role="status">Loading predictions…</span><button id="gene-prediction-previous" type="button" disabled>Previous</button><button id="gene-prediction-next" type="button" disabled>Next</button></div><div class="prediction-table-wrap"><table class="prediction-table"><thead><tr><th>Source set / Protein</th><th>GO term</th><th>Comparison</th><th>Evidence and baseline</th></tr></thead><tbody id="gene-prediction-rows"></tbody></table></div></section>
 <section id="pathways" class="gene-section" role="tabpanel" aria-labelledby="tab-pathways" tabindex="0" hidden><h2>GO-CAMs &amp; modules</h2><div id="gene-related"></div></section>
-<section id="evolution" class="gene-section" role="tabpanel" aria-labelledby="tab-evolution" tabindex="0" hidden><h2>Evolution</h2><div id="gene-evolution"></div></section>
-<section id="references" class="gene-section" role="tabpanel" aria-labelledby="tab-references" tabindex="0" hidden><h2>References</h2><label class="reference-search">Filter references <input id="reference-search" type="search" placeholder="Identifier, title, assessment or finding…"></label><p id="reference-tally" role="status"></p><div id="reference-list"></div></section>
+<section id="evolution" class="gene-section" role="tabpanel" aria-labelledby="tab-evolution" tabindex="0" hidden><h2>Evolution</h2><div id="gene-panther"></div><section class="linked-families"><h3>Linked family records</h3><div id="gene-evolution"></div></section></section>
+<section id="references" class="gene-section" role="tabpanel" aria-labelledby="tab-references" tabindex="0" hidden><h2>References</h2><label class="reference-search">Filter references <input id="reference-search" type="search" placeholder="Identifier, title, assessment or finding…"></label><select id="reference-assessment" aria-label="Filter by reviewer assessment" hidden><option value="">All reviewer assessments</option><option value="flagged">Flagged by reviewer</option></select><p id="reference-tally" role="status"></p><div id="reference-list"></div></section>
 <section id="questions" class="gene-section" role="tabpanel" aria-labelledby="tab-questions" tabindex="0" hidden><h2>Questions &amp; experiments</h2><p class="section-note">Open questions and follow-up experiments suggested by the gene review.</p><div id="review-questions"></div></section>
 <section id="reports" class="gene-section" role="tabpanel" aria-labelledby="tab-reports" tabindex="0" hidden><h2>Reports</h2><div id="gene-reports"></div><section id="review-sources"><h3>Review sources</h3><div id="review-provenance"></div><p id="match-policy" class="section-note"></p></section></section>
 </div>
@@ -49,6 +47,7 @@
   <div class="footer-links"><span>AmiGO 3 · Gene Ontology browser</span><a href="https://geneontology.org/">Gene Ontology ↗</a></div>
   <span id="build"></span>
 </footer>
+<script src="/common.js" defer></script>
 <script src="/chat-links.js" defer></script>
 <script src="/species.js" defer></script>
 <script src="/presentation.js" defer></script>
@@ -56,5 +55,7 @@
 <script src="/tabs.js" defer></script>
 <script src="/detail.js" defer></script>
 <script src="/predictions-common.js" defer></script><script src="/gene-predictions.js" defer></script>
+<script src="/tree.js" defer></script>
+<script src="/exemplars.js" defer></script>
 <script src="/gene.js" defer></script>
 </body></html>

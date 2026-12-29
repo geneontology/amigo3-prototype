@@ -1,0 +1,106 @@
+{
+  "id": "membrane-signaling-v1",
+  "version": 4,
+  "description": "Place fixed biological roles in the existing compartment scaffold. Positions are drawing choices, not biological assertions.",
+  "glyph": {
+    "width": 204,
+    "height": 116
+  },
+  "constraints": [
+    {
+      "id": "region_slots",
+      "op": "slots_in_assigned_region",
+      "description": "Choose among the scaffold slots of the activity's assigned region."
+    },
+    {
+      "id": "containment",
+      "op": "inside",
+      "except_regions": [
+        "membrane"
+      ],
+      "region_aliases": {
+        "cytoplasmic_surface": "intracellular"
+      },
+      "description": "Keep the complete card inside its region; unresolved activities stay in the unresolved area."
+    },
+    {
+      "id": "membrane_attachment",
+      "op": "attached_to",
+      "where_region": "membrane",
+      "boundary": "membrane",
+      "description": "Center membrane activity cards on the membrane boundary."
+    },
+    {
+      "id": "cytoplasmic_side",
+      "op": "near_boundary",
+      "where_region": "cytoplasmic_surface",
+      "boundary": "membrane",
+      "side": "below",
+      "min_distance": 140,
+      "max_distance": 180,
+      "description": "Keep cytoplasmic-side activities near the boundary. Sidedness is either recorded or separately supported by template evidence."
+    },
+    {
+      "id": "separation",
+      "op": "no_overlap",
+      "gap_x": 24,
+      "gap_y": 24,
+      "description": "Separate activity cards by at least 24 drawing units."
+    },
+    {
+      "id": "receptor_coreceptor_adjacency",
+      "op": "adjacent_members",
+      "separation": 248,
+      "description": "Keep receptor and coreceptor adjacent on their shared boundary; left-to-right order is schematic.",
+      "module_kind": "receptor_complex"
+    },
+    {
+      "id": "intracellular_assembly_below_receptors",
+      "op": "below_parent_assembly",
+      "min_distance": 140,
+      "description": "Keep the supported intracellular signaling assembly below its receptor/coreceptor parent."
+    },
+    {
+      "id": "nested_region_containment",
+      "op": "nested_regions",
+      "description": "Keep nested spatial regions inside their declared display parent."
+    }
+  ],
+  "preferences": [
+    {
+      "id": "receptor_group_alignment",
+      "op": "align_to_pair",
+      "description": "Prefer the ligand above the center of its receptor\u2013coreceptor assembly (score is twice the horizontal offset).",
+      "module_kind": "receptor_complex"
+    },
+    {
+      "id": "assembly_alignment",
+      "op": "center_below_parent",
+      "description": "Prefer the signaling assembly centered beneath its receptor parent (scaled center offset)."
+    },
+    {
+      "id": "ligand_alignment",
+      "op": "align_connected_roles",
+      "source_role": "ligand",
+      "target_role": "receptor",
+      "description": "Prefer a ligand aligned with the receptor it affects.",
+      "exclude_module_kind": "receptor_complex"
+    },
+    {
+      "id": "causal_flow",
+      "op": "forward_within_region",
+      "description": "Prefer causal flow from left to right, then to the next row, within a region."
+    },
+    {
+      "id": "connection_length",
+      "op": "short_connections",
+      "description": "Prefer shorter Manhattan distances between connected activity centers."
+    },
+    {
+      "id": "position_stability",
+      "op": "stay_near_previous",
+      "description": "Prefer positions near the supplied previous layout, or the lane baseline."
+    }
+  ],
+  "tie_break": "lexicographic_slots_by_activity_id"
+}

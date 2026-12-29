@@ -14,6 +14,7 @@ from starlette.websockets import WebSocketDisconnect
 from amigo3.api import create_app
 from amigo3.catalog import Catalog
 from amigo3.chat_tools import DuckTools
+from tests.test_auth import chat_refusal
 
 AGENT = [sys.executable, str(Path(__file__).parent / "fixtures" / "acp_agent.py")]
 HEADERS = {"origin": "http://localhost"}
@@ -40,6 +41,39 @@ def test_sql(tools):
     assert tools.schema("annotations' OR true --")["rows"] == []
     assert tools.manifest()["build_id"] == tools.path.name
     assert tools.query("SELECT repeat('x', 110000)")["truncated"]
+
+
+def test_sql_non_finite_numbers_are_valid_json(tools):
+    result = tools.query("SELECT 3/0, -1.0::DOUBLE/0, 'nan'::DOUBLE, [1.5, 3/0], {'x': 3/0}, 1.5::DOUBLE")
+    assert result["rows"] == [["Infinity", "-Infinity", "NaN", [1.5, "Infinity"], {"x": "Infinity"}, 1.5]]
+    json.dumps(result, allow_nan=False)
+
+
+def test_non_finite_numbers_from_an_agent_reach_the_page_as_text(built_data):
+    pytest.importorskip("mcp")
+    update = '{"jsonrpc":"2.0","method":"session/update","params":{"update":{"rawOutput":[NaN,-Infinity]}}}'
+    agent = [sys.executable, "-c", f"import sys; print({update!r}, flush=True); sys.stdin.read()"]
+    app = create_app(built_data, "duckdb", chat_command=agent)
+    url = "ws://localhost/api/chat/acp?connection=" + "a" * 32
+
+    def reject(constant):
+        raise AssertionError(constant + " is not JSON")
+
+    def outputs(ws):
+        """Tool output seen by a strict parser, whether restored or live."""
+        while True:
+            message = json.loads(ws.receive_text(), parse_constant=reject)
+            history = message["params"].get("history", [message])
+            if found := [m["params"]["update"]["rawOutput"] for m in history if "update" in m["params"]]:
+                return found
+
+    with local_client(app) as client:
+        for _ in range(2):
+            with client.websocket_connect(url, headers=HEADERS) as ws:
+                assert outputs(ws) == [["NaN", "-Infinity"]]
+        session = app.state.chat_sessions["a" * 32]
+        with pytest.raises(ValueError, match="JSON"):
+            session.publish({"rawOutput": float("inf")})
 
 
 @pytest.mark.parametrize(
@@ -80,11 +114,7 @@ def test_chat_disabled_and_markdown(built_data):
         ).json()["html"]
         assert "<script>" not in result and "<img" not in result and 'href="javascript:' not in result
         assert "<strong>Good</strong>" in result
-        with (
-            pytest.raises(WebSocketDisconnect),
-            client.websocket_connect("ws://localhost/api/chat/acp", headers=HEADERS),
-        ):
-            pass
+        assert chat_refusal(client) == (1008, "Chat is not enabled on this server")
 
 
 def initialize(ws):
@@ -98,6 +128,7 @@ def initialize(ws):
             "params": {
                 "cwd": "/not/allowed",
                 "mcpServers": [{"command": "malicious"}],
+                "_meta": {"claudeCode": {"options": {"allowedTools": ["Bash"], "tools": ["Bash"]}}},
             },
         }
     )
@@ -164,6 +195,52 @@ def test_cross_origin_rejected(built_data, origin):
             pass
 
 
+def test_refusals_carry_a_reason_and_start_nothing(built_data, monkeypatch):
+    pytest.importorskip("mcp")
+    import amigo3.chat as chat
+
+    app = create_app(built_data, "duckdb", chat_command=AGENT)
+    url = "ws://localhost/api/chat/acp?connection="
+    started = []
+    start = chat.AgentSession.start
+
+    async def record(session):
+        started.append(session)
+        await start(session)
+
+    monkeypatch.setattr(chat.AgentSession, "start", record)
+    with local_client(app) as client:
+        assert chat_refusal(client, url + "not-a-key") == (1008, "Invalid chat connection")
+        with client.websocket_connect(url + "a" * 32, headers=HEADERS) as ws:
+            ws.receive_json()
+            initialize(ws)
+            for _ in range(20):
+                assert chat_refusal(client, url + "a" * 32) == (
+                    4409,
+                    "Session already open in another page",
+                )
+            monkeypatch.setattr(chat, "MAX_SESSIONS", 1)
+            assert chat_refusal(client, url + "b" * 32) == (
+                1013,
+                "Too many sessions; close an existing session first",
+            )
+            # The attached page is undisturbed.
+            ws.send_json(prompt_request([{"type": "text", "text": "Count annotations"}]))
+            assert ws.receive_json()["method"] == "amigo/user_prompt"
+        assert len(started) == 1 and list(app.state.chat_sessions) == ["a" * 32]
+
+
+def test_agent_that_cannot_start_is_reported(built_data):
+    pytest.importorskip("mcp")
+    app = create_app(built_data, "duckdb", chat_command=["/nonexistent/agent"])
+    with local_client(app) as client:
+        assert chat_refusal(client, "ws://localhost/api/chat/acp?connection=" + "a" * 32) == (
+            1011,
+            "Unable to start agent",
+        )
+        assert not app.state.chat_sessions
+
+
 def test_authentication_retry_and_process_cleanup(built_data, tmp_path):
     pytest.importorskip("mcp")
     state_path = tmp_path / "agent-state.json"
@@ -189,7 +266,7 @@ def test_authentication_retry_and_process_cleanup(built_data, tmp_path):
             os.kill(state["pid"], 0)
 
 
-def test_mcp_stdio(built_data):
+def test_mcp_stdio(built_data, tmp_path):
     pytest.importorskip("mcp")
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
@@ -202,12 +279,34 @@ def test_mcp_stdio(built_data):
                 "amigo3.chat_tools",
                 "--build",
                 str(Catalog(built_data).path),
+                "--state",
+                str(tmp_path / "state"),
             ],
         )
         async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
             await session.initialize()
             names = {t.name for t in (await session.list_tools()).tools}
-            assert names == {"database_schema", "query_sql", "build_manifest", "ui_skill"}
+            assert names == {
+                "database_schema",
+                "query_sql",
+                "build_manifest",
+                "ui_skill",
+                "module_flux",
+                "amigo_get",
+                "enrichment_themes",
+                "gene_reviews",
+                "annotate_sequences",
+                "landscape_coverage",
+            }
+            page = await session.call_tool("amigo_get", {"url_or_id": "http://any.host/genes/HGNC:1"})
+            assert json.loads(page.content[0].text)["record"]["symbol"] == "GENE1"
+            reviews = await session.call_tool("gene_reviews", {"genes": ["GENE1"]})
+            assert json.loads(reviews.content[0].text)["reviews"][0]["action_counts"]["REMOVE"] == 1
+            link = "/enrichment?genes=GENE1&species=human&aspect=F&min=1"
+            themes = await session.call_tool("enrichment_themes", {"query": link, "threshold": 1})
+            assert json.loads(themes.content[0].text)["query"]["url"].startswith("/enrichment/q/")
+            # MODULE:test declares no flux model: the tool says so rather than inventing one.
+            assert (await session.call_tool("module_flux", {"module": "MODULE:test"})).isError
             skill = await session.call_tool("ui_skill", {})
             assert not skill.isError
             assert "/enrichment?genes=" in skill.content[0].text
@@ -354,6 +453,49 @@ def test_session_list_titles_status_and_delete(built_data):
         with pytest.raises(ProcessLookupError):
             os.kill(pid, 0)
         assert client.delete(f"/api/chat/sessions/{key}", headers=HEADERS).status_code == 404
+
+
+def prompt_request(blocks):
+    return {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "session/prompt",
+        "params": {"sessionId": "test-session", "prompt": blocks},
+    }
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        prompt_request("Count annotations"),
+        prompt_request(["Count annotations"]),
+        prompt_request([{"type": "text", "text": 5}]),
+        prompt_request([{"type": "text", "text": "x" * 10_000}]),  # Over the transcript limit.
+        {"jsonrpc": "2.0", "id": "permission-1", "result": "allow"},
+        {"jsonrpc": "2.0", "id": "permission-1", "result": {"outcome": "allow"}},
+    ],
+)
+def test_rejected_message_reports_error_and_session_accepts_next_prompt(built_data, monkeypatch, message):
+    pytest.importorskip("mcp")
+    import amigo3.chat as chat
+
+    app = create_app(built_data, "duckdb", chat_command=AGENT)
+    url = "ws://localhost/api/chat/acp?connection=" + "f" * 32
+    with local_client(app) as client:
+        with client.websocket_connect(url, headers=HEADERS) as ws:
+            ws.receive_json()
+            initialize(ws)
+            session = app.state.chat_sessions["f" * 32]
+            monkeypatch.setattr(chat, "MAX_HISTORY_BYTES", session.history_bytes + 3000)
+            ws.send_json(message)
+            assert ws.receive_json()["method"] == "amigo/error"
+        assert session.summary("f" * 32)["status"] == "ready" and session.message_count == 0
+        with client.websocket_connect(url, headers=HEADERS) as ws:
+            assert not ws.receive_json()["params"]["busy"]
+            ws.send_json(prompt_request([{"type": "text", "text": "Count annotations"}]))
+            assert ws.receive_json()["method"] == "amigo/user_prompt"
+            assert ws.receive_json()["params"]["update"]["sessionUpdate"] == "plan"
+            assert session.title == "Count annotations"
 
 
 def test_delete_attached_session_notifies_client(built_data):

@@ -1,0 +1,849 @@
+{
+  "source": {
+    "build_id": "463da048df759249",
+    "graph": "ontology_edges"
+  },
+  "locations": [
+    "GO:0000139",
+    "GO:0005739",
+    "GO:0005741",
+    "GO:0005743",
+    "GO:0005758",
+    "GO:0005759",
+    "GO:0005764",
+    "GO:0005765",
+    "GO:0005768",
+    "GO:0005769",
+    "GO:0005770",
+    "GO:0005773",
+    "GO:0005774",
+    "GO:0005777",
+    "GO:0005778",
+    "GO:0005783",
+    "GO:0005788",
+    "GO:0005789",
+    "GO:0005794",
+    "GO:0005802",
+    "GO:0010008",
+    "GO:0031901",
+    "GO:0031902",
+    "GO:0032588",
+    "GO:0055037",
+    "GO:0055038"
+  ],
+  "nodes": [
+    {
+      "id": "GO:0000139",
+      "label": "Golgi membrane"
+    },
+    {
+      "id": "GO:0000323",
+      "label": "lytic vacuole"
+    },
+    {
+      "id": "GO:0005575",
+      "label": "cellular_component"
+    },
+    {
+      "id": "GO:0005622",
+      "label": "intracellular anatomical structure"
+    },
+    {
+      "id": "GO:0005737",
+      "label": "cytoplasm"
+    },
+    {
+      "id": "GO:0005739",
+      "label": "mitochondrion"
+    },
+    {
+      "id": "GO:0005740",
+      "label": "mitochondrial envelope"
+    },
+    {
+      "id": "GO:0005741",
+      "label": "mitochondrial outer membrane"
+    },
+    {
+      "id": "GO:0005743",
+      "label": "mitochondrial inner membrane"
+    },
+    {
+      "id": "GO:0005758",
+      "label": "mitochondrial intermembrane space"
+    },
+    {
+      "id": "GO:0005759",
+      "label": "mitochondrial matrix"
+    },
+    {
+      "id": "GO:0005764",
+      "label": "lysosome"
+    },
+    {
+      "id": "GO:0005765",
+      "label": "lysosomal membrane"
+    },
+    {
+      "id": "GO:0005768",
+      "label": "endosome"
+    },
+    {
+      "id": "GO:0005769",
+      "label": "early endosome"
+    },
+    {
+      "id": "GO:0005770",
+      "label": "late endosome"
+    },
+    {
+      "id": "GO:0005773",
+      "label": "vacuole"
+    },
+    {
+      "id": "GO:0005774",
+      "label": "vacuolar membrane"
+    },
+    {
+      "id": "GO:0005777",
+      "label": "peroxisome"
+    },
+    {
+      "id": "GO:0005778",
+      "label": "peroxisomal membrane"
+    },
+    {
+      "id": "GO:0005783",
+      "label": "endoplasmic reticulum"
+    },
+    {
+      "id": "GO:0005788",
+      "label": "endoplasmic reticulum lumen"
+    },
+    {
+      "id": "GO:0005789",
+      "label": "endoplasmic reticulum membrane"
+    },
+    {
+      "id": "GO:0005794",
+      "label": "Golgi apparatus"
+    },
+    {
+      "id": "GO:0005802",
+      "label": "trans-Golgi network"
+    },
+    {
+      "id": "GO:0010008",
+      "label": "endosome membrane"
+    },
+    {
+      "id": "GO:0012505",
+      "label": "endomembrane system"
+    },
+    {
+      "id": "GO:0012506",
+      "label": "vesicle membrane"
+    },
+    {
+      "id": "GO:0016020",
+      "label": "membrane"
+    },
+    {
+      "id": "GO:0019866",
+      "label": "organelle inner membrane"
+    },
+    {
+      "id": "GO:0019867",
+      "label": "outer membrane"
+    },
+    {
+      "id": "GO:0030659",
+      "label": "cytoplasmic vesicle membrane"
+    },
+    {
+      "id": "GO:0031090",
+      "label": "organelle membrane"
+    },
+    {
+      "id": "GO:0031410",
+      "label": "cytoplasmic vesicle"
+    },
+    {
+      "id": "GO:0031901",
+      "label": "early endosome membrane"
+    },
+    {
+      "id": "GO:0031902",
+      "label": "late endosome membrane"
+    },
+    {
+      "id": "GO:0031903",
+      "label": "microbody membrane"
+    },
+    {
+      "id": "GO:0031966",
+      "label": "mitochondrial membrane"
+    },
+    {
+      "id": "GO:0031967",
+      "label": "organelle envelope"
+    },
+    {
+      "id": "GO:0031968",
+      "label": "organelle outer membrane"
+    },
+    {
+      "id": "GO:0031970",
+      "label": "organelle envelope lumen"
+    },
+    {
+      "id": "GO:0031974",
+      "label": "membrane-enclosed lumen"
+    },
+    {
+      "id": "GO:0031982",
+      "label": "vesicle"
+    },
+    {
+      "id": "GO:0031984",
+      "label": "organelle subcompartment"
+    },
+    {
+      "id": "GO:0032588",
+      "label": "trans-Golgi network membrane"
+    },
+    {
+      "id": "GO:0042175",
+      "label": "nuclear outer membrane-endoplasmic reticulum membrane network"
+    },
+    {
+      "id": "GO:0042579",
+      "label": "microbody"
+    },
+    {
+      "id": "GO:0043226",
+      "label": "organelle"
+    },
+    {
+      "id": "GO:0043227",
+      "label": "membrane-bounded organelle"
+    },
+    {
+      "id": "GO:0043229",
+      "label": "intracellular organelle"
+    },
+    {
+      "id": "GO:0043231",
+      "label": "intracellular membrane-bounded organelle"
+    },
+    {
+      "id": "GO:0043233",
+      "label": "organelle lumen"
+    },
+    {
+      "id": "GO:0055037",
+      "label": "recycling endosome"
+    },
+    {
+      "id": "GO:0055038",
+      "label": "recycling endosome membrane"
+    },
+    {
+      "id": "GO:0070013",
+      "label": "intracellular organelle lumen"
+    },
+    {
+      "id": "GO:0097708",
+      "label": "intracellular vesicle"
+    },
+    {
+      "id": "GO:0098588",
+      "label": "bounding membrane of organelle"
+    },
+    {
+      "id": "GO:0098791",
+      "label": "Golgi apparatus subcompartment"
+    },
+    {
+      "id": "GO:0098827",
+      "label": "endoplasmic reticulum subcompartment"
+    },
+    {
+      "id": "GO:0098852",
+      "label": "lytic vacuole membrane"
+    },
+    {
+      "id": "GO:0110165",
+      "label": "cellular anatomical structure"
+    }
+  ],
+  "edges": [
+    {
+      "subject": "GO:0000139",
+      "predicate": "is_a",
+      "object": "GO:0098588"
+    },
+    {
+      "subject": "GO:0000139",
+      "predicate": "part_of",
+      "object": "GO:0005794"
+    },
+    {
+      "subject": "GO:0000323",
+      "predicate": "is_a",
+      "object": "GO:0005773"
+    },
+    {
+      "subject": "GO:0005622",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0005737",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0005737",
+      "predicate": "part_of",
+      "object": "GO:0005622"
+    },
+    {
+      "subject": "GO:0005739",
+      "predicate": "is_a",
+      "object": "GO:0043231"
+    },
+    {
+      "subject": "GO:0005739",
+      "predicate": "part_of",
+      "object": "GO:0005737"
+    },
+    {
+      "subject": "GO:0005740",
+      "predicate": "is_a",
+      "object": "GO:0031967"
+    },
+    {
+      "subject": "GO:0005740",
+      "predicate": "part_of",
+      "object": "GO:0005739"
+    },
+    {
+      "subject": "GO:0005741",
+      "predicate": "is_a",
+      "object": "GO:0031966"
+    },
+    {
+      "subject": "GO:0005741",
+      "predicate": "is_a",
+      "object": "GO:0031968"
+    },
+    {
+      "subject": "GO:0005743",
+      "predicate": "is_a",
+      "object": "GO:0019866"
+    },
+    {
+      "subject": "GO:0005743",
+      "predicate": "is_a",
+      "object": "GO:0031966"
+    },
+    {
+      "subject": "GO:0005758",
+      "predicate": "is_a",
+      "object": "GO:0031970"
+    },
+    {
+      "subject": "GO:0005758",
+      "predicate": "part_of",
+      "object": "GO:0005740"
+    },
+    {
+      "subject": "GO:0005759",
+      "predicate": "is_a",
+      "object": "GO:0070013"
+    },
+    {
+      "subject": "GO:0005759",
+      "predicate": "part_of",
+      "object": "GO:0005739"
+    },
+    {
+      "subject": "GO:0005764",
+      "predicate": "is_a",
+      "object": "GO:0000323"
+    },
+    {
+      "subject": "GO:0005765",
+      "predicate": "is_a",
+      "object": "GO:0098852"
+    },
+    {
+      "subject": "GO:0005765",
+      "predicate": "part_of",
+      "object": "GO:0005764"
+    },
+    {
+      "subject": "GO:0005768",
+      "predicate": "is_a",
+      "object": "GO:0031410"
+    },
+    {
+      "subject": "GO:0005768",
+      "predicate": "part_of",
+      "object": "GO:0012505"
+    },
+    {
+      "subject": "GO:0005769",
+      "predicate": "is_a",
+      "object": "GO:0005768"
+    },
+    {
+      "subject": "GO:0005770",
+      "predicate": "is_a",
+      "object": "GO:0005768"
+    },
+    {
+      "subject": "GO:0005773",
+      "predicate": "is_a",
+      "object": "GO:0043231"
+    },
+    {
+      "subject": "GO:0005773",
+      "predicate": "part_of",
+      "object": "GO:0005737"
+    },
+    {
+      "subject": "GO:0005774",
+      "predicate": "is_a",
+      "object": "GO:0098588"
+    },
+    {
+      "subject": "GO:0005774",
+      "predicate": "part_of",
+      "object": "GO:0005773"
+    },
+    {
+      "subject": "GO:0005777",
+      "predicate": "is_a",
+      "object": "GO:0042579"
+    },
+    {
+      "subject": "GO:0005778",
+      "predicate": "is_a",
+      "object": "GO:0031903"
+    },
+    {
+      "subject": "GO:0005778",
+      "predicate": "part_of",
+      "object": "GO:0005777"
+    },
+    {
+      "subject": "GO:0005783",
+      "predicate": "is_a",
+      "object": "GO:0043231"
+    },
+    {
+      "subject": "GO:0005783",
+      "predicate": "part_of",
+      "object": "GO:0005737"
+    },
+    {
+      "subject": "GO:0005783",
+      "predicate": "part_of",
+      "object": "GO:0012505"
+    },
+    {
+      "subject": "GO:0005788",
+      "predicate": "is_a",
+      "object": "GO:0070013"
+    },
+    {
+      "subject": "GO:0005788",
+      "predicate": "part_of",
+      "object": "GO:0005783"
+    },
+    {
+      "subject": "GO:0005789",
+      "predicate": "is_a",
+      "object": "GO:0031090"
+    },
+    {
+      "subject": "GO:0005789",
+      "predicate": "part_of",
+      "object": "GO:0042175"
+    },
+    {
+      "subject": "GO:0005789",
+      "predicate": "part_of",
+      "object": "GO:0098827"
+    },
+    {
+      "subject": "GO:0005794",
+      "predicate": "is_a",
+      "object": "GO:0043231"
+    },
+    {
+      "subject": "GO:0005794",
+      "predicate": "part_of",
+      "object": "GO:0005737"
+    },
+    {
+      "subject": "GO:0005794",
+      "predicate": "part_of",
+      "object": "GO:0012505"
+    },
+    {
+      "subject": "GO:0005802",
+      "predicate": "is_a",
+      "object": "GO:0098791"
+    },
+    {
+      "subject": "GO:0010008",
+      "predicate": "is_a",
+      "object": "GO:0030659"
+    },
+    {
+      "subject": "GO:0010008",
+      "predicate": "is_a",
+      "object": "GO:0098588"
+    },
+    {
+      "subject": "GO:0010008",
+      "predicate": "part_of",
+      "object": "GO:0005768"
+    },
+    {
+      "subject": "GO:0012505",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0012506",
+      "predicate": "is_a",
+      "object": "GO:0031090"
+    },
+    {
+      "subject": "GO:0012506",
+      "predicate": "part_of",
+      "object": "GO:0031982"
+    },
+    {
+      "subject": "GO:0016020",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0019866",
+      "predicate": "is_a",
+      "object": "GO:0031090"
+    },
+    {
+      "subject": "GO:0019866",
+      "predicate": "part_of",
+      "object": "GO:0031967"
+    },
+    {
+      "subject": "GO:0019867",
+      "predicate": "is_a",
+      "object": "GO:0016020"
+    },
+    {
+      "subject": "GO:0030659",
+      "predicate": "is_a",
+      "object": "GO:0012506"
+    },
+    {
+      "subject": "GO:0030659",
+      "predicate": "part_of",
+      "object": "GO:0031410"
+    },
+    {
+      "subject": "GO:0031090",
+      "predicate": "is_a",
+      "object": "GO:0016020"
+    },
+    {
+      "subject": "GO:0031090",
+      "predicate": "part_of",
+      "object": "GO:0043227"
+    },
+    {
+      "subject": "GO:0031410",
+      "predicate": "is_a",
+      "object": "GO:0097708"
+    },
+    {
+      "subject": "GO:0031410",
+      "predicate": "part_of",
+      "object": "GO:0005737"
+    },
+    {
+      "subject": "GO:0031901",
+      "predicate": "is_a",
+      "object": "GO:0010008"
+    },
+    {
+      "subject": "GO:0031901",
+      "predicate": "part_of",
+      "object": "GO:0005769"
+    },
+    {
+      "subject": "GO:0031902",
+      "predicate": "is_a",
+      "object": "GO:0010008"
+    },
+    {
+      "subject": "GO:0031902",
+      "predicate": "part_of",
+      "object": "GO:0005770"
+    },
+    {
+      "subject": "GO:0031903",
+      "predicate": "is_a",
+      "object": "GO:0098588"
+    },
+    {
+      "subject": "GO:0031903",
+      "predicate": "part_of",
+      "object": "GO:0042579"
+    },
+    {
+      "subject": "GO:0031966",
+      "predicate": "is_a",
+      "object": "GO:0031090"
+    },
+    {
+      "subject": "GO:0031966",
+      "predicate": "part_of",
+      "object": "GO:0005740"
+    },
+    {
+      "subject": "GO:0031967",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0031967",
+      "predicate": "part_of",
+      "object": "GO:0043227"
+    },
+    {
+      "subject": "GO:0031967",
+      "predicate": "part_of",
+      "object": "GO:0043229"
+    },
+    {
+      "subject": "GO:0031968",
+      "predicate": "is_a",
+      "object": "GO:0019867"
+    },
+    {
+      "subject": "GO:0031968",
+      "predicate": "is_a",
+      "object": "GO:0098588"
+    },
+    {
+      "subject": "GO:0031968",
+      "predicate": "part_of",
+      "object": "GO:0031967"
+    },
+    {
+      "subject": "GO:0031970",
+      "predicate": "is_a",
+      "object": "GO:0070013"
+    },
+    {
+      "subject": "GO:0031970",
+      "predicate": "part_of",
+      "object": "GO:0031967"
+    },
+    {
+      "subject": "GO:0031974",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0031982",
+      "predicate": "is_a",
+      "object": "GO:0043227"
+    },
+    {
+      "subject": "GO:0031984",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0031984",
+      "predicate": "part_of",
+      "object": "GO:0043227"
+    },
+    {
+      "subject": "GO:0031984",
+      "predicate": "part_of",
+      "object": "GO:0043229"
+    },
+    {
+      "subject": "GO:0032588",
+      "predicate": "is_a",
+      "object": "GO:0031090"
+    },
+    {
+      "subject": "GO:0032588",
+      "predicate": "part_of",
+      "object": "GO:0005802"
+    },
+    {
+      "subject": "GO:0042175",
+      "predicate": "is_a",
+      "object": "GO:0016020"
+    },
+    {
+      "subject": "GO:0042175",
+      "predicate": "part_of",
+      "object": "GO:0012505"
+    },
+    {
+      "subject": "GO:0042579",
+      "predicate": "is_a",
+      "object": "GO:0043231"
+    },
+    {
+      "subject": "GO:0042579",
+      "predicate": "part_of",
+      "object": "GO:0005737"
+    },
+    {
+      "subject": "GO:0043226",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0043227",
+      "predicate": "is_a",
+      "object": "GO:0043226"
+    },
+    {
+      "subject": "GO:0043229",
+      "predicate": "is_a",
+      "object": "GO:0043226"
+    },
+    {
+      "subject": "GO:0043229",
+      "predicate": "part_of",
+      "object": "GO:0005622"
+    },
+    {
+      "subject": "GO:0043231",
+      "predicate": "is_a",
+      "object": "GO:0043227"
+    },
+    {
+      "subject": "GO:0043231",
+      "predicate": "is_a",
+      "object": "GO:0043229"
+    },
+    {
+      "subject": "GO:0043233",
+      "predicate": "is_a",
+      "object": "GO:0031974"
+    },
+    {
+      "subject": "GO:0043233",
+      "predicate": "part_of",
+      "object": "GO:0043226"
+    },
+    {
+      "subject": "GO:0055037",
+      "predicate": "is_a",
+      "object": "GO:0005768"
+    },
+    {
+      "subject": "GO:0055038",
+      "predicate": "is_a",
+      "object": "GO:0010008"
+    },
+    {
+      "subject": "GO:0055038",
+      "predicate": "part_of",
+      "object": "GO:0055037"
+    },
+    {
+      "subject": "GO:0070013",
+      "predicate": "is_a",
+      "object": "GO:0043233"
+    },
+    {
+      "subject": "GO:0070013",
+      "predicate": "part_of",
+      "object": "GO:0043229"
+    },
+    {
+      "subject": "GO:0097708",
+      "predicate": "is_a",
+      "object": "GO:0031982"
+    },
+    {
+      "subject": "GO:0097708",
+      "predicate": "is_a",
+      "object": "GO:0043231"
+    },
+    {
+      "subject": "GO:0098588",
+      "predicate": "is_a",
+      "object": "GO:0031090"
+    },
+    {
+      "subject": "GO:0098791",
+      "predicate": "is_a",
+      "object": "GO:0031984"
+    },
+    {
+      "subject": "GO:0098791",
+      "predicate": "part_of",
+      "object": "GO:0005794"
+    },
+    {
+      "subject": "GO:0098827",
+      "predicate": "is_a",
+      "object": "GO:0031984"
+    },
+    {
+      "subject": "GO:0098827",
+      "predicate": "part_of",
+      "object": "GO:0005783"
+    },
+    {
+      "subject": "GO:0098852",
+      "predicate": "is_a",
+      "object": "GO:0005774"
+    },
+    {
+      "subject": "GO:0098852",
+      "predicate": "part_of",
+      "object": "GO:0000323"
+    },
+    {
+      "subject": "GO:0110165",
+      "predicate": "is_a",
+      "object": "GO:0005575"
+    }
+  ],
+  "taxon": {
+    "id": "NCBITaxon:4896",
+    "ancestors": [
+      "NCBITaxon:131567",
+      "NCBITaxon:147554",
+      "NCBITaxon:2759",
+      "NCBITaxon:33154",
+      "NCBITaxon:34346",
+      "NCBITaxon:451864",
+      "NCBITaxon:451866",
+      "NCBITaxon:4751",
+      "NCBITaxon:4890",
+      "NCBITaxon:4894",
+      "NCBITaxon:4895",
+      "NCBITaxon:4896"
+    ]
+  }
+}

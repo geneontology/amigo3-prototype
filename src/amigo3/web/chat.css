@@ -115,3 +115,4 @@
 .workspace-note { font-size: 11px; line-height: 1.6; }
 
 .chat-layout[hidden] { display: none; }
+.approval-settings[hidden], .workspace-files[hidden] { display: none; }

@@ -1,7 +1,7 @@
 /* The full GO-CAM collection as a model-level network. Filtering uses the list backend. */
 (() => {
   const $=id=>document.getElementById(id);
-  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const {esc, api, download} = AmigoCommon;
   const taxonNames={'NCBITaxon:9606':'Human','NCBITaxon:10090':'Mouse','NCBITaxon:10116':'Rat','NCBITaxon:4896':'Fission yeast','NCBITaxon:559292':'Budding yeast','NCBITaxon:7227':'Fruit fly','NCBITaxon:6239':'C. elegans','NCBITaxon:7955':'Zebrafish'};
   const taxonLabel=id=>taxonNames[id]||id||'Species not recorded';
   const palette=['#4269b3','#3a9b87','#dd9850','#9c70b3','#d56e86','#678c54','#60a1bc','#b18b48','#827ba5','#977366'];
@@ -13,7 +13,6 @@
   const json=value=>`<details><summary>Exact records & provenance</summary><pre>${esc(JSON.stringify(value,null,2))}</pre></details>`;
   const badge=kind=>`<span class="link-badge">${esc(options.criteria[kind].label)}</span>`;
   function fail(message){$('network-error').hidden=!message;$('network-error').textContent=message;}
-  async function api(url,body,signal){const response=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal}:{signal});const data=await response.json();if(!response.ok)throw new Error(typeof data.detail==='string'?data.detail:JSON.stringify(data.detail));return data;}
   function readURL(){
     const p=new URLSearchParams(location.search);
     state.search=p.get('q')||'';state.filters=JSON.parse(p.get('filters')||'[]');
@@ -117,7 +116,6 @@
       const zoom=f=>{if(cy)cy.zoom({level:Math.max(cy.minZoom(),Math.min(cy.maxZoom(),cy.zoom()*f)),renderedPosition:{x:cy.width()/2,y:cy.height()/2}});};$('network-in').onclick=()=>zoom(1.3);$('network-out').onclick=()=>zoom(1/1.3);
       $('network-labels').onchange=e=>cy?.nodes().toggleClass('labels',e.target.checked);
       $('network-node').onchange=e=>{selectNode(e.target.value);const n=cy?.getElementById(e.target.value);if(n?.length)cy.animate({center:{eles:n},zoom:Math.max(cy.zoom(),1)},{duration:180});};$('network-deselect').onclick=clearSelection;
-      function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
       $('network-download').onclick=()=>download(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),'gocam-network-'+build+'.json');
       $('network-png').onclick=async()=>{try{download(await cy.png({output:'blob-promise',bg:'#fff',full:true,maxWidth:5000,maxHeight:5000}),'gocam-network.png');}catch(e){fail(e.message);}};
       window.addEventListener('popstate',()=>{try{readURL();refresh(false);}catch(e){fail(e.message);}});

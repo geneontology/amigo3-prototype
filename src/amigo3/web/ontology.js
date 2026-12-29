@@ -1,7 +1,6 @@
 /* Typed ancestor DAG and lazy descendant facets. All data uses the pinned build. */
 window.AmigoOntology = (() => {
-  const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const number = n => Number(n).toLocaleString();
+  const {esc, number} = AmigoCommon;
   const relation = p => p==='is_a'?'is a':'part of';
   const byId = id => document.getElementById(id);
   function shell(species) {
@@ -289,9 +288,13 @@ window.AmigoOntology = (() => {
       try {const value=await getGraph(id);for(const node of value.nodes)if(node.id!==id && value.nodes.some(n=>n.id===record.id)){await getGraph(node.id);expanded.add(node.id);}}catch{/* Counts and term links still work for saved selections. */}
     })).then(()=>{if(selected.size){renderChildren();refreshCounts();}});
     window.addEventListener('popstate',()=>{
-      const p=new URLSearchParams(location.search);
-      selected.clear();for(const id of (p.get('branches') || '').split(',').filter(Boolean).slice(0,200))selected.add(id);
-      setFilters({species:p.get('species') || '',evidence:p.get('evidence') || '',includeNot:p.get('include_not')!=='false'},false);
+      // Tab changes also traverse history; only a changed selection reloads counts and annotations.
+      const p=new URLSearchParams(location.search),branches=(p.get('branches') || '').split(',').filter(Boolean).slice(0,200);
+      const next={species:p.get('species') || '',evidence:p.get('evidence') || '',includeNot:p.get('include_not')!=='false'};
+      const changed=Object.keys(next).some(key=>next[key]!==filterState[key]);
+      if(!changed && branches.join(',')===[...selected].join(','))return;
+      selected.clear();for(const id of branches)selected.add(id);
+      if(changed)setFilters(next,false);else renderChildren();
     });
     return {show,setFilters};
   }

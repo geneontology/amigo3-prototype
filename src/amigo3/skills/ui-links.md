@@ -6,11 +6,22 @@ the UI or run an analysis by generating a link. Use same-origin relative URLs.
 Percent-encode path identifiers and query values (Python urllib.parse.urlencode
 or JavaScript URLSearchParams), including colons, spaces, plus signs and ampersands.
 
+## Short links and JSON
+
+A run gets a short, shareable link `/enrichment/q/{query_id}`: a hash of its
+normalized parameters, so the same analysis keeps the same ID across builds (the
+page reports the build that computed it). A long `/enrichment?genes=...` link that
+runs redirects to its short form. Prefer the short link when the context gives a
+`query_id`; to make one for a new analysis, offer the long `run=0` link below.
+
+Every AmiGO page also answers as JSON at the same URL (`Accept: application/json`
+or `?format=json`); with the `amigo_get` tool, pass the page URL or a query ID.
+
 ## Gene set enrichment
 
 Construct `/enrichment?genes=...&species=...&run=0` to prefill an editable form.
 `run=0` prevents automatic execution; the user reviews settings and clicks Run
-enrichment. A geneset-only link also runs after successfully loading the set unless run=0. Existing links without `run=0` run when genes are present.
+enrichment. A geneset-only link also runs after successfully loading the set unless run=0. Existing links without `run=0` run when genes are present. A link whose species the build cannot analyse (not loaded, or no GO-CAM models or network for the chosen target or method) only fills in the form and says so.
 
 Parameters:
 
@@ -47,7 +58,7 @@ Parameters:
 - `aspect`: `P` (default), `F`, or `C`; applies to GO enrichment.
 - `evidence`: `all` (default), `no_iea`, `experimental`, or `iba`; applies to GO enrichment.
 - `background`: optional comma-separated identifiers for the measured universe.
-  Otherwise the tool uses qualifying annotated/model genes of the species.
+  Otherwise the tool uses qualifying annotated/model genes of the species, without genes whose only annotation is ND (no data).
   For either network method, it instead uses connected catalog genes of the chosen taxon;
   a custom background induces a graph retaining only edges between its genes.
 - `min`, `max`: set size limits (defaults 2 and 1000).
@@ -73,6 +84,10 @@ they do not select or preserve historical builds, so cite the query build too.
 
 Record pages: `/genes/{id}`, `/terms/{id}`, `/gocams/{id}`, `/modules/{id}`,
 `/families/{id}`, `/reports/{id}`, `/projects/{id}`, `/rules/{id}`, `/references/{id}`.
+A module's flux model opens with
+`/modules/{id}?engine=fba&fscenario={scenario_id}&level={element}:{value},...#dynamics`
+(value `off`, `on` or a level such as `0.5`); use element and scenario ids exactly as
+`module_flux` returns them.
 An annotation can be linked on its gene page as
 `/genes/{gene_id}#annotation-{annotation_id}`; there is no `/annotations/{id}` page.
 

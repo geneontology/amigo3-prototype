@@ -1,0 +1,4 @@
+!date: 2026/10/30 10:44:45
+!Mapping of InterPro entries to GO
+InterPro:IPR014048 Methylated-DNA-[protein]-cysteine S-methyltransferase, DNA binding > GO:catalytic activity ; GO:0003824
+InterPro:IPR014048 Methylated-DNA-[protein]-cysteine S-methyltransferase, DNA binding > GO:DNA repair ; GO:0006281

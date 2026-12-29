@@ -6,8 +6,10 @@ import json
 from collections import defaultdict
 from functools import lru_cache
 
-import duckdb
 import pyarrow as pa
+
+from amigo3.db import has_table, open_build
+from amigo3.loading import load_table
 
 OBO = "http://purl.obolibrary.org/obo/"
 TARGET_RELATION = "RO:0002315"
@@ -36,7 +38,7 @@ DIFFERENTIATION_SCHEMA = schema(
 )
 
 
-def load_cell_types(db, data, manifest):
+def load_cell_types(db, data, manifest, go_plus_graphs=None):
     sources = {}
     for kind in ("go_plus_json", "cl_json"):
         matches = [s for s in manifest.values() if s["kind"] == kind]
@@ -88,7 +90,11 @@ def load_cell_types(db, data, manifest):
             cell["is_a_closure"] = sorted(ancestors(identifier))
             cell["search_text"] = " ".join([identifier, cell["label"], cell["definition"], *cell["synonyms"]])
         source = sources["go_plus_json"]
-        graphs = json.loads((data / source["path"]).read_text())["graphs"]
+        graphs = (
+            go_plus_graphs
+            if go_plus_graphs is not None
+            else json.loads((data / source["path"]).read_text())["graphs"]
+        )
         # Use only GO-basic's is_a closure to identify differentiation processes.
         # No GO-plus edges are written to ontology_edges or annotation closures.
         owners = dict(
@@ -132,17 +138,15 @@ def load_cell_types(db, data, manifest):
         ("cell_types", list(cells.values()), CELL_SCHEMA),
         ("differentiations", descriptions, DIFFERENTIATION_SCHEMA),
     ):
-        db.register("cell_batch", pa.Table.from_pylist(rows, schema=arrow_schema))
-        db.execute(f'CREATE TABLE "{name}" AS SELECT * FROM cell_batch')
+        load_table(db, name, pa.Table.from_pylist(rows, schema=arrow_schema))
         db.execute(f'ALTER TABLE "{name}" ADD PRIMARY KEY (id)')
-        db.unregister("cell_batch")
     db.execute("CREATE INDEX differentiation_owner ON differentiations(go_term_id)")
     db.execute("CREATE INDEX differentiation_target ON differentiations(target_cell_type_id)")
     return {"cell_types": len(cells), "differentiations": len(descriptions), "issues": issues}
 
 
 def differentiation_details(db, owner):
-    if "differentiations" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+    if not has_table(db, "differentiations"):
         return []
     rows = (
         db.execute(
@@ -159,7 +163,7 @@ def differentiation_details(db, owner):
 
 
 def cell_type_detail(path, record):
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         parents = (
             db.execute(
                 "SELECT id, label FROM cell_types WHERE id IN (SELECT unnest(?)) ORDER BY label, id",
@@ -193,4 +197,13 @@ def cell_type_detail(path, record):
                 .to_pylist()
             )
             groups[key] = {"total": count, "items": rows, "field": field, "value": record["id"]}
-    return {"record": record, "parents": parents, "children": children, "differentiations": groups}
+        from amigo3.chemicals import pattern_counts
+
+        patterns = pattern_counts(db, record["id"], "cell_type_ids", "cell_type_closure")
+    return {
+        "record": record,
+        "parents": parents,
+        "children": children,
+        "differentiations": groups,
+        "patterns": patterns,
+    }

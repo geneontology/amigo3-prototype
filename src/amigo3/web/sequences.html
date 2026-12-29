@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sequence annotation · AmiGO 3</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/gene.css"><link rel="stylesheet" href="/sequences.css"></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="go-home" href="https://geneontology.org/" aria-label="Gene Ontology website"><img src="/assets/go-logo.png" alt="" width="43" height="43"></a><a class="brand" href="/" aria-label="AmiGO 3 home">AmiGO <span class="three">3</span></a><span class="header-note">Gene Ontology browser</span><!-- site-nav current=/sequences --></div></header>
+<main id="main-content" class="gene-page sequences-page">
+<section class="gene-intro"><div class="gene-heading"><p class="eyebrow">Protein sequences</p><h1>Sequence annotation</h1><p class="subtitle">Paste protein sequences to find identical UniProtKB proteins, their PANTHER family and the GO terms PAN-GO and InterPro2GO give them.</p></div><div id="sequence-stats" class="gene-stats"></div></section>
+<form id="sequence-form" class="sequence-form">
+  <label for="fasta">Protein sequences <small id="limits">FASTA, or one bare sequence</small></label>
+  <textarea id="fasta" rows="9" required spellcheck="false" autocomplete="off" placeholder="&gt;my_protein&#10;MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQ…"></textarea>
+  <label id="blast-label" class="option"><input type="checkbox" id="blast"> Also find the nearest Swiss-Prot proteins for new sequences (BLAST at EMBL-EBI)</label>
+  <div class="sequence-actions"><button type="submit" id="annotate">Annotate</button><button type="button" id="example" class="secondary-button">Load an example</button><label class="file-button secondary-button">Upload FASTA<input type="file" id="upload" accept=".fa,.fasta,.faa,.txt,text/plain"></label></div>
+  <p class="fine">Proteins already in UniProtKB are matched exactly. <span id="search-note"></span> Sequences are sent to <a href="https://www.uniprot.org/help/uniparc">UniProt</a> and <a href="https://www.ebi.ac.uk/interpro/">EMBL-EBI</a>. Each run gets a short link; anyone with the link can open it.</p>
+</form>
+<p id="error" role="alert" hidden></p><p id="status" role="status" aria-live="polite"></p>
+<div id="results" hidden>
+  <div class="result-tools"><label><input type="checkbox" id="show-broader"> Show broader terms</label><a id="json-link">JSON</a><a id="tsv" class="secondary-button" download>Download terms TSV</a></div>
+  <div id="sequences"></div>
+  <p id="sources" class="fine"></p>
+</div>
+</main><footer><div class="footer-links"><span>AmiGO 3 · Gene Ontology browser</span><a href="/help/sequence-annotation">About sequence annotation</a></div><span id="build"></span></footer>
+<script src="/common.js" defer></script><script src="/sequences.js" defer></script>
+</body></html>

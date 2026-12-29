@@ -89,6 +89,58 @@ def browser_data(built_data, tmp_path_factory):
     )
     doc["objects"].append({"id": "UniProtKB:P00002", "label": "GENE2"})
     model.write_text(json.dumps(doc))
+    # A signalling module for the Dynamics tab: the real ERK cascade, and a toy relay whose
+    # middle step is played by a loaded gene (GENE2: GENE1 has exact tab counts).
+    fixtures = Path(__file__).parents[1] / "fixtures" / "boolean"
+    for name in ("erk_cascade", "jak_stat_signaling"):
+        shutil.copy(fixtures / f"{name}.yaml", repository / f"modules/{name}.yaml")
+    shutil.copy(
+        fixtures / "conformance/cases/declared_logic/module.yaml", repository / "modules/declared_logic.yaml"
+    )
+    # A module with a curated constraint-based (FBA) model, for the flux engine.
+    shutil.copy(
+        Path(__file__).parents[1] / "fixtures/fba/conformance/cases/glycerol_metabolism/module.yaml",
+        repository / "modules/glycerol_metabolism.yaml",
+    )
+    member = {
+        "selector_type": "FAMILY",
+        "gene_product": {"term": {"id": "UniProtKB:P00002", "label": "Protein two"}},
+    }
+    relay = {
+        "id": "MODULE:relay",
+        "title": "Toy relay",
+        "status": "DRAFT",
+        "module": {
+            "id": "relay",
+            "label": "Toy relay",
+            "module_type": "PATHWAY",
+            "parts": [
+                {"node": {"id": "signal", "label": "Signal"}},
+                {
+                    "node": {
+                        "id": "kinase",
+                        "label": "Kinase step",
+                        "annotons": [{"id": "k1", "participant": member}],
+                    }
+                },
+                {"node": {"id": "response", "label": "Response"}},
+            ],
+            "connections": [
+                {"source": "signal", "target": "kinase", "connection_type": "CAUSES"},
+                {"source": "kinase", "target": "response", "connection_type": "CAUSES"},
+            ],
+        },
+    }
+    (repository / "modules/relay.yaml").write_text(json.dumps(relay))
+    # One faulty activation_logic (names a regulator with no connection) next to a sound one.
+    faulty = json.loads(json.dumps(relay))
+    faulty["id"], faulty["title"], faulty["module"]["id"] = (
+        "MODULE:relay_logic",
+        "Toy relay with logic",
+        "relay_logic",
+    )
+    faulty["module"]["parts"][2]["node"]["activation_logic"] = {"element": "signal"}
+    (repository / "modules/relay_logic.yaml").write_text(json.dumps(faulty))
     build(data, repository / "genes", repository)
     return data
 
@@ -99,9 +151,27 @@ def app(browser_data):
     return create_app(browser_data, "duckdb", genesets=GenesetClient(""))
 
 
+@pytest.fixture
+def review_focus_url(browser_data, serve_app, monkeypatch):
+    """GO Central without the reviews feature's facet defaults: review facets wait for focus."""
+    from amigo3 import profiles
+
+    config = json.loads(json.dumps(profiles.CONFIG))
+    config["features"]["reviews"].pop("defaults", None)
+    monkeypatch.setattr(profiles, "CONFIG", config)
+    with serve_app(create_app(browser_data, "duckdb", genesets=GenesetClient(""))) as url:
+        yield url
+
+
 @pytest.fixture(scope="session")
 def base_url(app):
     with serve(app) as url:
+        yield url
+
+
+@pytest.fixture(scope="session")
+def panther_url(panther_data):
+    with serve(create_app(panther_data, "duckdb", genesets=GenesetClient(""))) as url:
         yield url
 
 
@@ -112,11 +182,40 @@ def multispecies_url(multispecies_data):
 
 
 @pytest.fixture(scope="session")
-def browser():
+def blocked():
+    """Console messages about anything the Content-Security-Policy blocked, in any page."""
+    return []
+
+
+@pytest.fixture(scope="session")
+def browser(blocked):
+    def watch(open_target):
+        def opened(**options):
+            target = open_target(**options)
+            target.on(
+                "console",
+                lambda message: (
+                    blocked.append(message.text) if "Content Security Policy" in message.text else None
+                ),
+            )
+            return target
+
+        return opened
+
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=os.getenv("AMIGO3_BROWSER_CHANNEL") or None)
+        browser.new_context, browser.new_page = watch(browser.new_context), watch(browser.new_page)
         yield browser
         browser.close()
+
+
+@pytest.fixture(autouse=True)
+def nothing_blocked(blocked):
+    """Pages must work within their Content-Security-Policy (amigo3.web_assets)."""
+    yield
+    found = blocked[:]
+    blocked.clear()
+    assert not found, "Blocked by the Content-Security-Policy: " + "; ".join(found)
 
 
 @pytest.hookimpl(hookwrapper=True)

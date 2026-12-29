@@ -4,7 +4,7 @@ window.AmigoNeighborhood = {async mount(container, seed) {
   if(!template.ok)throw new Error("Could not load the neighborhood explorer.");
   container.innerHTML=await template.text();
   const $ = id => document.getElementById(id);
-  const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const {esc, fetchJSON, download} = AmigoCommon;
   const palette = ['#5367b4','#298577','#a16c48','#9371aa','#657e99','#a6627c'];
   const criterionColors = {shared_gene:'#997ca6',gene_mf:'#7f64a5',full_activity_signature:'#487eae',terminal_to_initial:'#318c88',shared_chemical:'#ae934e',chemical_flow:'#b58028'};
   let catalog, relations, result, cy, models, selected=[], criteria=[], mode='models', serial=0, pending, lastSearch;
@@ -14,11 +14,6 @@ window.AmigoNeighborhood = {async mount(container, seed) {
   const json = value => `<details><summary>Exact record & provenance</summary><pre>${esc(JSON.stringify(value,null,2))}</pre></details>`;
   const badge = kind => `<span class="link-badge">${esc(catalog.criteria[kind].label)}</span>`;
   function fail(message) {$('mega-error').hidden=!message;$('mega-error').textContent=message;}
-  async function fetchJSON(url, options={}) {
-    const response=await fetch(url,options),body=await response.json();
-    if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:JSON.stringify(body.detail));
-    return body;
-  }
   function readURL() {
     lastSearch=location.search;
     const p=new URLSearchParams(location.search);
@@ -187,7 +182,7 @@ window.AmigoNeighborhood = {async mount(container, seed) {
       $('mega-fit').onclick=()=>cy?.fit(undefined,45);$('mega-reset').onclick=()=>renderGraph();
       const zoom=factor=>{if(cy)cy.zoom({level:Math.max(cy.minZoom(),Math.min(cy.maxZoom(),cy.zoom()*factor)),renderedPosition:{x:cy.width()/2,y:cy.height()/2}});};
       $('mega-in').onclick=()=>zoom(1.3);$('mega-out').onclick=()=>zoom(1/1.3);
-      $('mega-download').onclick=()=>{const blob=new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gocam-megamodel-'+catalog.build_id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+      $('mega-download').onclick=()=>download(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),'gocam-megamodel-'+catalog.build_id+'.json');
       window.addEventListener('popstate',()=>{if(location.search!==lastSearch){readURL();refresh(false);}});
       await refresh(false);
     } catch(error){fail(error.message);$('mega-status').textContent='Could not load the explorer.';}

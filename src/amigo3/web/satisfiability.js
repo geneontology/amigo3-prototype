@@ -1,6 +1,6 @@
 /* Module satisfiability: score a module against one species and propose gap-filling annotations. */
 const AmigoSatisfiability = (() => {
-  const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const {esc, latestOnly} = AmigoCommon;
   const STATUS = {
     satisfied:['Satisfied','A gene of this species has the required function, or is a named participant'],
     gap:['Gap · candidates','No gene has the required function; candidates are proposed below'],
@@ -77,16 +77,19 @@ const AmigoSatisfiability = (() => {
       a.click(); URL.revokeObjectURL(a.href);
     };
   }
+  const evaluating = latestOnly();
   async function run() {
+    const current = evaluating();
     const species = state.el.querySelector('#sat-species').value, evidence = state.el.querySelector('#sat-evidence').value;
     const params = new URLSearchParams(location.search); params.set('species', species); params.set('evidence', evidence);
     history.replaceState(null, '', location.pathname + '?' + params + location.hash);
     const status = state.el.querySelector('#sat-status'); status.textContent = 'Evaluating…';
     try {
       const result = await state.api('/api/satisfiability', {module: state.record.id, species, evidence, view: state.build});
+      if (!current()) return;
       status.textContent = '';
       render(result);
-    } catch (e) { status.textContent = e.message; }
+    } catch (e) { if (current()) status.textContent = e.message; }
   }
   return {
     shell() {

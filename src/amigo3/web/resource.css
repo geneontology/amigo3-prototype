@@ -101,6 +101,11 @@
 
 /* GO-CAM pathway explorer */
 .pathway-viewer { border: 1px solid #cbd5e6; border-radius: 8px; overflow: hidden; background: #fff; }
+.graph-spatial-note { padding: 12px 18px; background: #f5f8f9; color: #53637b; font-size: 12px; line-height: 1.6; border-bottom: 1px solid #dce5ea; }
+.graph-spatial-note > span { margin-left: 12px; }
+.graph-spatial-note details { margin-top: 5px; }
+.spatial-band-key { display: inline-block; width: 26px; height: 10px; background: #d4e6df; border-block: 2px solid #8bb2a3; vertical-align: middle; }
+.spatial-placement { grid-column: 1 / -1; border-top: 1px solid #e0e5ef; padding-top: 12px; }
 .pathway-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 15px 18px; border-bottom: 1px solid #e0e6f0; }
 .pathway-heading { display: flex; align-items: baseline; gap: 14px; color: #152a50; }
 .pathway-heading strong { font-size: 17px; }
@@ -262,6 +267,9 @@
   .structure-side { flex-wrap: wrap; justify-content: center; min-width: 0; }
   .structure-side .chemical-figure { width: min(220px, 100%); }
 }
+.rule-breakdowns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.rule-breakdowns h3 { margin: 0 0 6px; font-size: 14px; }
+.rule-breakdowns .record-table td { min-width: 0; }
 /* GO-CAM review findings; verdict colours extend the gene-review .action palette. */
 .action.reject { background: #fbe7e7; color: #8a1f1f; }
 .badge-qc { background: #fff0d5; border-color: #e5cf86; color: #704700; }
@@ -272,3 +280,59 @@
 .record-table .term-box-badges { margin-top: 5px; font-size: 12px; }
 .reference-abstract { white-space: pre-line; font-size: 14px; line-height: 1.6; max-width: 900px; margin: 0 0 10px; }
 .reference-review h4 { margin: 14px 0 6px; font-size: 13px; }
+/* AIGR taxon-constraint proposals: dashed edge marks them as proposals, not ontology. */
+.taxon-proposal-card { border: 1px dashed var(--border); border-left: 4px dashed #9a6b1f; border-radius: 8px; padding: 20px; margin: 12px 0 24px; background: var(--surface); }
+.taxon-proposal-card h3 { margin: 10px 0 4px; font-size: 22px; }
+.go-taxon-constraints { margin: 16px 0; padding: 12px 16px; border-left: 4px solid var(--border); background: var(--surface); }
+.go-constraint-comparison { margin: 4px 0 12px; padding-left: 20px; }
+.taxon-proposal-card blockquote cite { font-style: normal; font-size: 12px; }
+.taxon-wrong-blocks p { margin: 4px 0 10px; font-size: 13px; }
+
+.edge-key.inferred { color: #737b88; border-top-style: dashed; }
+.graph-intermediate { margin-top: 1rem; }
+/* GO term patterns: one card per own logical definition, rendered from biology.yaml's classes. */
+.pattern-card { border: 1px solid var(--border); border-left: 4px solid #548f88; border-radius: 8px; padding: 16px 20px; margin: 12px 0 20px; background: var(--surface); }
+.pattern-sentence { font-size: 18px; line-height: 1.6; margin: 10px 0 6px; }
+.pattern-sentence.compact { font-size: 14px; line-height: 1.5; margin: 0; display: block; }
+.pattern-relation { font-style: italic; color: #2f6f68; }
+.pattern-that, .pattern-and { color: var(--text-muted); }
+.pattern-clause { white-space: normal; }
+.pattern-badge { display: inline-block; background: #e6f2f0; color: #1f5d56; border: 1px solid #a9d0ca; border-radius: 12px; padding: 1px 10px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.pattern-badge:hover { text-decoration: none; background: #d3e9e5; }
+.pattern-badge.small { font-size: 12px; font-weight: 500; }
+.pattern-nested { margin: 4px 0 4px 18px; padding-left: 12px; border-left: 2px dotted #a9d0ca; }
+.pattern-nested .pattern-sentence { font-size: 15px; margin: 2px 0; }
+.anchor { display: block; scroll-margin-top: 15px; }
+.pattern-controls, .neighbor-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 10px 0; }
+.pattern-chips, .currency-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.pattern-chip, .currency-chip { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 14px; padding: 3px 10px; font-size: 13px; cursor: pointer; }
+.pattern-chip span, .currency-chip span { color: var(--text-muted); font-size: 12px; margin-left: 3px; }
+.pattern-chip.depth-1 { font-size: 12px; } .pattern-chip.depth-1::before { content: '› '; color: var(--text-muted); }
+.pattern-chip.depth-2 { font-size: 12px; } .pattern-chip.depth-2::before { content: '›› '; color: var(--text-muted); }
+.pattern-chip[aria-pressed=true] { background: #1f5d56; border-color: #1f5d56; color: #fff; }
+.pattern-chip[aria-pressed=true] span { color: #d9efec; }
+.currency-chip { border-style: dashed; }
+.currency-chip[aria-pressed=true] { border-style: solid; background: var(--surface-blue); border-color: var(--go-blue); color: var(--go-blue-dark); }
+/* Reaction neighbors: the shared chemical, and which equation sides it sits on. */
+.shared-chemical { display: inline-block; white-space: nowrap; margin: 1px 4px 1px 0; padding: 1px 8px; border-radius: 10px; background: var(--surface-muted); border: 1px solid var(--border); font-size: 13px; }
+.shared-chemical small { color: var(--text-muted); }
+.shared-opposite { border-color: #a9d0ca; background: #eef7f5; }
+.neighbor-group { margin: 6px 0; }
+.neighbor-group > summary { font-size: 15px; }
+#reaction-neighbors[aria-busy=true] { opacity: .55; }
+.reaction-annotations { margin: 8px 0 24px; }
+.classification-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px; margin: 12px 0; background: var(--surface); }
+.classification-chain { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+.classification-chain li:not(:last-child)::after { content: ' ›'; color: var(--text-muted); margin-left: 4px; }
+.classification-chain small { display: none; }
+/* Pattern glyphs (glyphs.js): strokes follow the text colour; badges and influence arrows use these. */
+:root { --glyph-chemical: #a86a12; --glyph-cell: #1f6f66; --glyph-protein: #6d4a9e; --glyph-reaction: #4252af; --glyph-term: #00174f; --glyph-positive: #2c7a3f; --glyph-negative: #b3362d; --glyph-regulation: #5a6680; --glyph-fill: #fff; }
+.pattern-glyph { flex: none; vertical-align: middle; color: var(--go-navy); }
+.pattern-badge, .pattern-chip { display: inline-flex; align-items: center; gap: 5px; }
+.pattern-badge .pattern-glyph { margin-left: -4px; }
+.pattern-body { display: flex; gap: 16px; align-items: flex-start; margin-top: 8px; }
+.pattern-text { min-width: 0; flex: 1; }
+.pattern-body .pattern-sentence { margin-top: 6px; }
+.pattern-nested { display: flex; gap: 10px; align-items: flex-start; }
+.pattern-chip[aria-pressed=true] .pattern-glyph { color: #fff; --glyph-fill: #1f5d56; }
+@media(max-width:600px) { .pattern-glyph-large { width: 40px; height: 40px; } }

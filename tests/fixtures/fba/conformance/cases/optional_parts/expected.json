@@ -1,0 +1,1975 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "machine": true,
+   "menu": true,
+   "own": true,
+   "supply": true
+  },
+  "gpr_capacities": {
+   "c1": 1.0,
+   "c2": 1.0,
+   "d1": 1.0,
+   "d2": 1.0,
+   "e1": 1.0,
+   "h1": 1.0,
+   "machine": 1.0,
+   "menu": 1.0,
+   "own": 1.0,
+   "supply": 1.0,
+   "x1": 1.0
+  },
+  "mass_balance_residuals": {
+   "machine": 0.0,
+   "menu": 0.0,
+   "own": 0.0,
+   "supply": 0.0
+  },
+  "reaction_bounds": {
+   "machine": 100.0,
+   "menu": 100.0,
+   "own": 100.0,
+   "supply": 100.0
+  },
+  "reaction_fluxes": {
+   "machine": 100.0,
+   "menu": 100.0,
+   "own": 100.0,
+   "supply": 100.0
+  },
+  "total_export_flux": 100.0,
+  "total_uptake_flux": 100.0,
+  "transition_fluxes": [
+   100.0,
+   100.0,
+   100.0
+  ]
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [
+   "own"
+  ],
+  "entry_reactions": [
+   "supply"
+  ],
+  "gpr_elements": [
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "c1",
+    "kind": "annoton",
+    "label": "c1",
+    "reaction_id": "machine",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "c2",
+    "kind": "annoton",
+    "label": "c2",
+    "reaction_id": "machine",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "x1",
+    "kind": "annoton",
+    "label": "x1",
+    "reaction_id": "machine",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "d1",
+    "kind": "annoton",
+    "label": "d1",
+    "reaction_id": "menu",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "d2",
+    "kind": "annoton",
+    "label": "d2",
+    "reaction_id": "menu",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "e1",
+    "kind": "annoton",
+    "label": "e1",
+    "reaction_id": "own",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "h1",
+    "kind": "annoton",
+    "label": "h1",
+    "reaction_id": "own",
+    "representative_genes": []
+   }
+  ],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "supply",
+    "id": "supply",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "supply",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "supply"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "all_of": [
+      {
+       "element": "c1"
+      },
+      {
+       "element": "c2"
+      }
+     ]
+    },
+    "gpr_rule_text": "(c1 & c2)",
+    "id": "machine",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "two required parts and an accessory",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "machine"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "d1"
+      },
+      {
+       "element": "d2"
+      }
+     ]
+    },
+    "gpr_rule_text": "(d1 | d2)",
+    "id": "menu",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "only optional parts",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "menu"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "e1"
+    },
+    "gpr_rule_text": "e1",
+    "id": "own",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "own annoton and an accessory",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   }
+  ],
+  "terminal_reactions": [
+   "own"
+  ],
+  "transitions": [
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "supply"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "supply",
+    "target": "machine"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "machine"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "machine",
+    "target": "menu"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "menu"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "menu",
+    "target": "own"
+   }
+  ]
+ },
+ "ordering_connections": [],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 0.5,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 0.5,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 50.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 50.0,
+    "menu": 50.0,
+    "own": 50.0,
+    "supply": 50.0
+   },
+   "settings": {
+    "c1": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 2.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "c1": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": false,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 0.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 0.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 0.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "settings": {
+    "c1": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 0.5,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 0.5,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 50.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 50.0,
+    "menu": 50.0,
+    "own": 50.0,
+    "supply": 50.0
+   },
+   "settings": {
+    "c2": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 2.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "c2": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": false,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 0.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 0.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 0.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "settings": {
+    "c2": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 0.5,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "d1": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 2.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "d1": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 0.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "d1": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 0.5,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "d2": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 2.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "d2": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 0.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "d2": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 0.5,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 0.5,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 50.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 50.0,
+    "menu": 50.0,
+    "own": 50.0,
+    "supply": 50.0
+   },
+   "settings": {
+    "e1": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 2.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 2.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 200.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "e1": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": false,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 0.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 0.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 0.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "settings": {
+    "e1": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 0.5,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "h1": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 2.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "h1": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 0.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "h1": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 0.5,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 50.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 50.0,
+    "menu": 50.0,
+    "own": 50.0,
+    "supply": 50.0
+   },
+   "settings": {
+    "machine": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 2.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 200.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "machine": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": false,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 0.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 0.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "settings": {
+    "machine": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 0.5,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 50.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 50.0,
+    "menu": 50.0,
+    "own": 50.0,
+    "supply": 50.0
+   },
+   "settings": {
+    "menu": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 2.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 200.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "menu": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": false,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 0.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 0.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "settings": {
+    "menu": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 0.5,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 50.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 50.0,
+    "menu": 50.0,
+    "own": 50.0,
+    "supply": 50.0
+   },
+   "settings": {
+    "own": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 2.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 200.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "own": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": false,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 0.0,
+    "supply": 1.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 0.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "settings": {
+    "own": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 0.5,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 50.0
+   },
+   "reaction_fluxes": {
+    "machine": 50.0,
+    "menu": 50.0,
+    "own": 50.0,
+    "supply": 50.0
+   },
+   "settings": {
+    "supply": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 2.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 200.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "supply": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": false
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 0.0,
+    "x1": 1.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 0.0
+   },
+   "reaction_fluxes": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "settings": {
+    "supply": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 0.5
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "x1": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 2.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "x1": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "machine": true,
+    "menu": true,
+    "own": true,
+    "supply": true
+   },
+   "gpr_capacities": {
+    "c1": 1.0,
+    "c2": 1.0,
+    "d1": 1.0,
+    "d2": 1.0,
+    "e1": 1.0,
+    "h1": 1.0,
+    "machine": 1.0,
+    "menu": 1.0,
+    "own": 1.0,
+    "supply": 1.0,
+    "x1": 0.0
+   },
+   "mass_balance_residuals": {
+    "machine": 0.0,
+    "menu": 0.0,
+    "own": 0.0,
+    "supply": 0.0
+   },
+   "reaction_bounds": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "reaction_fluxes": {
+    "machine": 100.0,
+    "menu": 100.0,
+    "own": 100.0,
+    "supply": 100.0
+   },
+   "settings": {
+    "x1": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  }
+ ],
+ "scenarios": [],
+ "skipped_connections": [],
+ "structure_problems": []
+}

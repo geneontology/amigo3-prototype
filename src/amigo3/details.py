@@ -4,12 +4,17 @@ from __future__ import annotations
 
 import json
 
-import duckdb
-
 from amigo3.cell_types import differentiation_details
+from amigo3.db import open_build, table_names
+from amigo3.errors import RequestError
+from amigo3.go_rules import term_taxon_constraints
+from amigo3.gocam_graph import activity_graph
 from amigo3.knowledge import COLLECTIONS, parse_document
 from amigo3.ontology_graph import ontology_graph
+from amigo3.patterns import term_definition
 from amigo3.reactions import reaction_details
+from amigo3.taxon_proposals import term_taxon_proposals
+from amigo3.term_counts import term_annotation_counts
 
 
 def related(db, field: str, value: str, exclude: str = "") -> dict:
@@ -23,8 +28,8 @@ def related(db, field: str, value: str, exclude: str = "") -> dict:
         "project_ids",
         "rule_ids",
     ):
-        raise ValueError("Unsupported relationship")
-    tables = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+        raise RequestError("Unsupported relationship")
+    tables = table_names(db)
     result = {}
     for collection in (*COLLECTIONS, "reports", "projects", "rules"):
         if collection not in tables:
@@ -68,12 +73,12 @@ def related(db, field: str, value: str, exclude: str = "") -> dict:
 
 
 def gene_related(path, identifier):
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         return related(db, "gene_ids", identifier)
 
 
 def term_detail(path, record):
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
 
         def edges(incoming):
             endpoint = "e.subject" if incoming else "e.object"
@@ -87,22 +92,21 @@ def term_detail(path, record):
                 .to_pylist()
             )
 
-        counts = (
-            db.execute(
-                """SELECT count(*) AS annotation_count,
-            count(*) FILTER (WHERE ontology_class_id=?) AS direct_annotation_count,
-            count(DISTINCT gene_id) AS gene_count,
-            count(*) FILTER (WHERE negation) AS negated_annotation_count
-            FROM annotations WHERE list_contains(isa_partof_closure, ?)""",
-                [record["id"], record["id"]],
-            )
-            .to_arrow_table()
-            .to_pylist()[0]
-        )
+        counts = term_annotation_counts(db, record["id"])
+        violations = counts.pop("taxon_violation_count")
+        constraints = term_taxon_constraints(db, record["id"])
         return {
             "record": record,
+            "taxon_constraints": None
+            if constraints is None
+            else {
+                "constraints": constraints,
+                "violation_count": violations,
+            },
             "reactions": reaction_details(db, go_term_id=record["id"]),
             "differentiations": differentiation_details(db, record["id"]),
+            "definition": term_definition(db, record["id"]),
+            "taxon_proposals": term_taxon_proposals(db, record),
             "ontology": ontology_graph(db, record),
             "parents": edges(False),
             "children": edges(True),
@@ -143,7 +147,7 @@ def model_processes(model, labels) -> list[dict]:
 
 
 def resource_detail(path, collection, record):
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         sources = db.execute(
             "SELECT role, path, sha256, raw_text FROM knowledge_sources WHERE collection=? AND record_id=? ORDER BY path",
             [collection, record["id"]],
@@ -200,7 +204,10 @@ def resource_detail(path, collection, record):
             "labels": labels,
             "related": neighbors,
             **(
-                {"processes": model_processes(documents.get("model"), labels)}
+                {
+                    "processes": model_processes(documents.get("model"), labels),
+                    "activity_graph": activity_graph(documents.get("model") or {}),
+                }
                 if collection == "gocams"
                 else {}
             ),

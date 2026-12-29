@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {esc, fetchJSON} = AmigoCommon;
 const link = (type,item) => `<a href="/${type}/${encodeURIComponent(item.id)}">${esc(item.label)}</a>`;
 const fileLink = f => f.available?`<a href="${esc(f.url)}" download>${esc(f.filename)}</a>`:`<span>${esc(f.filename)} <small class="muted">(not in source snapshot)</small></span>`;
 (async()=>{
@@ -7,8 +7,7 @@ const fileLink = f => f.available?`<a href="${esc(f.url)}" download>${esc(f.file
   $('#back-results').href=from?.startsWith('?')?'/'+from:'/?collection=reports';
   try {
     const id=decodeURIComponent(location.pathname.split('/').slice(2).join('/'));
-    const response=await fetch('/api/reports/'+encodeURIComponent(id));
-    const data=await response.json(); if(!response.ok) throw new Error(data.detail || 'Report unavailable');
+    const data=await fetchJSON('/api/reports/'+encodeURIComponent(id),{},'Report unavailable');
     const r=data.record;
     document.title=r.label+' · AmiGO 3';
     $('#resource-kind').textContent=r.kind+' · '+r.provider;
@@ -23,6 +22,7 @@ const fileLink = f => f.available?`<a href="${esc(f.url)}" download>${esc(f.file
       <section id="report-files" class="gene-section"><h2>Files & citations</h2><p>${fileLink(data.source)} <span class="muted">— original Markdown</span></p>${data.files.length?'<ul class="report-files">'+data.files.map(f=>`<li>${fileLink(f)} <span class="muted">${esc(f.role)}</span>${f.sha256?'<details><summary>Checksum</summary><code class="checksum">'+esc(f.sha256)+'</code></details>':''}</li>`).join('')+'</ul>':'<p>No separate artifacts or citation files recorded.</p>'}</section>
       <section id="report-source" class="gene-section"><h2>Provenance</h2><p class="mono">${esc(r.source_path)}</p><p class="checksum">SHA-256: ${esc(data.source.sha256)}</p><p class="section-note">Report and downloadable files belong to snapshot ${esc(data.build_id)}.</p>${data.prompt?'<details><summary>Original question & context</summary><pre>'+esc(data.prompt)+'</pre></details>':''}<details><summary>Complete source metadata</summary><pre>${esc(JSON.stringify(data.metadata,null,2))}</pre></details></section>`;
     AmigoDetail.description($('#resource-description'),AmigoDetail.narrativeDescription($('#report-text')) || r.description);
+    const chat=document.createElement('p');chat.className='chat-actions';chat.append(AmigoChat.reportButton(r.id,data.build_id));$('#resource-id').after(chat);
     $('#build').textContent='Snapshot '+data.build_id;
     $('#resource-loading').hidden=true;$('#resource-content').hidden=false;
     AmigoTabs.create({nav:$('#resource-nav'),specs:[

@@ -1,0 +1,2443 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "acetaldehyde_dehydrogenase_step": true,
+   "acetaldehyde_supply": true,
+   "acetyl_coa_synthetase_step": true
+  },
+  "gpr_capacities": {
+   "acetaldehyde_dehydrogenase_step": 1.0,
+   "acetaldehyde_supply": 1.0,
+   "acetyl_coa_synthetase_step": 1.0,
+   "acs_activity": 1.0,
+   "bypass_pdc_activity": 1.0,
+   "cytosolic_aldh_activity": 1.0,
+   "cytosolic_aldh_variant": 1.0,
+   "ethanol_oxidation_variant": 1.0,
+   "ethanol_oxidising_adh_activity": 1.0,
+   "mitochondrial_aldh_nad_activity": 1.0,
+   "mitochondrial_aldh_nadp_activity": 1.0,
+   "mitochondrial_aldh_variant": 1.0,
+   "pyruvate_decarboxylation_variant": 1.0
+  },
+  "mass_balance_residuals": {
+   "acetaldehyde_dehydrogenase_step": 0.0,
+   "acetaldehyde_supply": 0.0,
+   "acetyl_coa_synthetase_step": 0.0
+  },
+  "reaction_bounds": {
+   "acetaldehyde_dehydrogenase_step": 100.0,
+   "acetaldehyde_supply": 100.0,
+   "acetyl_coa_synthetase_step": 100.0
+  },
+  "reaction_fluxes": {
+   "acetaldehyde_dehydrogenase_step": 100.0,
+   "acetaldehyde_supply": 100.0,
+   "acetyl_coa_synthetase_step": 100.0
+  },
+  "total_export_flux": 100.0,
+  "total_uptake_flux": 100.0,
+  "transition_fluxes": [
+   100.0,
+   100.0
+  ]
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [
+   "acetyl_coa_synthetase_step"
+  ],
+  "entry_reactions": [
+   "acetaldehyde_supply"
+  ],
+  "gpr_elements": [
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "bypass_pdc_activity",
+    "kind": "annoton",
+    "label": "Pyruvate decarboxylase",
+    "reaction_id": "acetaldehyde_supply",
+    "representative_genes": [
+     "PDC1 (S. cerevisiae)",
+     "PDC5 (S. cerevisiae)",
+     "PDC6 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "pyruvate_decarboxylation_variant",
+    "kind": "variant",
+    "label": "Pyruvate decarboxylation (growth on sugars)",
+    "reaction_id": "acetaldehyde_supply",
+    "representative_genes": [
+     "PDC1 (S. cerevisiae)",
+     "PDC5 (S. cerevisiae)",
+     "PDC6 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0120542",
+    "function_label": "ethanol dehydrogenase (NAD+) activity",
+    "id": "ethanol_oxidising_adh_activity",
+    "kind": "annoton",
+    "label": "Ethanol-oxidising alcohol dehydrogenase",
+    "reaction_id": "acetaldehyde_supply",
+    "representative_genes": [
+     "ADH2 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "id": "ethanol_oxidation_variant",
+    "kind": "variant",
+    "label": "Ethanol oxidation (growth on ethanol)",
+    "reaction_id": "acetaldehyde_supply",
+    "representative_genes": [
+     "ADH2 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0140088",
+    "function_label": "acetaldehyde dehydrogenase (NADP+) activity",
+    "id": "cytosolic_aldh_activity",
+    "kind": "annoton",
+    "label": "Cytosolic acetaldehyde dehydrogenase (NADP+)",
+    "reaction_id": "acetaldehyde_dehydrogenase_step",
+    "representative_genes": [
+     "ALD6 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0140088",
+    "function_label": "acetaldehyde dehydrogenase (NADP+) activity",
+    "id": "cytosolic_aldh_variant",
+    "kind": "variant",
+    "label": "Cytosolic NADP+-dependent acetaldehyde dehydrogenase",
+    "reaction_id": "acetaldehyde_dehydrogenase_step",
+    "representative_genes": [
+     "ALD6 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0140087",
+    "function_label": "acetaldehyde dehydrogenase (NAD+) activity",
+    "id": "mitochondrial_aldh_nad_activity",
+    "kind": "annoton",
+    "label": "Mitochondrial K+-activated acetaldehyde dehydrogenase",
+    "reaction_id": "acetaldehyde_dehydrogenase_step",
+    "representative_genes": [
+     "ALD4 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0140088",
+    "function_label": "acetaldehyde dehydrogenase (NADP+) activity",
+    "id": "mitochondrial_aldh_nadp_activity",
+    "kind": "annoton",
+    "label": "Mitochondrial NADP+-dependent aldehyde dehydrogenase",
+    "reaction_id": "acetaldehyde_dehydrogenase_step",
+    "representative_genes": [
+     "ALD5 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0140088",
+    "function_label": "acetaldehyde dehydrogenase (NADP+) activity",
+    "id": "mitochondrial_aldh_variant",
+    "kind": "variant",
+    "label": "Mitochondrial acetaldehyde dehydrogenases",
+    "reaction_id": "acetaldehyde_dehydrogenase_step",
+    "representative_genes": [
+     "ALD4 (S. cerevisiae)",
+     "ALD5 (S. cerevisiae)"
+    ]
+   },
+   {
+    "default_active": true,
+    "function_id": "GO:0003987",
+    "function_label": "acetyl-CoA synthetase activity",
+    "id": "acs_activity",
+    "kind": "annoton",
+    "label": "Acetyl-CoA synthetase (AMP-forming)",
+    "reaction_id": "acetyl_coa_synthetase_step",
+    "representative_genes": [
+     "ACS2 (S. cerevisiae)",
+     "ACS1 (S. cerevisiae)",
+     "ACSS2 (human)",
+     "acs (Escherichia coli K-12)"
+    ]
+   }
+  ],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "GO:0004737",
+    "function_label": "pyruvate decarboxylase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "pyruvate_decarboxylation_variant",
+       "sub_logic": {
+        "element": "bypass_pdc_activity"
+       }
+      },
+      {
+       "element": "ethanol_oxidation_variant",
+       "sub_logic": {
+        "element": "ethanol_oxidising_adh_activity"
+       }
+      }
+     ]
+    },
+    "gpr_rule_text": "(pyruvate_decarboxylation_variant[bypass_pdc_activity] | ethanol_oxidation_variant[ethanol_oxidising_adh_activity])",
+    "id": "acetaldehyde_supply",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "Pyruvate or ethanol to acetaldehyde",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [
+     "acetaldehyde",
+     "CO2",
+     "NADH"
+    ],
+    "representative_genes": [
+     "PDC1 (S. cerevisiae)",
+     "PDC5 (S. cerevisiae)",
+     "PDC6 (S. cerevisiae)",
+     "ADH2 (S. cerevisiae)"
+    ],
+    "substrates": [
+     "pyruvate",
+     "ethanol",
+     "NAD(+)"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "acetaldehyde_supply"
+    ],
+    "function_id": "GO:0140088",
+    "function_label": "acetaldehyde dehydrogenase (NADP+) activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "cytosolic_aldh_variant",
+       "sub_logic": {
+        "element": "cytosolic_aldh_activity"
+       }
+      },
+      {
+       "element": "mitochondrial_aldh_variant",
+       "sub_logic": {
+        "any_of": [
+         {
+          "element": "mitochondrial_aldh_nad_activity"
+         },
+         {
+          "element": "mitochondrial_aldh_nadp_activity"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "gpr_rule_text": "(cytosolic_aldh_variant[cytosolic_aldh_activity] | mitochondrial_aldh_variant[(mitochondrial_aldh_nad_activity | mitochondrial_aldh_nadp_activity)])",
+    "id": "acetaldehyde_dehydrogenase_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "Acetaldehyde + NAD(P)+ to acetate + NAD(P)H",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [
+     "acetate",
+     "NADPH",
+     "NADH"
+    ],
+    "representative_genes": [
+     "ALD6 (S. cerevisiae)",
+     "ALD4 (S. cerevisiae)",
+     "ALD5 (S. cerevisiae)"
+    ],
+    "substrates": [
+     "acetaldehyde",
+     "NADP(+)",
+     "H2O",
+     "NAD(+)"
+    ],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "acetaldehyde_dehydrogenase_step"
+    ],
+    "function_id": "GO:0003987",
+    "function_label": "acetyl-CoA synthetase activity",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "acs_activity"
+    },
+    "gpr_rule_text": "acs_activity",
+    "id": "acetyl_coa_synthetase_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "Acetate + ATP + CoA to acetyl-CoA + AMP + diphosphate",
+    "location_id": "GO:0005829",
+    "location_label": "cytosol",
+    "positive_modulators": [],
+    "products": [
+     "acetyl-CoA",
+     "AMP",
+     "diphosphate"
+    ],
+    "representative_genes": [
+     "ACS2 (S. cerevisiae)",
+     "ACS1 (S. cerevisiae)",
+     "ACSS2 (human)",
+     "acs (Escherichia coli K-12)"
+    ],
+    "substrates": [
+     "acetate",
+     "ATP",
+     "coenzyme A"
+    ],
+    "upper_bound": 100.0
+   }
+  ],
+  "terminal_reactions": [
+   "acetyl_coa_synthetase_step"
+  ],
+  "transitions": [
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "Continuity on acetaldehyde; no CoA intermediate upstream of the ligase.",
+    "flow_inputs": [
+     "acetaldehyde_supply"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "acetaldehyde"
+    ],
+    "source": "acetaldehyde_supply",
+    "target": "acetaldehyde_dehydrogenase_step"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "Continuity on acetate, which crosses the mitochondrial membrane when made by the mitochondrial isozymes. CoA enters only at the ligase step.",
+    "flow_inputs": [
+     "acetaldehyde_dehydrogenase_step"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [
+     "acetate"
+    ],
+    "source": "acetaldehyde_dehydrogenase_step",
+    "target": "acetyl_coa_synthetase_step"
+   }
+  ]
+ },
+ "ordering_connections": [],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 0.5,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 50.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 50.0,
+    "acetaldehyde_supply": 50.0,
+    "acetyl_coa_synthetase_step": 50.0
+   },
+   "settings": {
+    "acetaldehyde_dehydrogenase_step": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 2.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 200.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "acetaldehyde_dehydrogenase_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": false,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "settings": {
+    "acetaldehyde_dehydrogenase_step": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 0.5,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 50.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 50.0,
+    "acetaldehyde_supply": 50.0,
+    "acetyl_coa_synthetase_step": 50.0
+   },
+   "settings": {
+    "acetaldehyde_supply": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 2.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 200.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "acetaldehyde_supply": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": false,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "settings": {
+    "acetaldehyde_supply": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 0.5,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 50.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 50.0,
+    "acetaldehyde_supply": 50.0,
+    "acetyl_coa_synthetase_step": 50.0
+   },
+   "settings": {
+    "acetyl_coa_synthetase_step": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 2.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 200.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "acetyl_coa_synthetase_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": false
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 0.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "settings": {
+    "acetyl_coa_synthetase_step": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 0.5,
+    "acs_activity": 0.5,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 50.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 50.0,
+    "acetaldehyde_supply": 50.0,
+    "acetyl_coa_synthetase_step": 50.0
+   },
+   "settings": {
+    "acs_activity": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 2.0,
+    "acs_activity": 2.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 200.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "acs_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": false
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 0.0,
+    "acs_activity": 0.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "settings": {
+    "acs_activity": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 0.5,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 0.5
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "bypass_pdc_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 2.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 2.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "bypass_pdc_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 0.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 0.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "bypass_pdc_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 0.5,
+    "cytosolic_aldh_variant": 0.5,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "cytosolic_aldh_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 2.0,
+    "cytosolic_aldh_variant": 2.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "cytosolic_aldh_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 0.0,
+    "cytosolic_aldh_variant": 0.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "cytosolic_aldh_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 0.5,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "cytosolic_aldh_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 2.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "cytosolic_aldh_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 0.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "cytosolic_aldh_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 0.5,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "ethanol_oxidation_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 2.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "ethanol_oxidation_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 0.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "ethanol_oxidation_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 0.5,
+    "ethanol_oxidising_adh_activity": 0.5,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "ethanol_oxidising_adh_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 2.0,
+    "ethanol_oxidising_adh_activity": 2.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "ethanol_oxidising_adh_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 0.0,
+    "ethanol_oxidising_adh_activity": 0.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "ethanol_oxidising_adh_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 0.5,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_nad_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 2.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_nad_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 0.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_nad_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 0.5,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_nadp_activity": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 2.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_nadp_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 0.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_nadp_activity": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 0.5,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 2.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 0.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "mitochondrial_aldh_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 0.5
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "pyruvate_decarboxylation_variant": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 2.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "pyruvate_decarboxylation_variant": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 0.0
+   },
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "settings": {
+    "pyruvate_decarboxylation_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 0.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "id": "glucose_pdh_bypass",
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "model": "pdh_bypass_acetyl_coa_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "ethanol_oxidation_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 0.0
+   },
+   "id": "ethanol_diauxic_assimilation",
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "model": "pdh_bypass_acetyl_coa_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "pyruvate_decarboxylation_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": true
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 1.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 0.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "id": "ald6_deletion_mitochondrial_compensation",
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "model": "pdh_bypass_acetyl_coa_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 100.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "cytosolic_aldh_variant": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "acetaldehyde_dehydrogenase_step": true,
+    "acetaldehyde_supply": true,
+    "acetyl_coa_synthetase_step": false
+   },
+   "failures": [],
+   "gpr_capacities": {
+    "acetaldehyde_dehydrogenase_step": 1.0,
+    "acetaldehyde_supply": 1.0,
+    "acetyl_coa_synthetase_step": 0.0,
+    "acs_activity": 1.0,
+    "bypass_pdc_activity": 1.0,
+    "cytosolic_aldh_activity": 1.0,
+    "cytosolic_aldh_variant": 1.0,
+    "ethanol_oxidation_variant": 1.0,
+    "ethanol_oxidising_adh_activity": 1.0,
+    "mitochondrial_aldh_nad_activity": 1.0,
+    "mitochondrial_aldh_nadp_activity": 1.0,
+    "mitochondrial_aldh_variant": 1.0,
+    "pyruvate_decarboxylation_variant": 1.0
+   },
+   "id": "acs_null_inviable_block",
+   "mass_balance_residuals": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "model": "pdh_bypass_acetyl_coa_fba",
+   "passed": true,
+   "reaction_bounds": {
+    "acetaldehyde_dehydrogenase_step": 100.0,
+    "acetaldehyde_supply": 100.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "reaction_fluxes": {
+    "acetaldehyde_dehydrogenase_step": 0.0,
+    "acetaldehyde_supply": 0.0,
+    "acetyl_coa_synthetase_step": 0.0
+   },
+   "removed_connections": [],
+   "scenario_model": null,
+   "settings": {
+    "acetyl_coa_synthetase_step": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "skipped_connections": [],
+ "structure_problems": []
+}

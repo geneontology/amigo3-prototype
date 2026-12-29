@@ -6,16 +6,20 @@ cached full text stays in the repository.
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
-import duckdb
 import pyarrow as pa
 import yaml
 
+from amigo3.db import open_build
 from amigo3.knowledge import parse_document
+from amigo3.loading import load_table, read_verified
 
 CITATION_KEYS = ("reference", "reference_id", "original_reference_id")
 LISTS = (
@@ -28,6 +32,7 @@ LISTS = (
     "model_ids",
     "module_ids",
     "family_ids",
+    "retraction_notice_ids",
 )
 INTEGERS = ("annotation_count", "gene_count", "term_count", "review_count")
 STRINGS = (
@@ -39,6 +44,7 @@ STRINGS = (
     "year",
     "doi",
     "publication_type",
+    "retraction_status",
     "source_path",
     "search_text",
 )
@@ -57,6 +63,99 @@ def input_paths(root: Path | None) -> list[Path]:
     return sorted(path for pattern in ("PMID_*.md", "DOI_*.md") for path in folder.glob(pattern))
 
 
+# PubMed-derived paper status from the AIGR RETRACTIONS project (one row per PMID).
+RETRACTIONS = "projects/RETRACTIONS/retraction-check.tsv"
+# Reviewer correctness values that flag a citation for one gene (as on gene pages).
+FLAGGED_CORRECTNESS = ("WRONG_IDENTIFIER", "MISCITED", "DISPUTED", "LOW_QUALITY")
+
+
+def retraction_inputs(root: Path | None) -> list[Path]:
+    path = root / RETRACTIONS if root else None
+    return [path] if path and path.is_file() else []
+
+
+def parse_retractions(text: str) -> dict[str, dict]:
+    r"""Paper status keyed by PMID: the worst PubMed signal and its notice PMIDs.
+
+    >>> parse_retractions("pmid\tseverity\tnotice_pmids\nPMID:1\tRETRACTED\t9;8\n")
+    {'PMID:1': {'status': 'RETRACTED', 'notice_ids': ['PMID:9', 'PMID:8']}}
+    """
+    return {
+        row["pmid"]: {
+            "status": row["severity"],
+            "notice_ids": ["PMID:" + n for n in row["notice_pmids"].split(";") if n],
+        }
+        for row in csv.DictReader(io.StringIO(text), delimiter="\t")
+    }
+
+
+def read_retractions(root: Path | None, expected: dict[str, str]) -> dict[str, dict]:
+    """The repository's retraction check, verified against the build signature; empty when absent."""
+    retractions = {}
+    for path in retraction_inputs(root):
+        raw = path.read_bytes()
+        relative = str(path.relative_to(root))
+        if expected.get(relative) != hashlib.sha256(raw).hexdigest():
+            raise ValueError(f"Repository source changed during build: {relative}")
+        retractions = parse_retractions(raw.decode("utf-8"))
+    return retractions
+
+
+def gene_reference_flags(review_rows: list[dict]) -> set[tuple[str, str, str]]:
+    """(gene, reference, correctness) where a gene's review flags how it cites a reference.
+
+    >>> document = {"references": [
+    ...     {"id": "PMID:1", "reference_review": {"correctness": "MISCITED"}},
+    ...     {"id": "PMID:2", "reference_review": {"correctness": "VERIFIED"}}]}
+    >>> gene_reference_flags([{"gene_id": "G", "review_document": json.dumps(document)}])
+    {('G', 'PMID:1', 'MISCITED')}
+    """
+    return {
+        (source["gene_id"], reference["id"].strip(), correctness)
+        for source in review_rows
+        for reference in json.loads(source["review_document"]).get("references") or []
+        if isinstance(reference, dict)
+        and is_reference(reference.get("id"))
+        and (correctness := (reference.get("reference_review") or {}).get("correctness"))
+        in FLAGGED_CORRECTNESS
+    }
+
+
+def flag_annotation_references(db, retractions: dict[str, dict], review_rows: list[dict]) -> dict:
+    """Add ``reference_status`` and per-reference ``reference_flags`` to annotations.
+
+    Paper status applies to every annotation citing the paper; a reviewer flag
+    applies only to annotations of the reviewed gene.
+    """
+    rows = [
+        {"reference_id": identifier, "gene_id": None, "status": paper["status"]}
+        for identifier, paper in retractions.items()
+    ] + [
+        {"reference_id": identifier, "gene_id": gene_id, "status": correctness}
+        for gene_id, identifier, correctness in sorted(gene_reference_flags(review_rows))
+    ]
+    schema = pa.schema([(c, pa.string()) for c in ("reference_id", "gene_id", "status")])
+    db.register("reference_status_batch", pa.Table.from_pylist(rows, schema=schema))
+    db.execute("""CREATE TABLE flagged_annotations AS SELECT a.*,
+        coalesce(f.reference_status, []::VARCHAR[]) AS reference_status,
+        coalesce(f.reference_flags, []::VARCHAR[]) AS reference_flags
+        FROM annotations a LEFT JOIN (
+          SELECT a.id, list_sort(list(DISTINCT s.status)) AS reference_status,
+            list_sort(list(DISTINCT r.reference_id || ' ' || s.status)) AS reference_flags
+          FROM annotations a, UNNEST(a."references") AS r(reference_id)
+          JOIN reference_status_batch s ON s.reference_id = r.reference_id
+            AND (s.gene_id IS NULL OR s.gene_id = a.gene_id)
+          GROUP BY a.id
+        ) f ON a.id = f.id""")
+    db.unregister("reference_status_batch")
+    db.execute("DROP TABLE annotations")
+    db.execute("ALTER TABLE flagged_annotations RENAME TO annotations")
+    return dict(
+        db.execute("""SELECT status, count(*) FROM annotations, UNNEST(reference_status) AS u(status)
+            GROUP BY status ORDER BY status""").fetchall()
+    )
+
+
 def is_reference(value) -> bool:
     """A citable CURIE; local `file:` sources are provenance, not references."""
     return (
@@ -67,21 +166,31 @@ def is_reference(value) -> bool:
     )
 
 
+# Markdown (ATX) headings may be indented by up to three spaces. Checked against
+# markdown-it on every ai-gene-review publication; a full parse of all of them would
+# add minutes to each build.
+ABSTRACT_HEADING = re.compile(r"^ {0,3}## +Abstract[ \t#]*$", re.M)
+SECTION_HEADING = re.compile(r"^ {0,3}#{1,2}(?:[ \t]|$)", re.M)
+
+
 def split_publication(text: str) -> tuple[dict, str]:
     """Frontmatter metadata and the cached abstract section, never the full text."""
+    text = text.replace("\r\n", "\n")
     metadata, body = {}, text
     if text.startswith("---\n"):
         end = text.find("\n---\n", 4)
         if end != -1:
-            metadata = yaml.load(text[4:end], Loader=yaml.CSafeLoader) or {}
+            parsed = yaml.load(text[4:end], Loader=yaml.CSafeLoader)
+            # Frontmatter that is not a mapping carries no metadata.
+            metadata = parsed if isinstance(parsed, dict) else {}
             body = text[end + 5 :]
-    abstract = ""
-    start = body.find("## Abstract\n")
-    if start != -1:
-        rest = body[start + len("## Abstract\n") :]
-        stop = rest.find("\n## ")
-        abstract = (rest if stop == -1 else rest[:stop]).strip()
-    return metadata, abstract
+    start = ABSTRACT_HEADING.search(body)
+    if not start:
+        return metadata, ""
+    rest = body[start.end() + 1 :]
+    # The next h1 or h2 ends the section, even directly beneath an empty abstract.
+    stop = SECTION_HEADING.search(rest)
+    return metadata, (rest[: stop.start()] if stop else rest).strip()
 
 
 def publication_id(path: Path, metadata: dict) -> str | None:
@@ -168,15 +277,13 @@ def knowledge_citations(document) -> set[str]:
     return found
 
 
-def load_references(db, root: Path | None, expected: dict[str, str], review_rows: list[dict]) -> dict:
+def load_references(
+    db, root: Path | None, expected: dict[str, str], review_rows: list[dict], retractions: dict[str, dict]
+) -> dict:
     """Index every cited reference; publication metadata is optional enrichment."""
     publications, issues = {}, []
     for path in input_paths(root):
-        raw = path.read_bytes()
-        relative = str(path.relative_to(root))
-        checksum = hashlib.sha256(raw).hexdigest()
-        if expected.get(relative) != checksum:
-            raise ValueError(f"Repository source changed during build: {relative}")
+        relative, raw, checksum = read_verified(path, root, expected, "Repository source")
         try:
             metadata, abstract = split_publication(raw.decode("utf-8-sig"))
         except yaml.YAMLError:
@@ -216,11 +323,11 @@ def load_references(db, root: Path | None, expected: dict[str, str], review_rows
             )
         ]
     )
-    db.register(
-        "publication_batch", pa.Table.from_pylist(list(publications.values()), schema=publication_schema)
+    load_table(
+        db,
+        "reference_publications",
+        pa.Table.from_pylist(list(publications.values()), schema=publication_schema),
     )
-    db.execute("CREATE TABLE reference_publications AS SELECT * FROM publication_batch")
-    db.unregister("publication_batch")
 
     citations = set()
     for source in review_rows:
@@ -238,15 +345,14 @@ def load_references(db, root: Path | None, expected: dict[str, str], review_rows
         for identifier in knowledge_citations(parse_document(path, raw)):
             citations.add((identifier, collection, record_id, path, "evidence", "{}"))
     columns = ("reference_id", "collection", "record_id", "path", "role", "detail_json")
-    db.register(
-        "citation_batch",
+    load_table(
+        db,
+        "reference_citations",
         pa.Table.from_pylist(
             [dict(zip(columns, row, strict=True)) for row in sorted(citations)],
             schema=pa.schema([(c, pa.string()) for c in columns]),
         ),
     )
-    db.execute("CREATE TABLE reference_citations AS SELECT * FROM citation_batch")
-    db.unregister("citation_batch")
 
     # Ordered by reference so detail lookups prune row groups.
     db.execute("""CREATE TABLE reference_annotations AS
@@ -269,12 +375,14 @@ def load_references(db, root: Path | None, expected: dict[str, str], review_rows
     titles = {}
     for identifier, collection, record_id, _, role, detail in sorted(citations):
         cited[identifier][collection].add(record_id)
-        if role == "bibliography":
-            titles.setdefault(identifier, str(json.loads(detail).get("title") or "").strip())
+        if role == "bibliography" and not titles.get(identifier):
+            # The first review that gives a title names the reference; untitled entries do not.
+            titles[identifier] = str(json.loads(detail).get("title") or "").strip()
 
     records = []
     for identifier in sorted(set(annotated) | set(cited) | set(publications)):
         publication = publications.get(identifier, {})
+        paper = retractions.get(identifier, {})
         counts = annotated.get(identifier, (0, 0, 0, [], [], [], []))
         authors = publication.get("authors", [])
         byline = ", ".join(authors[:3]) + (" et al." if len(authors) > 3 else "")
@@ -297,6 +405,8 @@ def load_references(db, root: Path | None, expected: dict[str, str], review_rows
             "year": publication.get("year", ""),
             "doi": doi,
             "publication_type": publication.get("publication_type", ""),
+            "retraction_status": paper.get("status", ""),
+            "retraction_notice_ids": paper.get("notice_ids", []),
             "source_path": publication.get("source_path", ""),
             "authors": authors,
             "annotation_count": counts[0],
@@ -318,21 +428,20 @@ def load_references(db, root: Path | None, expected: dict[str, str], review_rows
             x for x in (identifier, label, " ".join(authors), record["journal"], record["year"], doi) if x
         )
         records.append(record)
-    db.register("reference_batch", pa.Table.from_pylist(records, schema=SCHEMA))
-    db.execute('CREATE TABLE "references" AS SELECT * FROM reference_batch')
-    db.unregister("reference_batch")
+    load_table(db, "references", pa.Table.from_pylist(records, schema=SCHEMA))
     return {
         "references": len(records),
         "cached_publications": len(publications),
         "review_citations": sum(1 for c in citations if c[1] == "genes"),
         "knowledge_citations": sum(1 for c in citations if c[1] != "genes"),
+        "retraction_flagged_papers": len(retractions),
         "issues": issues,
         "policy": "Cited identifiers from GAF references, gene review citations and GO-CAM, module and family evidence; cached publications add metadata and the abstract only.",
     }
 
 
 def reference_detail(path: Path, record: dict, limit: int = 50) -> dict:
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         identifier = record["id"]
         publication = db.execute(
             "SELECT title, authors, journal, year, doi, publication_type, source_path, sha256, abstract FROM reference_publications WHERE id=?",

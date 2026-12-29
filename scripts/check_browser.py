@@ -43,7 +43,7 @@ def main():
         page.get_by_role("tab", name="GO terms").click()
         page.get_by_role("searchbox").fill("kinase")
         page.get_by_role("button", name="Search", exact=False).first.click()
-        page.wait_for_function("document.querySelector('#status').textContent.includes('kinase')")
+        page.locator("#status", has_text="kinase").wait_for()
         page.locator(".row-title").first.wait_for()
         page.screenshot(path=str(output / "terms.png"), full_page=True)
         mobile = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)

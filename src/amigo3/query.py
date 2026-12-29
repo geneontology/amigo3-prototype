@@ -9,6 +9,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from amigo3.errors import RequestError
+
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -104,11 +106,13 @@ Collection = Literal[
     "reports",
     "projects",
     "rules",
+    "go_rules",
     "reactions",
     "chemicals",
     "reaction_participants",
     "cell_types",
     "differentiations",
+    "term_patterns",
     "references",
 ]
 
@@ -144,17 +148,17 @@ class Query(StrictModel):
         return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()[:20]
 
 
-def encode_cursor(build: str, query: Query, position: str | int) -> str:
+def encode_cursor(build: str, query: Query, position: int | list) -> str:
     return base64.urlsafe_b64encode(json.dumps([build, query.signature(), position]).encode()).decode()
 
 
-def decode_cursor(build: str, query: Query) -> str | int | None:
+def decode_cursor(build: str, query: Query) -> int | list | None:
     if not query.page.cursor:
         return None
     try:
         cursor_build, signature, position = json.loads(base64.urlsafe_b64decode(query.page.cursor))
     except Exception as error:
-        raise ValueError("Invalid cursor") from error
+        raise RequestError("Invalid cursor") from error
     if cursor_build != build or signature != query.signature():
-        raise ValueError("Cursor belongs to a different query or build")
+        raise RequestError("Cursor belongs to a different query or build")
     return position

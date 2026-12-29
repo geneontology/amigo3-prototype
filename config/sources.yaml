@@ -5,41 +5,134 @@
 # Loaded species. A GAF or GPI source names one of these keys as `species`;
 # fetch copies its taxon onto the source and downloads UniProt lineages for
 # these taxa (and any allowed_taxa) so builds place each species in the
-# taxonomy. `label` is the browser name; `aliases` are other codes for the
-# species, such as ai-gene-review organism directories.
+# taxonomy. `panther_genome` names the species' PANTHER classification file
+# (PTHR<release>_<panther_genome>); species without one are not PANTHER
+# genomes and get no family or tree. `label` is the browser name; `aliases` are other codes for the
+# species, such as ai-gene-review organism directories. `gene_id_prefix` marks
+# a provider's gene records (MOD or HGNC identifiers): they are kept even
+# without annotations and labelled genes rather than gene products.
 species:
   human:
     label: Human
     taxon: NCBITaxon:9606
+    panther_genome: human
+    gene_id_prefix: "HGNC:"
   pombe:
     label: Fission yeast
     taxon: NCBITaxon:4896
+    gene_id_prefix: "PomBase:"
     aliases: [SCHPO]
+    panther_genome: fission_yeast
   worm:
     label: C. elegans
     taxon: NCBITaxon:6239
+    panther_genome: nematode_worm
+    gene_id_prefix: "WB:WBGene"
   ARATH:
     label: Arabidopsis thaliana
     taxon: NCBITaxon:3702
+    panther_genome: arabidopsis
+    gene_id_prefix: "AGI_LocusCode:"
   fly:
     label: Fruit fly
     taxon: NCBITaxon:7227
+    panther_genome: fruit_fly
+    gene_id_prefix: "FB:FBgn"
     aliases: [DROME]
   DICDI:
     label: Dictyostelium discoideum
     taxon: NCBITaxon:44689
+    panther_genome: dictyostelium
+    gene_id_prefix: "dictyBase:DDB_G"
   # GO annotates the OR74A reference strain, not the species taxon (5141).
   NEUCR:
     label: Neurospora crassa
     taxon: NCBITaxon:367110
+    panther_genome: neurospora
   POPTR:
     label: Populus trichocarpa
     taxon: NCBITaxon:3694
+    panther_genome: black_cottonwood
+  # GO's -uniprot files cover reference proteome UP000001450 (isolate 3D7).
+  PLAF7:
+    label: Plasmodium falciparum 3D7
+    taxon: NCBITaxon:36329
+    panther_genome: plasmodium
+  # SGD annotates the S288C reference strain.
+  yeast:
+    label: Budding yeast
+    taxon: NCBITaxon:559292
+    panther_genome: budding_yeast
+    gene_id_prefix: "SGD:S"
+  mouse:
+    label: Mouse
+    taxon: NCBITaxon:10090
+    panther_genome: mouse
+    gene_id_prefix: "MGI:"
   # GOA proteome file IDs are not taxonomy IDs: 109 is KT2440 (taxon 160488).
   PSEPK:
     label: P. putida KT2440
     taxon: NCBITaxon:160488
     aliases: [PSEPU]
+  ECOLI:
+    label: Escherichia coli K-12
+    taxon: NCBITaxon:83333
+    panther_genome: e_coli
+  PSEAE:
+    label: Pseudomonas aeruginosa
+    taxon: NCBITaxon:287
+  rat:
+    label: Rat
+    taxon: NCBITaxon:10116
+    gene_id_prefix: "RGD:"
+    panther_genome: rat
+    aliases: [RAT]
+  BACSU:
+    label: Bacillus subtilis 168
+    taxon: NCBITaxon:224308
+    panther_genome: bacillus_subtilis
+  DANRE:
+    label: Zebrafish
+    taxon: NCBITaxon:7955
+    gene_id_prefix: "ZFIN:ZDB-GENE-"
+    panther_genome: zebrafish
+  HORSE:
+    label: Horse
+    taxon: NCBITaxon:9796
+    panther_genome: horse
+  MISSI:
+    label: Miscanthus sinensis
+    taxon: NCBITaxon:62337
+  LAMBD:
+    label: Escherichia phage lambda
+    taxon: NCBITaxon:2681611
+  VARPD:
+    label: Variovorax paradoxus
+    taxon: NCBITaxon:34073
+  BPT7:
+    label: Escherichia phage T7
+    taxon: NCBITaxon:10760
+  METEA:
+    label: Methylorubrum extorquens AM1
+    taxon: NCBITaxon:272630
+  BPT4:
+    label: Enterobacteria phage T4
+    taxon: NCBITaxon:10665
+  BPP2:
+    label: Escherichia phage P2
+    taxon: NCBITaxon:2905681
+  BPP4:
+    label: Enterobacteria phage P4
+    taxon: NCBITaxon:10680
+  BPPH6:
+    label: Pseudomonas phage phi6
+    taxon: NCBITaxon:2928686
+  BPPHS:
+    label: Enterobacteria phage phiX174 (Sanger isolate)
+    taxon: NCBITaxon:1217068
+  BPM13:
+    label: Enterobacteria phage M13
+    taxon: NCBITaxon:1977402
 sources:
   - id: rhea_structures
     kind: rhea_sdf
@@ -122,10 +215,140 @@ sources:
     kind: gpi
     species: POPTR
     url: https://current.geneontology.org/annotations/gpi/POPTR-uniprot.gpi.gz
+  - id: plasmodium_gaf
+    kind: gaf
+    species: PLAF7
+    url: https://current.geneontology.org/annotations/gaf/PLAF7-uniprot.gaf.gz
+  - id: plasmodium_gpi
+    kind: gpi
+    species: PLAF7
+    url: https://current.geneontology.org/annotations/gpi/PLAF7-uniprot.gpi.gz
+  - id: yeast_gaf
+    kind: gaf
+    species: yeast
+    url: https://current.geneontology.org/annotations/gaf/YEAST-mod.gaf.gz
+  - id: yeast_gpi
+    kind: gpi
+    species: yeast
+    url: https://current.geneontology.org/annotations/gpi/YEAST-mod.gpi.gz
+  - id: mouse_gaf
+    kind: gaf
+    species: mouse
+    url: https://current.geneontology.org/annotations/gaf/MOUSE-mod.gaf.gz
+  - id: mouse_gpi
+    kind: gpi
+    species: mouse
+    url: https://current.geneontology.org/annotations/gpi/MOUSE-mod.gpi.gz
   - id: putida_gaf
     kind: gaf
     species: PSEPK
     url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/109.P_putida_KT2440.goa
+  # Review-rich additions; source/strain coverage is documented in docs/species.md.
+  - id: ecoli_gaf
+    kind: gaf
+    species: ECOLI
+    url: https://current.geneontology.org/annotations/gaf/ECOLI-mod.gaf.gz
+  - id: ecoli_gpi
+    kind: gpi
+    species: ECOLI
+    url: https://current.geneontology.org/annotations/gpi/ECOLI-mod.gpi.gz
+  - id: aeruginosa_pao1_gaf
+    kind: gaf
+    species: PSEAE
+    allowed_taxa: [NCBITaxon:208964]
+    url: https://current.geneontology.org/annotations/gaf/PSEAE-uniprot.gaf.gz
+  - id: aeruginosa_pao1_gpi
+    kind: gpi
+    species: PSEAE
+    url: https://current.geneontology.org/annotations/gpi/PSEAE-uniprot.gpi.gz
+  - id: aeruginosa_pa14_gaf
+    kind: gaf
+    species: PSEAE
+    allowed_taxa: [NCBITaxon:208963]
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/25692.P_aeruginosa_UCBPP-PA14.goa
+  - id: rat_gaf
+    kind: gaf
+    species: rat
+    url: https://current.geneontology.org/annotations/gaf/RAT-mod.gaf.gz
+  - id: rat_gpi
+    kind: gpi
+    species: rat
+    url: https://current.geneontology.org/annotations/gpi/RAT-mod.gpi.gz
+  - id: bacillus_gaf
+    kind: gaf
+    species: BACSU
+    url: https://current.geneontology.org/annotations/gaf/BACSU-uniprot.gaf.gz
+  - id: bacillus_gpi
+    kind: gpi
+    species: BACSU
+    url: https://current.geneontology.org/annotations/gpi/BACSU-uniprot.gpi.gz
+  - id: zebrafish_gaf
+    kind: gaf
+    species: DANRE
+    url: https://current.geneontology.org/annotations/gaf/DANRE-mod.gaf.gz
+  - id: zebrafish_gpi
+    kind: gpi
+    species: DANRE
+    url: https://current.geneontology.org/annotations/gpi/DANRE-mod.gpi.gz
+  - id: horse_gaf
+    kind: gaf
+    species: HORSE
+    url: https://current.geneontology.org/annotations/gaf/HORSE-uniprot.gaf.gz
+  - id: horse_gpi
+    kind: gpi
+    species: HORSE
+    url: https://current.geneontology.org/annotations/gpi/HORSE-uniprot.gpi.gz
+  # No GO release or GOA reference-proteome file is published for MISSI.
+  - id: miscanthus_gaf
+    kind: quickgo_gaf
+    species: MISSI
+    url: https://www.ebi.ac.uk/QuickGO/services/annotation/downloadSearch?taxonId=62337&taxonUsage=exact&downloadLimit=2000000
+  - id: lambda_gaf
+    kind: gaf
+    species: LAMBD
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/27516.B_lambda.goa
+  # Include reviewed strains as well as species-level annotations. Exact taxa
+  # keep the downloaded set and the parser's taxon allowlist in agreement.
+  - id: variovorax_gaf
+    kind: quickgo_gaf
+    species: VARPD
+    allowed_taxa: [NCBITaxon:34073, NCBITaxon:1321610, NCBITaxon:543728, NCBITaxon:595537, NCBITaxon:1246301, NCBITaxon:1150395]
+    url: https://www.ebi.ac.uk/QuickGO/services/annotation/downloadSearch?taxonId=34073,1321610,543728,595537,1246301,1150395&taxonUsage=exact&downloadLimit=2000000
+  - id: t7_gaf
+    kind: gaf
+    species: BPT7
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/27421.B_T7.goa
+  # GOA's ATCC 14718 file is AM1 (taxon 272630); file IDs are not taxon IDs.
+  - id: metea_gaf
+    kind: gaf
+    species: METEA
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/34197.M_extorquens_ATCC_14718.goa
+  # Viral taxa match the annotation files, including the phiX174 Sanger isolate.
+  - id: t4_gaf
+    kind: gaf
+    species: BPT4
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/27498.B_T4.goa
+  - id: p2_gaf
+    kind: gaf
+    species: BPP2
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/27480.B_P2.goa
+  # No P4 proteome file is listed in GOA; use a count-checked exact-taxon export.
+  - id: p4_gaf
+    kind: quickgo_gaf
+    species: BPP4
+    url: https://www.ebi.ac.uk/QuickGO/services/annotation/downloadSearch?taxonId=10680&taxonUsage=exact&downloadLimit=2000000
+  - id: phi6_gaf
+    kind: gaf
+    species: BPPH6
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/28107.B_phi-6.goa
+  - id: phix174_gaf
+    kind: gaf
+    species: BPPHS
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/2003.C_phi-X174_J02482.goa
+  - id: m13_gaf
+    kind: gaf
+    species: BPM13
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/proteomes/27677.B_M13.goa
   - id: hgnc
     kind: hgnc
     url: https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
@@ -135,3 +358,15 @@ sources:
   - id: eco_mapping
     kind: eco_mapping
     url: https://raw.githubusercontent.com/evidenceontology/evidenceontology/master/gaf-eco-mapping.txt
+# PANTHER families, gene trees and ortholog calls from one PANTHER release,
+# as versioned bulk files on PANTHER's download mirror (see docs/panther.md).
+# Fetch downloads a classification file per `panther_genome`, the PAINT node
+# file (`paint_release` names its dated directory), the reference-genome
+# ortholog file, and the trees: the 3 GB TreeGrafter tarball is streamed only
+# until its trees end (about 12% of it), keeping a 51 MB archive. The whole
+# PANTHER fetch takes a few minutes.
+  - id: panther
+    kind: panther_bulk
+    url: https://data.pantherdb.org/ftp/
+    release: "19.0"
+    paint_release: "2026-08-28"

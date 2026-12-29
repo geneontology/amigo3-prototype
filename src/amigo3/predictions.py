@@ -10,10 +10,11 @@ import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import duckdb
 import pyarrow as pa
 import yaml
 
+from amigo3.db import has_table, open_build
+from amigo3.errors import RequestError
 from amigo3.parse import gaf_rows, normalize_id, source_header
 from amigo3.sources import digest
 
@@ -417,10 +418,8 @@ def load_sets(
 
 
 def list_sets(path: Path) -> list[dict]:
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
-        if not db.execute(
-            "SELECT count(*) FROM information_schema.tables WHERE table_name='external_sets'"
-        ).fetchone()[0]:
+    with open_build(path) as db:
+        if not has_table(db, "external_sets"):
             return []
         return [
             json.loads(r[0]) for r in db.execute("SELECT payload FROM external_sets ORDER BY id").fetchall()
@@ -454,9 +453,9 @@ def claim_rows(
         }.items()
     }
     if any(v not in STATUSES for v in selected["status"]):
-        raise ValueError("Unknown comparison status")
+        raise RequestError("Unknown comparison status")
     if any(v not in ("F", "P", "C") for v in selected["aspect"]):
-        raise ValueError("Unknown GO aspect")
+        raise RequestError("Unknown GO aspect")
     expressions = {
         k: k if k in ("status", "aspect") else f"json_extract_string(payload, '$.{k}')" for k in FACETS
     }
@@ -487,10 +486,8 @@ def claim_rows(
         return " AND ".join(clauses), params
 
     facets = {}
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
-        if not db.execute(
-            "SELECT count(*) FROM information_schema.tables WHERE table_name='external_claims'"
-        ).fetchone()[0]:
+    with open_build(path) as db:
+        if not has_table(db, "external_claims"):
             return {"total": 0, "offset": offset, "rows": [], "facets": {}}
         predicate, params = where()
         total = db.execute(f"SELECT count(*) FROM external_claims WHERE {predicate}", params).fetchone()[0]

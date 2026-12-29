@@ -5,6 +5,7 @@ import random
 import pytest
 from fastapi.testclient import TestClient
 
+from amigo3 import network_enrichment
 from amigo3.api import create_app
 from amigo3.enrichment import benjamini_hochberg
 from amigo3.network_enrichment import ConnectivityTest
@@ -97,6 +98,48 @@ def test_monte_carlo_is_reproducible_nonzero_and_preserves_degrees():
         naive_score(adjacency, set(rng.sample(sorted(adjacency), 10)), terms["local"]) for _ in range(199)
     ]
     assert p[0] == (1 + sum(v >= observed[0] for v in values)) / 200
+
+
+def scalar_run(adjacency, study, terms, permutations, seed, alternative):
+    """The definition of the test, one set and one pair at a time, on the published sampling stream."""
+    pools = {}
+    for gene in sorted(adjacency):
+        pools.setdefault(len(adjacency[gene]), []).append(gene)
+    degrees = [len(adjacency[g]) for g in study]
+    strata = [(pools[d], degrees.count(d)) for d in sorted(set(degrees))]
+    if math.prod(math.comb(len(pool), k) for pool, k in strata) <= permutations:
+        choices = itertools.product(*(itertools.combinations(pool, k) for pool, k in strata))
+        samples, extra = [set(itertools.chain(*parts)) for parts in choices], 0
+    else:
+        rng = random.Random(seed)
+        samples = [{g for pool, k in strata for g in rng.sample(pool, k)} for _ in range(permutations)]
+        extra = 1  # The observed set joins the reference distribution.
+    observed = [naive_score(adjacency, study, members) for members in terms.values()]
+    p_values = []
+    for members, seen in zip(terms.values(), observed, strict=True):
+        scores = [naive_score(adjacency, sample, members) for sample in samples]
+        extreme = sum(v >= seen if alternative == "greater" else v <= seen for v in scores)
+        p_values.append((extreme + extra) / (len(samples) + extra))
+    return observed, p_values, len(samples)
+
+
+@pytest.mark.parametrize("alternative", ["greater", "less"])
+@pytest.mark.parametrize("size, sampling", [(2, "exact"), (14, "monte_carlo")])
+@pytest.mark.parametrize("batch", [1, 7, 2048])
+def test_p_values_match_the_scalar_definition(monkeypatch, alternative, size, sampling, batch):
+    monkeypatch.setattr(network_enrichment, "MAX_BATCH", batch)
+    rng = random.Random(3)
+    names = [f"g{i:02}" for i in range(40)]
+    # A tree plus some extra pairs: several degree strata, hubs, and no isolated genes.
+    edges = [(names[i], names[int(rng.random() ** 2 * i)]) for i in range(1, 40)]
+    edges += [tuple(rng.sample(names, 2)) for _ in range(25)]
+    adjacency = graph(edges)
+    study = set(rng.sample(names, size))
+    terms = {f"t{n}": set(rng.sample(names, n)) for n in (1, 2, 3, 5, 8, 13, 20, 33, 40)}
+    observed, p_values, null = ConnectivityTest(adjacency, study, terms).run(199, 5, alternative)
+    assert null["sampling"] == sampling
+    assert (observed, p_values, null["samples"]) == scalar_run(adjacency, study, terms, 199, 5, alternative)
+    assert {type(v) for v in observed} == {int} and {type(v) for v in p_values} == {float}
 
 
 def test_unique_hub_is_fixed_and_cannot_be_significant():

@@ -5,6 +5,8 @@ import re
 import pytest
 from playwright.sync_api import expect
 
+from tests.browser.waiting import wait_until
+
 
 @pytest.mark.parametrize("width", [1440, 390])
 def test_term_tabs_counts_filters_history_and_keyboard(page, width):
@@ -89,7 +91,7 @@ def test_slow_graph_load_after_leaving_tab_and_empty_model(page):
     pending.pop().continue_()
     expect(page.locator("#pathway-canvas")).to_have_attribute("data-ready", "true")
     page.get_by_role("tab", name="Pathway", exact=True).click()
-    page.wait_for_function("document.getElementById('pathway-canvas')._cy.zoom() > 0.1")
+    wait_until(page, "document.getElementById('pathway-canvas')._cy.zoom() > 0.1")
     assert page.evaluate("document.getElementById('pathway-canvas')._cy.width()") > 100
 
     def empty_model(route):

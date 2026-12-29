@@ -18,6 +18,7 @@ const AmigoTabs = {
   },
   mount({nav, aliases={}, initial, onSelect=()=>{}}) {
     const allTabs = [...nav.querySelectorAll('[role="tab"]')];
+    this.applyProfile(nav, allTabs);
     const tabs = allTabs.filter(tab => !tab.hidden);
     const defaultPanel = initial || tabs[0].getAttribute('aria-controls');
     const panels = allTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
@@ -70,5 +71,18 @@ const AmigoTabs = {
     window.addEventListener('popstate', followHash);
     followHash();
     return {select};
+  },
+  // Hide the tabs this view profile hides (<page>.<tab>, see profiles.yaml), except
+  // one a link points into (a shared link still opens the tab it names) and any the
+  // page marks data-profile-keep.
+  applyProfile(nav, tabs) {
+    const page = nav.dataset.profilePage;
+    if (!page || !window.AmigoProfile) return;
+    let linked;
+    try { linked = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('[role="tabpanel"]')?.id; } catch { linked = undefined; }
+    for (const tab of tabs) {
+      const panel = tab.getAttribute('aria-controls');
+      if (panel !== linked && !('profileKeep' in tab.dataset) && !AmigoProfile.shows('tabs', page + '.' + panel.replace(/^panel-/, ''))) tab.hidden = true;
+    }
   }
 };

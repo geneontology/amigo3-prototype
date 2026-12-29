@@ -1,12 +1,14 @@
 import json
 import shutil
 
+import duckdb
 import pytest
 from fastapi.testclient import TestClient
 
 from amigo3.api import create_app
 from amigo3.build import build
-from amigo3.references import knowledge_citations, review_citations, split_publication
+from amigo3.knowledge import parse_document
+from amigo3.references import knowledge_citations, load_references, review_citations, split_publication
 
 PUBLICATION = """---
 pmid: '123'
@@ -181,3 +183,128 @@ def test_build_without_publications_still_indexes_citations(built_data):
         assert detail["publication"] is None
         assert detail["record"]["annotation_species"] == ["pombe"]
         assert detail["reviews"] == []
+
+
+def test_empty_abstract_never_absorbs_the_next_section():
+    text = "---\ntitle: T\n---\n# T\n\n## Abstract\n## Full text\nCopyrighted-full-text-token\n\n## Refs\nr\n"
+    assert split_publication(text) == ({"title": "T"}, "")
+
+
+def test_indented_heading_ends_the_abstract():
+    text = "---\r\ntitle: T\r\n---\r\n  ## Abstract\r\nShort.\r\n\r\n  ## Full text\r\nCopyrighted-full-text-token\r\n"
+    assert split_publication(text) == ({"title": "T"}, "Short.")
+
+
+@pytest.mark.parametrize(
+    ("body", "abstract"),
+    [
+        ("   ## Abstract\nShort.\n   # Paper\nCopyrighted\n", "Short."),
+        ("## Abstract\nShort.\n\n    ## code, not a heading\n", "Short.\n\n    ## code, not a heading"),
+        ("## Abstract\nShort.\n# Paper\nCopyrighted\n", "Short."),
+        ("## Abstract\nShort.\n\n### Methods\nStill abstract.\n", "Short.\n\n### Methods\nStill abstract."),
+        ("## Introduction\nNot an abstract.\n", ""),
+    ],
+)
+def test_abstract_section_follows_markdown_headings(body, abstract):
+    assert split_publication(body)[1] == abstract
+
+
+def test_publication_frontmatter_tolerates_crlf_and_non_mappings():
+    crlf = "---\r\ndoi: 10.1/x\r\n---\r\n\r\n## Abstract\r\nShort.\r\n\r\n## Full text\r\nBody\r\n"
+    assert split_publication(crlf) == ({"doi": "10.1/x"}, "Short.")
+    assert split_publication("---\njust a string\n---\n## Abstract\nShort.\n") == ({}, "Short.")
+
+
+def test_reference_title_comes_from_the_first_review_that_gives_one():
+    def review(gene, reference):
+        return {
+            "gene_id": gene,
+            "review_path": f"genes/human/{gene}/{gene}-ai-review.yaml",
+            "review_document": json.dumps({"references": [reference]}),
+        }
+
+    with duckdb.connect() as db:
+        db.execute(
+            "CREATE TABLE knowledge_sources(collection VARCHAR, record_id VARCHAR, path VARCHAR, raw_text VARCHAR)"
+        )
+        db.execute("""CREATE TABLE annotations(id VARCHAR, gene_id VARCHAR, gene_symbol VARCHAR,
+            species VARCHAR, ontology_class_id VARCHAR, term_label VARCHAR, aspect VARCHAR,
+            evidence_code VARCHAR, assigned_by VARCHAR, negation BOOLEAN, "references" VARCHAR[])""")
+        rows = [
+            review("A", {"id": "PMID:1"}),
+            review("B", {"id": "PMID:1", "title": "A real title"}),
+            review("C", {"id": "PMID:1", "title": "A later title"}),
+        ]
+        load_references(db, None, {}, rows, {})
+        assert db.execute('SELECT id, label FROM "references"').fetchall() == [("PMID:1", "A real title")]
+
+
+def test_byte_order_mark_is_ignored_when_parsing_stored_sources():
+    assert parse_document("x-entries.csv", "\ufeffid,gene\nP1,g\n") == [{"id": "P1", "gene": "g"}]
+    assert parse_document("x.yaml", "\ufeffid: a\n") == {"id": "a"}
+
+
+RETRACTION_CHECK = (
+    "pmid\tseverity\tflags\tnotice_pmids\ttitle\n"
+    "PMID:123\tRETRACTED\tRETRACTED;ERRATUM\t40963457\tA kinase that phosphorylates things.\n"
+    "PMID:555\tERRATUM\tERRATUM\t\tUncited erratum.\n"
+)
+
+
+@pytest.fixture(scope="module")
+def flagged_data(built_data, tmp_path_factory):
+    """PMID:123 is retracted (paper) and miscited for GENE1 only (gene-specific)."""
+    data = tmp_path_factory.mktemp("flagged") / "data"
+    shutil.copytree(built_data, data)
+    repository = data / "review_repo"
+    (repository / "projects/RETRACTIONS").mkdir(parents=True)
+    (repository / "projects/RETRACTIONS/retraction-check.tsv").write_text(RETRACTION_CHECK)
+    review_path = repository / "genes/human/GENE1/GENE1-ai-review.yaml"
+    review = json.loads(review_path.read_text())
+    review["references"] = [
+        {
+            "id": "PMID:123",
+            "title": "A kinase that phosphorylates things.",
+            "reference_review": {"correctness": "MISCITED", "review_notes": "About GENE2, not GENE1."},
+        }
+    ]
+    review_path.write_text(json.dumps(review))
+    build(data, repository=repository)
+    return data
+
+
+@pytest.mark.parametrize(
+    ("status", "symbols"),
+    [("RETRACTED", ["GENE1", "GENE1", "GENE2"]), ("MISCITED", ["GENE1", "GENE1"]), ("ERRATUM", [])],
+)
+def test_annotations_carry_paper_and_gene_specific_reference_status(flagged_data, status, symbols):
+    with TestClient(create_app(flagged_data, "duckdb")) as client:
+        found = client.post(
+            "/api/query",
+            json={
+                "collection": "annotations",
+                "filters": [{"id": "status", "field": "reference_status", "values": [status]}],
+                "page": {"size": 50},
+            },
+        ).json()
+        assert sorted(hit["gene_symbol"] for hit in found["hits"]) == symbols
+        assert all(f"PMID:123 {status}" in hit["reference_flags"] for hit in found["hits"])
+
+
+def test_gene_specific_flag_does_not_spread_to_other_genes(flagged_data):
+    with TestClient(create_app(flagged_data, "duckdb")) as client:
+        gene2 = client.get("/api/genes/HGNC:2").json()
+        assert [a["reference_flags"] for a in gene2["annotations"]] == [["PMID:123 RETRACTED"]]
+        assert gene2["reference_statuses"] == {
+            "PMID:123": {"status": "RETRACTED", "notice_ids": ["PMID:40963457"]}
+        }
+        reference = client.get("/api/references/PMID:123").json()["record"]
+        assert reference["retraction_status"] == "RETRACTED"
+        assert reference["retraction_notice_ids"] == ["PMID:40963457"]
+
+
+def test_builds_without_retraction_data_have_no_reference_status(built_data):
+    with TestClient(create_app(built_data, "duckdb")) as client:
+        gene = client.get("/api/genes/HGNC:1").json()
+        assert {tuple(a["reference_status"]) for a in gene["annotations"]} == {()}
+        assert gene["reference_statuses"] == {}

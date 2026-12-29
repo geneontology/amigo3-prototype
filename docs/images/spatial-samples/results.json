@@ -1,0 +1,104 @@
+[
+  {
+    "model": "gomodel:62b4ffe300000241",
+    "title": "Poxvirus-CRMB inhibition of TNF signaling pathway (Human-Poxvirus)",
+    "activities": 6,
+    "edges": 6,
+    "missing_location": 0,
+    "unsupported_location": 0,
+    "unplaced": 0,
+    "diagnostics": [],
+    "ontology_placements": [],
+    "solver_status": "optimal",
+    "violations": [],
+    "screenshot": "62b4ffe300000241.png"
+  },
+  {
+    "model": "gomodel:600ced8500002343",
+    "title": "BMP9 signaling pathway (Human)",
+    "activities": 5,
+    "edges": 5,
+    "missing_location": 0,
+    "unsupported_location": 1,
+    "unplaced": 1,
+    "diagnostics": [
+      {
+        "activity": "gomodel:600ced8500002343/6446bfcb00001798",
+        "location": "GO:0000785",
+        "region": "unplaced",
+        "code": "no_supported_compartment",
+        "candidates": [],
+        "reachable_terms": [
+          "GO:0000785",
+          "GO:0005575",
+          "GO:0005622",
+          "GO:0005694",
+          "GO:0043226",
+          "GO:0043228",
+          "GO:0043229",
+          "GO:0043232",
+          "GO:0110165"
+        ],
+        "ontologySource": {
+          "build_id": "006a4f9abbc24400",
+          "graph": "ontology_edges"
+        },
+        "reason": "No configured compartment ancestor; the source location is retained without a spatial assignment."
+      }
+    ],
+    "ontology_placements": [],
+    "solver_status": "optimal",
+    "violations": [],
+    "screenshot": "600ced8500002343.png"
+  },
+  {
+    "model": "gomodel:6086f4f200000223",
+    "title": "canonical Wnt signaling pathway via wg-fz2 (D.mel)",
+    "activities": 11,
+    "edges": 12,
+    "missing_location": 5,
+    "unsupported_location": 0,
+    "unplaced": 5,
+    "diagnostics": [
+      {
+        "activity": "gomodel:6086f4f200000223/60897d8500000138",
+        "location": null,
+        "region": "unplaced",
+        "code": "missing_location",
+        "reason": "Location not recorded."
+      },
+      {
+        "activity": "gomodel:6086f4f200000223/60ad85f700001768",
+        "location": null,
+        "region": "unplaced",
+        "code": "missing_location",
+        "reason": "Location not recorded."
+      },
+      {
+        "activity": "gomodel:6086f4f200000223/60ad85f700001752",
+        "location": null,
+        "region": "unplaced",
+        "code": "missing_location",
+        "reason": "Location not recorded."
+      },
+      {
+        "activity": "gomodel:6086f4f200000223/60ad85f700001717",
+        "location": null,
+        "region": "unplaced",
+        "code": "missing_location",
+        "reason": "Location not recorded."
+      },
+      {
+        "activity": "gomodel:6086f4f200000223/60897d8500001340",
+        "location": null,
+        "region": "unplaced",
+        "code": "missing_location",
+        "reason": "Location not recorded."
+      }
+    ],
+    "ontology_placements": [],
+    "solver_status": "optimal",
+    "violations": [],
+    "screenshot": "6086f4f200000223.png"
+  }
+]

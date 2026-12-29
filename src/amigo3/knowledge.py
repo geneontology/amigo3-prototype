@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import io
 from collections import defaultdict
 from pathlib import Path
@@ -11,6 +10,9 @@ from pathlib import Path
 import pyarrow as pa
 import yaml
 
+from amigo3.boolean import dynamics_metadata
+from amigo3.fba import fba_metadata
+from amigo3.loading import gene_aliases, load_table, read_verified
 from amigo3.metrics import gocam_metrics, module_metrics
 from amigo3.parse import identifier_variants, normalize_id
 
@@ -25,6 +27,7 @@ LISTS = (
     "model_ids",
     "module_ids",
     "taxon_ids",
+    "expected_attractor_kinds",
 )
 INTEGERS = (
     "member_count",
@@ -43,13 +46,38 @@ INTEGERS = (
     "max_depth",
     "annoton_count",
     "connection_count",
+    "boolean_variable_count",
+    "boolean_input_count",
+    "boolean_scenario_count",
+    "fba_reaction_count",
+    "fba_gene_level_count",
+    "fba_scenario_count",
+    "fba_scenarios_passing",
+    # Loaded-species leaves in the PANTHER tree (amigo3.panther); 0 without a tree.
+    "tree_leaf_count",
 )
-STRINGS = ("id", "label", "description", "status", "kind", "scope", "functional_coherence", "search_text")
+STRINGS = (
+    "id",
+    "label",
+    "description",
+    "status",
+    "kind",
+    "scope",
+    "functional_coherence",
+    "search_text",
+    "dynamics_status",
+    "fba_status",
+)
 SCHEMA = pa.schema(
     [(k, pa.string()) for k in STRINGS]
     + [(k, pa.list_(pa.string())) for k in LISTS]
     + [(k, pa.int64()) for k in INTEGERS]
-    + [("has_review", pa.bool_())]
+    + [
+        ("has_review", pa.bool_()),
+        ("has_boolean_scenarios", pa.bool_()),
+        ("has_fba_model", pa.bool_()),
+        ("has_tree", pa.bool_()),
+    ]
 )
 PATTERNS = (
     "modules/*.yaml",
@@ -67,6 +95,8 @@ def input_paths(root: Path | None) -> list[Path]:
 
 
 def parse_document(path: str, text: str):
+    # Stored sources stay byte-exact, so a leading byte-order mark is dropped only for parsing.
+    text = text.removeprefix("\ufeff")
     if path.endswith((".csv", ".tsv")):
         return list(csv.DictReader(io.StringIO(text), delimiter="\t" if path.endswith(".tsv") else ","))
     return yaml.load(text, Loader=yaml.CSafeLoader)
@@ -119,6 +149,9 @@ def new_record(identifier, label, kind):
         **{k: [] for k in LISTS},
         **dict.fromkeys(INTEGERS, 0),
         "has_review": False,
+        "has_boolean_scenarios": False,
+        "has_fba_model": False,
+        "has_tree": False,
         "id": identifier,
         "label": label or identifier,
         "kind": kind,
@@ -133,11 +166,7 @@ def load_knowledge(db, root: Path | None, expected: dict[str, str]) -> dict:
     groups = defaultdict(dict)
     source_batch = []
     for path in input_paths(root):
-        raw = path.read_bytes()
-        relative = str(path.relative_to(root))
-        checksum = hashlib.sha256(raw).hexdigest()
-        if expected.get(relative) != checksum:
-            raise ValueError(f"Repository source changed during build: {relative}")
+        relative, raw, checksum = read_verified(path, root, expected, "Repository source")
         text = raw.decode("utf-8-sig")
         document = parse_document(relative, text)
         if relative.startswith("modules/"):
@@ -156,11 +185,8 @@ def load_knowledge(db, root: Path | None, expected: dict[str, str]) -> dict:
     if source_batch:
         db.executemany("INSERT INTO knowledge_sources VALUES (?, ?, ?, ?, ?, ?)", source_batch)
     # Explicit aliases from the integration catalog. Multiple candidates stay multiple.
-    aliases, symbols = defaultdict(set), {}
-    for identifier, symbol, ids in db.execute("SELECT id, symbol, identifiers FROM genes").fetchall():
-        symbols[identifier] = symbol
-        for alias in ids:
-            aliases[normalize_id(alias)].add(identifier)
+    aliases = gene_aliases(db)
+    symbols = dict(db.execute("SELECT id, symbol FROM genes").fetchall())
     records = {c: [] for c in COLLECTIONS}
     for (collection, identifier), documents in sorted(groups.items()):
         review = documents.get("review") or {}
@@ -178,8 +204,6 @@ def load_knowledge(db, root: Path | None, expected: dict[str, str]) -> dict:
                 **gocam_metrics(model),
             )
             refs = grounding(model)
-            # Molecule roles remain separate from enabled_by in the source document.
-            refs.update(grounding(model.get("molecules", [])))
             extra_search = [o.get("label", "") for o in model.get("objects") or []]
         elif collection == "modules":
             document = documents["module"]
@@ -189,12 +213,17 @@ def load_knowledge(db, root: Path | None, expected: dict[str, str]) -> dict:
                 document.get("title") or module.get("label"),
                 module.get("module_type") or "MODULE",
             )
+            try:
+                dynamics = {**dynamics_metadata(document), **fba_metadata(document)}
+            except ValueError as error:
+                raise ValueError(f"Module {identifier} cannot be read: {error}") from error
             record.update(
                 description=document.get("description") or "",
                 status=document.get("status") or "",
                 scope=document.get("scope") or "",
                 node_count=sum("module_type" in node for node in walk(module)),
                 **module_metrics(module),
+                **dynamics,
             )
             refs = grounding(module)
             for node in walk(module):
@@ -233,6 +262,9 @@ def load_knowledge(db, root: Path | None, expected: dict[str, str]) -> dict:
             for assertion in documents.get("paint") or []:
                 if assertion.get("go_id"):
                     refs.add(assertion["go_id"])
+                # Ancestral node IDs, bare and prefixed, so a pasted PTN finds its family.
+                if node := (assertion.get("node") or "").strip():
+                    extra_search.extend({node, node if node.startswith("PANTHER:") else "PANTHER:" + node})
             extra_search.extend(
                 str(node.get("label") or node.get("preferred_name") or "") for node in walk(review)
             )
@@ -271,9 +303,7 @@ def load_knowledge(db, root: Path | None, expected: dict[str, str]) -> dict:
         records[collection].append(record)
     for collection, rows in records.items():
         table = pa.Table.from_pylist(rows, schema=SCHEMA)
-        db.register("knowledge_batch", table)
-        db.execute(f'CREATE TABLE "{collection}" AS SELECT * FROM knowledge_batch')
-        db.unregister("knowledge_batch")
+        load_table(db, collection, table)
     return {
         "sources": sum(len(d) for d in groups.values()),
         "counts": {c: len(rows) for c, rows in records.items()},

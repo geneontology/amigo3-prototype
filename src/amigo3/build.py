@@ -6,8 +6,10 @@ import hashlib
 import json
 import os
 import shutil
+import time
 from collections import defaultdict
 from datetime import datetime, timezone
+from importlib.metadata import version
 from pathlib import Path
 
 import duckdb
@@ -16,9 +18,12 @@ import yaml
 
 from amigo3.annotation_reviews import index_reviews
 from amigo3.cell_types import load_cell_types
+from amigo3.go_rules import check_annotations
 from amigo3.hierarchies import index_hierarchies, load_species
 from amigo3.knowledge import input_paths, load_knowledge
+from amigo3.neighborhoods import load_neighborhoods
 from amigo3.ontology import load_ontology
+from amigo3.panther import annotate_families, load_panther
 from amigo3.parse import (
     eco_mapping,
     gaf_rows,
@@ -29,19 +34,29 @@ from amigo3.parse import (
     review_subject_id,
     source_header,
 )
+from amigo3.patterns import load_term_patterns, pattern_hierarchy
 from amigo3.predictions import input_sets, load_sets
 from amigo3.predictions import signature as external_signature
 from amigo3.product_types import index_product_types
 from amigo3.projects import input_paths as project_inputs
 from amigo3.projects import load_projects
 from amigo3.reactions import load_reactions
+from amigo3.references import (
+    flag_annotation_references,
+    load_references,
+    read_retractions,
+    retraction_inputs,
+)
 from amigo3.references import input_paths as reference_inputs
-from amigo3.references import load_references
 from amigo3.reports import load_reports, report_inputs
 from amigo3.rules import input_paths as rule_inputs
 from amigo3.rules import load_rules
-from amigo3.sources import digest, write_json
+from amigo3.sources import digest, source_entries, stale_sources, write_json
 from amigo3.structures import RENDERER, load_structures
+from amigo3.taxon_proposals import input_paths as taxon_proposal_inputs
+from amigo3.taxon_proposals import load_taxon_proposals
+from amigo3.term_counts import index_term_counts
+from amigo3.uniprot_status import retired_rows
 
 LIST_FIELDS = {
     "synonyms",
@@ -58,9 +73,52 @@ LIST_FIELDS = {
     "isa_partof_closure",
     "review_actions",
     "gene_ids",
+    "replaced_by",
 }
 BOOL_FIELDS = {"negation", "obsolete", "has_review"}
 INT_FIELDS = {"source_line"}
+# Package files whose bytes change what a build contains; they are part of its identity.
+CODE_INPUTS = (
+    "build.py",
+    "db.py",
+    "errors.py",
+    "parse.py",
+    "annotation_methods.yaml",
+    "product_types.py",
+    "ontology.py",
+    "hierarchies.py",
+    "sources.py",
+    "loading.py",
+    "knowledge.py",
+    "metrics.py",
+    "gocam_graph.py",
+    "boolean.py",
+    "fba.py",
+    "satisfiability.py",
+    "reports.py",
+    "projects.py",
+    "rules.py",
+    "taxon_proposals.py",
+    "reactions.py",
+    "references.py",
+    "structures.py",
+    "cell_types.py",
+    "patterns.py",
+    "currency.py",
+    "annotation_reviews.py",
+    "gene.py",
+    "go_rules.py",
+    "go_rules.yaml",
+    "go_rules_upstream.yaml",
+    "predictions.py",
+    "panther.py",
+    "uniprot_status.py",
+    "term_counts.py",
+    "neighborhoods.py",
+    "gene_network.py",
+    "megamodels.py",
+    "query.py",
+)
 
 
 def load_rows(db, name: str, rows, columns: list[str] | None = None) -> int:
@@ -108,9 +166,17 @@ def load_rows(db, name: str, rows, columns: list[str] | None = None) -> int:
 
 
 def integrate_entities(
-    entities: list[dict], human_genes: list[dict], issues: list[dict], active_subjects: set[str] | None = None
+    entities: list[dict],
+    human_genes: list[dict],
+    issues: list[dict],
+    active_subjects: set[str] | None = None,
+    gene_prefixes: tuple[str, ...] = (),
 ):
-    """Use explicit provider mappings; never join entities on gene symbols."""
+    """Use explicit provider mappings; never join entities on gene symbols.
+
+    Provider gene records (IDs starting with a species' ``gene_id_prefix``) are
+    kept without annotations and are their own primary identity.
+    """
     genes = {g["id"]: dict(g) for g in human_genes}
     uniprot_to_hgnc = defaultdict(set)
     for gene in human_genes:
@@ -122,7 +188,7 @@ def integrate_entities(
         if active_subjects is not None and not (
             entity["id"] in active_subjects
             or entity["canonical_id"] in active_subjects
-            or entity["id"].startswith(("PomBase:", "WB:WBGene"))
+            or entity["id"].startswith(gene_prefixes)
             or any(normalize_id(x).startswith("HGNC:") for x in entity["xrefs"] + entity["encoded_by"])
         ):
             continue
@@ -150,7 +216,7 @@ def integrate_entities(
             )
         else:
             gene_id = entity["canonical_id"]
-            status = "provider_primary" if gene_id.startswith(("PomBase:", "WB:WBGene")) else "unresolved"
+            status = "provider_primary" if gene_id.startswith(gene_prefixes) else "unresolved"
         if gene_id not in genes:
             genes[gene_id] = {
                 "id": gene_id,
@@ -219,7 +285,7 @@ def read_reviews(root: Path | None, genes: list[dict]) -> list[dict]:
                         "review_description": document.get("description") or "",
                         "review_actions": sorted(
                             {
-                                a.get("review", {}).get("action", "PENDING")
+                                (a.get("review") or {}).get("action") or "PENDING"
                                 for a in document.get("existing_annotations") or []
                             }
                         ),
@@ -231,44 +297,93 @@ def read_reviews(root: Path | None, genes: list[dict]) -> list[dict]:
     return result
 
 
+def subject_coverage(db) -> dict[str, dict[str, int]]:
+    """Per species: annotated subjects, those absent from every GPI, and those UniProt retired."""
+    rows = db.execute("""SELECT species, count(DISTINCT db_object_id),
+        count(DISTINCT db_object_id) FILTER (WHERE mapping_status='gaf_only'),
+        count(*) FILTER (WHERE mapping_status='gaf_only'),
+        count(DISTINCT db_object_id) FILTER (WHERE db_object_id IN (SELECT id FROM retired_subjects)),
+        count(*) FILTER (WHERE db_object_id IN (SELECT id FROM retired_subjects)),
+        count(DISTINCT db_object_id) FILTER (WHERE mapping_status='gaf_only'
+          AND db_object_id IN (SELECT id FROM retired_subjects))
+      FROM annotation_subjects GROUP BY species ORDER BY species""").fetchall()
+    keys = (
+        "subjects",
+        "gaf_only_subjects",
+        "gaf_only_annotations",
+        "retired_subjects",
+        "retired_annotations",
+        "retired_gaf_only_subjects",
+    )
+    return {species: dict(zip(keys, values, strict=True)) for species, *values in rows}
+
+
+class Stages:
+    """Wall-clock seconds per build stage; starting a stage prints it and ends the previous one.
+
+    >>> stages = Stages()
+    >>> stages.start("Parsing")
+    Parsing
+    >>> stages.start("Loading")
+    Loading
+    >>> stages.stop()
+    >>> list(stages.timings)
+    ['Parsing', 'Loading']
+    """
+
+    def __init__(self):
+        self.timings: dict[str, float] = {}
+        self.current: str | None = None
+        self.began = 0.0
+
+    def start(self, name: str) -> None:
+        self.stop()
+        print(name, flush=True)
+        self.current, self.began = name, time.monotonic()
+
+    def stop(self) -> None:
+        if self.current:
+            self.timings[self.current] = round(time.monotonic() - self.began, 1)
+            self.current = None
+
+
 def build(
-    data: Path, reviews: Path | None = None, repository: Path | None = None, external_sets: Path | None = None
+    data: Path,
+    reviews: Path | None = None,
+    repository: Path | None = None,
+    external_sets: Path | None = None,
+    config: Path | None = None,
 ) -> dict:
+    """Integrate fetched sources; with ``config``, refuse to build from a manifest that predates it."""
+    if config is not None:
+        stale = stale_sources(
+            source_entries(yaml.safe_load(config.read_text())),
+            json.loads((data / "sources.json").read_text()),
+        )
+        if stale:
+            raise ValueError(
+                f"{config} changed since the last fetch ({', '.join(stale)}); run `amigo3 fetch`"
+            )
     external = input_sets(external_sets)
     if repository is not None:
         repository = repository.resolve()
         if not repository.is_dir():
             raise ValueError(f"Repository directory does not exist: {repository}")
         reviews = reviews or repository / "genes"
+    stages = Stages()
+    stages.start("Verifying sources and hashing build inputs")
     manifest = json.loads((data / "sources.json").read_text())
     for source in manifest.values():
         if digest(data / source["path"]) != source["sha256"]:
             raise ValueError(f"Source checksum mismatch: {source['id']}; fetch again")
     # Include code and optional review bytes in the build identity.
     code = hashlib.sha256()
-    for path in sorted(
-        Path(__file__).parent / name
-        for name in (
-            "build.py",
-            "parse.py",
-            "product_types.py",
-            "ontology.py",
-            "hierarchies.py",
-            "sources.py",
-            "knowledge.py",
-            "reports.py",
-            "projects.py",
-            "rules.py",
-            "reactions.py",
-            "references.py",
-            "structures.py",
-            "cell_types.py",
-            "annotation_reviews.py",
-            "gene.py",
-            "predictions.py",
-        )
-    ):
+    for path in sorted(Path(__file__).parent / name for name in CODE_INPUTS):
         code.update(path.name.encode() + path.read_bytes())
+    # The pattern classes in the biological schema decide how definitions are classified.
+    from amigo3.patterns import schema_path
+
+    code.update(b"biology.yaml" + schema_path().read_bytes())
     signature = {
         "sources": {
             k: {
@@ -278,6 +393,7 @@ def build(
             for k, v in manifest.items()
         },
         "code": code.hexdigest(),
+        "gocam_version": version("gocam"),
         "chemical_renderer": RENDERER,
         "external_sets": external_signature(external),
     }
@@ -289,9 +405,15 @@ def build(
     signature["reports"] = {str(p.relative_to(repository)): digest(p) for p in report_inputs(repository)}
     signature["rules"] = {str(p.relative_to(repository)): digest(p) for p in rule_inputs(repository)}
     signature["projects"] = {str(p.relative_to(repository)): digest(p) for p in project_inputs(repository)}
+    signature["taxon_proposals"] = {
+        str(p.relative_to(repository)): digest(p) for p in taxon_proposal_inputs(repository)
+    }
     # Tens of thousands of cached publications: one aggregate digest keeps the manifest small.
     publications = {str(p.relative_to(repository)): digest(p) for p in reference_inputs(repository)}
     signature["publications"] = hashlib.sha256(json.dumps(publications, sort_keys=True).encode()).hexdigest()
+    signature["retractions"] = {
+        str(p.relative_to(repository)): digest(p) for p in retraction_inputs(repository)
+    }
     build_id = hashlib.sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()[:16]
     destination = data / "builds" / build_id
     if (destination / "manifest.json").exists():
@@ -307,7 +429,7 @@ def build(
     db.execute("SET memory_limit='3GB'")
     issues = []
     try:
-        print("Parsing ontology and GPI catalogs", flush=True)
+        stages.start("Parsing ontology and GPI catalogs")
         terms, edges, ontology_version = load_ontology(data / manifest["go"]["path"])
         entities = [
             row
@@ -320,7 +442,7 @@ def build(
         load_rows(db, "terms", terms)
         load_rows(db, "ontology_edges", edges)
         eco = eco_mapping(data / manifest["eco_mapping"]["path"])
-        print("Loading source annotation records", flush=True)
+        stages.start("Loading source annotation records")
         count = load_rows(
             db,
             "source_annotations",
@@ -337,15 +459,24 @@ def build(
                 "SELECT db_object_id FROM source_annotations UNION SELECT canonical_subject_id FROM source_annotations"
             ).fetchall()
         }
-        genes, mapping, identifiers = integrate_entities(entities, human, issues, active_subjects)
+        gene_prefixes = tuple(
+            s["gene_id_prefix"]
+            for s in manifest["taxonomy"]["loaded_species"].values()
+            if "gene_id_prefix" in s
+        )
+        genes, mapping, identifiers = integrate_entities(
+            entities, human, issues, active_subjects, gene_prefixes
+        )
         load_rows(db, "gene_catalog", genes)
         load_rows(db, "subject_gene", mapping)
         load_rows(db, "identifier_links", identifiers)
-        print(f"Integrating {count:,} annotation records", flush=True)
-        # GAF-only subjects stay visible, without a guessed identifier mapping.
+        stages.start("Integrating annotation records")
+        print(f"  {count:,} records", flush=True)
+        # GAF-only subjects (absent from every GPI) stay visible, without a guessed
+        # identifier mapping: their record is built from the GAF rows below.
         db.execute("""CREATE TABLE annotation_subjects AS
           SELECT a.*, coalesce(s.gene_id, c.gene_id, a.canonical_subject_id) AS gene_id,
-            coalesce(s.mapping_status, c.mapping_status, 'unresolved') AS mapping_status
+            coalesce(s.mapping_status, c.mapping_status, 'gaf_only') AS mapping_status
           FROM source_annotations a
           LEFT JOIN subject_gene s ON a.db_object_id=s.subject_id
           LEFT JOIN subject_gene c ON a.canonical_subject_id=c.subject_id""")
@@ -353,7 +484,26 @@ def build(
           SELECT gene_id AS id, min(symbol), min(name), list_distinct(flatten(list(synonyms))),
             list_distinct(flatten(list([db_object_id, canonical_subject_id]))), min(taxon_id), min(species)
           FROM annotation_subjects WHERE gene_id NOT IN (SELECT id FROM gene_catalog) GROUP BY gene_id""")
-        print("Attaching repository gene reviews", flush=True)
+        # Older fetches predate the UniProt status check: nothing is marked retired.
+        status = manifest.get("uniprot_status")
+        db.execute("""CREATE TABLE retired_subjects
+          (id VARCHAR, retired_reason VARCHAR, retired_detail VARCHAR, replaced_by VARCHAR[])""")
+        retired = retired_rows(data / status["path"]) if status else []
+        if retired:
+            db.register("retired", pa.Table.from_pylist(retired))
+            db.execute("INSERT INTO retired_subjects SELECT * FROM retired")
+            db.unregister("retired")
+        subject_report = subject_coverage(db)
+        for species, counts in subject_report.items():
+            if counts["gaf_only_subjects"] or counts["retired_subjects"]:
+                print(
+                    f"  {species}: {counts['gaf_only_subjects']:,} GAF-only subjects "
+                    f"({counts['gaf_only_annotations']:,} annotations); "
+                    f"{counts['retired_subjects']:,} retired in UniProt "
+                    f"({counts['retired_annotations']:,} annotations)",
+                    flush=True,
+                )
+        stages.start("Attaching repository gene reviews")
         gene_table = db.execute("SELECT * FROM gene_catalog").to_arrow_table()
         review_rows = read_reviews(reviews, gene_table.to_pylist())
         if review_rows:
@@ -366,6 +516,7 @@ def build(
         else:
             db.execute("""CREATE TABLE gene_reviews(gene_id VARCHAR, review_description VARCHAR,
                         review_actions VARCHAR[], review_path VARCHAR)""")
+        stages.start("Finding redundant annotations and assembling the annotation table")
         db.execute("""CREATE TEMP TABLE subsumed_gene_terms AS
           SELECT DISTINCT
             a.gene_id,
@@ -406,12 +557,18 @@ def build(
             AND coalesce(a.relation, '') = sgt.relation
             AND coalesce(a.annotation_extensions, '') = sgt.annotation_extensions
             AND a.ontology_class_id = sgt.ontology_class_id""")
-        print("Indexing annotation review assessments", flush=True)
+        stages.start("Indexing annotation review assessments")
         index_reviews(db, review_rows)
+        stages.start("Flagging retracted and reviewer-flagged references")
+        retractions = read_retractions(repository, signature["retractions"])
+        reference_status_counts = flag_annotation_references(db, retractions, review_rows)
+        stages.start("Checking annotations against GO rules")
+        rule_hierarchy, go_rules_report = check_annotations(db, data, manifest)
         index_product_types(db)
-        db.execute("""CREATE TABLE genes AS SELECT g.*,
-          CASE WHEN starts_with(g.id, 'HGNC:') OR starts_with(g.id, 'PomBase:')
-                    OR starts_with(g.id, 'WB:WBGene') THEN 'gene'
+        stages.start("Assembling the gene table")
+        db.execute(
+            """CREATE TABLE genes AS SELECT g.*,
+          CASE WHEN len(list_filter(?::VARCHAR[], prefix -> starts_with(g.id, prefix))) > 0 THEN 'gene'
                WHEN starts_with(g.id, 'ComplexPortal:') THEN 'complex' ELSE 'gene_product' END AS record_kind,
           coalesce(p.gene_product_types, ['Unspecified']) AS gene_product_types,
           coalesce(p.gene_product_type_ids, []::VARCHAR[]) AS gene_product_type_ids,
@@ -422,6 +579,8 @@ def build(
           coalesce(s.isa_partof_closure, []::VARCHAR[]) AS isa_partof_closure,
           r.gene_id IS NOT NULL AS has_review, coalesce(r.review_description, '') AS review_description,
           coalesce(r.review_actions, []::VARCHAR[]) AS review_actions, coalesce(r.review_path, '') AS review_path,
+          u.id IS NOT NULL AS retired, coalesce(u.retired_reason, '') AS retired_reason,
+          coalesce(u.retired_detail, '') AS retired_detail, coalesce(u.replaced_by, []::VARCHAR[]) AS replaced_by,
           concat_ws(' ', g.id, g.symbol, g.name, array_to_string(g.identifiers, ' '),
             array_to_string(g.synonyms, ' '), r.review_description) AS search_text
           FROM gene_catalog g LEFT JOIN (
@@ -432,29 +591,50 @@ def build(
               list_sort(list_distinct(flatten(list(isa_partof_closure) FILTER (WHERE NOT negation)))) AS isa_partof_closure
             FROM annotations GROUP BY gene_id
           ) s ON g.id=s.gene_id LEFT JOIN gene_reviews r ON g.id=r.gene_id
-          LEFT JOIN gene_product_types p ON g.id=p.gene_id""")
+          LEFT JOIN gene_product_types p ON g.id=p.gene_id
+          LEFT JOIN retired_subjects u ON g.id=u.id""",
+            [list(gene_prefixes)],
+        )
         db.execute("""ALTER TABLE terms ADD COLUMN search_text VARCHAR""")
         load_species(db, data / manifest["taxonomy"]["path"], manifest["taxonomy"]["loaded_species"])
         hierarchies = index_hierarchies(db, terms)
+        hierarchies["annotations"].append(rule_hierarchy)
         db.execute("""UPDATE terms SET search_text=concat_ws(' ', id, label, definition,
                      array_to_string(synonyms, ' '), array_to_string(alt_ids, ' '))""")
-        print("Integrating GO-CAM, module and family snapshots", flush=True)
+        stages.start("Integrating GO-CAM, module and family snapshots")
         knowledge_report = load_knowledge(db, repository, signature["repository"])
-        print("Integrating research reports and artifacts", flush=True)
+        stages.start("Finding GO-CAM network neighborhoods")
+        neighborhoods_report = load_neighborhoods(db)
+        stages.start("Integrating PANTHER families, trees and ortholog calls")
+        panther_report = load_panther(db, data, manifest)
+        annotate_families(db, panther_report)
+        stages.start("Integrating research reports and artifacts")
         reports_report = load_reports(db, repository, signature["reports"], work)
-        print("Integrating rules and mappings", flush=True)
+        stages.start("Integrating rules, mappings and taxon proposals")
         rules_report = load_rules(db, repository, signature["rules"])
-        print("Integrating GO-owned reactions and chemicals", flush=True)
+        taxon_proposals_report = load_taxon_proposals(db, repository, signature["taxon_proposals"])
+        stages.start("Integrating Rhea reactions, GO associations and chemicals")
         reactions_report = load_reactions(db, data, manifest)
-        print("Rendering chemical structures and loading cell differentiation", flush=True)
+        stages.start("Rendering chemical structures and loading cell differentiation")
         structures_report = load_structures(db, data, manifest, work)
-        cells_report = load_cell_types(db, data, manifest)
-        print("Integrating projects", flush=True)
+        go_plus = [s for s in manifest.values() if s["kind"] == "go_plus_json"]
+        # Parsed once: differentiation and term patterns both read GO-plus.
+        go_plus_graphs = json.loads((data / go_plus[0]["path"]).read_text())["graphs"] if go_plus else []
+        cells_report = load_cell_types(db, data, manifest, go_plus_graphs)
+        stages.start("Classifying GO term patterns")
+        patterns_report = load_term_patterns(db, data, manifest, go_plus_graphs)
+        for collection in ("terms", "term_patterns"):
+            hierarchies.setdefault(collection, []).append(pattern_hierarchy())
+        del go_plus_graphs
+        stages.start("Integrating projects")
         projects_report = load_projects(db, repository, signature["projects"], work)
-        print("Indexing references", flush=True)
-        references_report = load_references(db, repository, publications, review_rows)
-        print("Comparing preloaded external annotations", flush=True)
+        stages.start("Indexing references")
+        references_report = load_references(db, repository, publications, review_rows, retractions)
+        stages.start("Comparing preloaded external annotations")
         predictions_report = load_sets(db, external, work, manifest, terms, ontology_version)
+        stages.start("Counting annotations per term")
+        index_term_counts(db)
+        stages.start("Exporting Parquet and validating")
         counts = {}
         for collection in (
             "genes",
@@ -466,11 +646,13 @@ def build(
             "reports",
             "projects",
             "rules",
+            "go_rules",
             "reactions",
             "chemicals",
             "reaction_participants",
             "cell_types",
             "differentiations",
+            "term_patterns",
             "references",
         ):
             counts[collection] = db.execute(f'SELECT count(*) FROM "{collection}"').fetchone()[0]
@@ -479,15 +661,21 @@ def build(
                            (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 10000)""")
         report = {
             "knowledge": knowledge_report,
+            "network_neighborhoods": neighborhoods_report,
+            "panther": panther_report,
             "external_predictions": predictions_report,
             "research_reports": reports_report,
             "projects": projects_report,
-            "references": references_report,
+            "references": {**references_report, "annotation_reference_status": reference_status_counts},
             "rules": rules_report,
+            "taxon_proposals": taxon_proposals_report,
+            "go_rules": go_rules_report,
             "reactions": reactions_report,
             "chemical_structures": structures_report,
             "cell_differentiation": cells_report,
+            "term_patterns": patterns_report,
             "source_issues": issues,
+            "subject_coverage": subject_report,
             "mapping_status": dict(
                 db.execute("SELECT mapping_status, count(*) FROM annotation_subjects GROUP BY 1").fetchall()
             ),
@@ -496,7 +684,7 @@ def build(
             ).fetchall(),
             "reviewed_genes": db.execute("SELECT count(*) FROM genes WHERE has_review").fetchone()[0],
             "gaf_records": count,
-            "catalog_policy": "All HGNC genes, PomBase and WormBase primary objects, mapped GPI objects, and annotated subjects; other GPI objects retained in entities.",
+            "catalog_policy": "All provider gene records (each species' gene_id_prefix), mapped GPI objects, and annotated subjects; other GPI objects retained in entities.",
             "gene_record_kinds": dict(
                 db.execute("SELECT record_kind, count(*) FROM genes GROUP BY 1").fetchall()
             ),
@@ -525,6 +713,8 @@ def build(
             "review_policy": "Snapshot review context; upstream annotations are unchanged.",
             "files": {f"{c}.parquet": digest(work / f"{c}.parquet") for c in counts},
         }
+        stages.stop()
+        result["timings"] = stages.timings
         result["external_predictions"] = predictions_report
         for name in ("external_sets.parquet", "external_claims.parquet"):
             result["files"][name] = digest(work / name)
@@ -540,7 +730,13 @@ def build(
     write_json(data / "current.json", {"build_id": build_id})
     print(
         json.dumps(
-            {"build_id": build_id, "counts": counts, "report": str(destination / "report.json")}, indent=2
+            {
+                "build_id": build_id,
+                "counts": counts,
+                "timings": stages.timings,
+                "report": str(destination / "report.json"),
+            },
+            indent=2,
         )
     )
     return result

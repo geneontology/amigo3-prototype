@@ -127,7 +127,7 @@ def test_hierarchy_counts_and_combined_filters(multispecies_data, backend):
     else:
         engine = DuckBackend(catalog)
     config = catalog.collections["annotations"]
-    assert set(config["hierarchies"]) == {"taxon_groups", "go_slim"}
+    assert set(config["hierarchies"]) == {"taxon_groups", "go_slim", "rule_violation_groups"}
     assert "species" not in config["facet_groups"][0]["fields"]
     assert set(catalog.collections["genes"]["hierarchies"]) == {"taxon_groups", "gene_product_type_groups"}
     facets = {field: Facet(field=field, limit=1000) for field in config["hierarchies"]}

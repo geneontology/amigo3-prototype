@@ -45,6 +45,17 @@ for line in sys.stdin:
         assert params["cwd"] == os.getcwd()
         assert len(params["mcpServers"]) == 1
         assert params["mcpServers"][0]["name"] == "amigo3-duckdb"
+        assert "--state" in params["mcpServers"][0]["args"]
+        # The bridge's agent options, never the browser's: AmiGO tools pre-approved, no shell.
+        assert params["_meta"] == {
+            "claudeCode": {
+                "options": {
+                    "tools": ["Write"],
+                    "allowedTools": ["mcp__amigo3-duckdb"],
+                    "env": {"ENABLE_TOOL_SEARCH": "false"},
+                }
+            }
+        }
         send(id=message["id"], result={"sessionId": "test-session"})
     elif method == "authenticate":
         authenticated = True

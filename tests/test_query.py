@@ -1,5 +1,9 @@
+import json
 import os
+import re
+from types import SimpleNamespace
 
+import duckdb
 import pytest
 from fastapi.testclient import TestClient
 
@@ -210,3 +214,123 @@ def test_real_solr_parquet_roundtrip_and_facet_parity(built_data):
     first = solr.query(query)
     query.page.cursor = first["next_cursor"]
     assert solr.query(query)["hits"][0]["id"] != first["hits"][0]["id"]
+    # The last record ends paging on both engines, with no empty page after it.
+    for engine in (solr, duck):
+        query, served = Query(collection="annotations", page=Page(size=2)), []
+        while True:
+            result = engine.query(query)
+            assert result["hits"]
+            served += [hit["id"] for hit in result["hits"]]
+            if not result["next_cursor"]:
+                break
+            query.page.cursor = result["next_cursor"]
+        assert len(served) == len(set(served)) == result["total"] == 4
+    # A cursor from the other engine is refused, not sent to Solr.
+    query = Query(collection="annotations", page=Page(size=1))
+    query.page.cursor = duck.query(query)["next_cursor"]
+    with pytest.raises(ValueError, match="Invalid Solr cursor"):
+        solr.query(query)
+
+
+@pytest.mark.skipif(not os.getenv("AMIGO3_TEST_SOLR"), reason="Set AMIGO3_TEST_SOLR to a local Solr URL")
+@pytest.mark.parametrize(
+    "collection, search, expected",
+    [
+        # The analyzer splits an identifier at its colon; its parts must stay together.
+        ("terms", "GO:0016301", ["GO:0016301"]),
+        ("genes", "HGNC:2", ["HGNC:2"]),
+        ("terms", "GO:0000000", []),
+        # Typed operators are words, and no term's text contains them.
+        ("terms", "kinase OR molecular", []),
+        ("terms", "kinase AND activity", []),
+        ("terms", "protein kinase", ["GO:0004672"]),
+    ],
+)
+def test_real_solr_search_keeps_identifiers_whole(built_data, collection, search, expected):
+    catalog = Catalog(built_data)
+    url = os.environ["AMIGO3_TEST_SOLR"]
+    publish(catalog, url, batch_size=2)
+    query = Query(collection=collection, search=search, sort="id")
+    for engine in (SolrBackend(catalog, url), DuckBackend(catalog)):
+        result = engine.query(query)
+        assert [hit["id"] for hit in result["hits"]] == expected and result["total"] == len(expected)
+
+
+def test_not_in_keeps_records_without_a_value(built_data):
+    """Solr's (*:* AND -clause) keeps missing values; the local backend must agree."""
+    backend = DuckBackend(Catalog(built_data))
+
+    def ids(filters):
+        query = Query(collection="go_rules", filters=filters, page={"size": 100})
+        return {hit["id"] for hit in backend.query(query)["hits"]}
+
+    unchecked = {h["id"] for h in backend.query(Query(collection="go_rules", page={"size": 100}))["hits"]}
+    unchecked -= ids([{"id": "checked", "field": "is_checked", "values": [True]}])
+    assert unchecked
+    # Unchecked rules have no violation count at all.
+    assert unchecked <= ids([{"id": "v", "field": "violation_count", "op": "not_in", "values": [0]}])
+    assert not unchecked & ids([{"id": "v", "field": "violation_count", "values": [0]}])
+
+    # The same holds for a NULL scalar or list column, which no published collection has today.
+    fields = {"s": {"type": "string", "multivalued": False}, "xs": {"type": "string", "multivalued": True}}
+    stub = DuckBackend(SimpleNamespace(collections={"t": {"fields": fields}}))
+    with duckdb.connect() as db:
+        db.execute("CREATE TABLE t(id VARCHAR, s VARCHAR, xs VARCHAR[], search_text VARCHAR)")
+        db.execute(
+            "INSERT INTO t VALUES ('null', NULL, NULL, ''), ('x', 'x', ['x'], ''), ('y', 'y', ['y'], '')"
+        )
+        for field in fields:
+            query = SimpleNamespace(
+                collection="t",
+                search="",
+                filters=[SimpleNamespace(id="f", field=field, op="not_in", values=["x"])],
+            )
+            where, values = stub._where(query)
+            assert db.execute(f"SELECT id FROM t WHERE {where} ORDER BY id", values).fetchall() == [
+                ("null",),
+                ("y",),
+            ]
+
+
+@pytest.mark.parametrize(
+    "part",
+    [
+        {"filters": [{"id": "f", "field": "retired_reason", "op": op, "values": values}]}
+        for op, values in (("in", [""]), ("in", ["merged", ""]), ("not_in", [""]), ("eq", [""]))
+    ]
+    + [
+        {"facets": {"f": {"field": "retired_reason", "values": ["merged", ""]}}},
+        {"sort": [{"field": "retired_reason", "direction": "desc", "value": ""}]},
+    ],
+    ids=["in", "in with others", "not_in", "eq", "facet buckets", "sort value"],
+)
+def test_empty_strings_are_refused_as_values(built_data, part):
+    """DuckDB would match blank records and Solr, which does not index empty strings, would not."""
+    client = TestClient(create_app(built_data, "duckdb", auth_config=False))
+    response = client.post("/api/query", json={"collection": "genes", **part})
+    assert response.status_code == 422 and "empty string" in response.json()["detail"]
+    if "filters" in part:
+        link = client.get(
+            "/api/search", params={"collection": "genes", "filters": json.dumps(part["filters"])}
+        )
+        assert link.status_code == 422 and "empty string" in link.json()["detail"]
+
+
+def test_an_empty_identifier_is_not_found(built_data):
+    """The API looks records up with the same filters, where a missing identifier is no error of ours."""
+    app = create_app(built_data, "duckdb", auth_config=False)
+    client = TestClient(app, raise_server_exceptions=False)
+    failed = {}
+    for path, operations in app.openapi()["paths"].items():
+        if "get" not in operations:
+            continue
+        names = [p["name"] for p in operations["get"].get("parameters", []) if p["in"] == "query"]
+        url = re.sub(r"\{[^}]*\}", "", path)
+        for address in (url, url + "?" + "&".join(f"{name}=" for name in names)):
+            status = client.get(address, follow_redirects=False).status_code
+            if status >= 500 and status != 503:
+                failed[address] = status
+    assert failed == {}
+    for collection in ("genes", "terms", "annotations"):
+        assert client.get(f"/api/records/{collection}/").status_code == 404
+    assert client.get("/api/genes/").status_code == client.get("/api/terms/").status_code == 404

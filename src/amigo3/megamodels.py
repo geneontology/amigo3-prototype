@@ -7,11 +7,14 @@ heuristic links are separate from the source model's causal assertions.
 from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import Literal
 
-import duckdb
 from pydantic import BaseModel, Field
 
+from amigo3.currency import CURATED
+from amigo3.db import open_build
+from amigo3.errors import RequestError
 from amigo3.knowledge import parse_document
 from amigo3.parse import normalize_id
 from amigo3.query import Page, Query
@@ -52,24 +55,8 @@ Criterion = Literal[
 ]
 DEFAULT_CRITERIA = ["gene_mf", "full_activity_signature", "terminal_to_initial", "chemical_flow"]
 # Deliberately explicit and inspectable; exact IDs, not an ontology-wide exclusion.
-CURRENCY = {
-    "CHEBI:15377",
-    "CHEBI:15378",
-    "CHEBI:15379",
-    "CHEBI:16526",
-    "CHEBI:18367",
-    "CHEBI:24636",
-    "CHEBI:29101",
-    "CHEBI:29103",
-    "CHEBI:29108",
-    "CHEBI:30616",
-    "CHEBI:456216",
-    "CHEBI:456215",
-    "CHEBI:57540",
-    "CHEBI:57945",
-    "CHEBI:58349",
-    "CHEBI:57783",
-}
+# Shared with reaction neighbors (amigo3.currency), which add a connectivity rule.
+CURRENCY = set(CURATED)
 MAX_ACTIVITIES = 500
 MAX_LINKS = 2000
 
@@ -100,7 +87,7 @@ def term(value):
 
 class ModelIndex:
     def __init__(self, sources):
-        self._networks = {}
+        self._networks, self._networks_lock = {}, Lock()
         self.models, self.activities = {}, {}
         self.features = defaultdict(lambda: defaultdict(set))
         self.keys = defaultdict(lambda: defaultdict(set))
@@ -197,6 +184,8 @@ class ModelIndex:
                 ]:
                     if all(values):
                         self.add(kind, (taxon, *values), key)
+                if all((gene, mf, bp, cc)) and role in ("terminal", "initial"):
+                    self.add(role, (taxon, gene, mf, bp, cc), key)
                 for n, association in enumerate(a.get("molecular_associations") or []):
                     raw = association.get("molecule") or ""
                     molecule = molecules.get(raw, {})
@@ -277,7 +266,7 @@ class ModelIndex:
                     for key in sorted(self.keys[left_id][own]):
                         if "chemical" in kind and not request.include_currency and key[-1] in CURRENCY:
                             continue
-                        for right_id in sorted(self.features[other][key]):
+                        for right_id in sorted(self.features[other].get(key, ())):
                             right = self.activities[right_id]
                             if left["model_id"] == right["model_id"]:
                                 continue
@@ -321,10 +310,10 @@ class ModelIndex:
         selected = list(dict.fromkeys(request.model_ids))
         missing = set(selected) - self.models.keys()
         if missing:
-            raise ValueError("Models not in this snapshot: " + ", ".join(sorted(missing)))
+            raise RequestError("Models not in this snapshot: " + ", ".join(sorted(missing)))
         activities = [a for a in self.activities.values() if a["model_id"] in selected]
         if len(activities) > MAX_ACTIVITIES:
-            raise ValueError(
+            raise RequestError(
                 f"Selection has {len(activities)} activities; choose at most {MAX_ACTIVITIES} for this view."
             )
         neighbors, links, total_links = {}, [], 0
@@ -364,38 +353,94 @@ class ModelIndex:
             "policy": "Exact CURIE matches within the same recorded taxon. Candidate links do not assert causality or activity identity. Original activities and evidence remain distinct.",
         }
 
-    def network_edges(self, criteria, chemical_location, include_currency):
-        """Aggregate every match, with no activity or edge cap on the collection view."""
-        cache_key = (criteria, chemical_location, include_currency)
-        if cache_key in self._networks:
-            return self._networks[cache_key]
-        request = LinkOptions(
-            criteria=list(criteria), chemical_location=chemical_location, include_currency=include_currency
-        )
-        edges = {}
-        for match in self.candidates(set(self.models), request):
-            pair = tuple(sorted((match["source_model"], match["target_model"])))
-            edge = edges.setdefault(
-                pair,
+    def grouped(self, kind, side, key):
+        """The activities with a feature, as {model: {locations of the chemical: (first ID, count)}}."""
+        groups = defaultdict(dict)
+        for activity_id in sorted(self.features[side].get(key, ())):
+            activity = self.activities[activity_id]
+            locations = None
+            if "chemical" in kind:
+                predicate = {"output": "RO:0002234", "input": "RO:0002233"}.get(side)
+                locations = frozenset(
+                    c["location"]
+                    for c in activity["chemicals"]
+                    if c["term"] == key[-1] and predicate in (None, c["predicate"])
+                )
+            model = groups[activity["model_id"]]
+            first, count = model.get(locations, (activity_id, 0))
+            model[locations] = (first, count + 1)
+        return groups
+
+    def count_edges(self, criteria, chemical_location, include_currency):
+        """Count the matches between every two models, in the order `candidates` would list them.
+
+        Activities of one model that use a feature at the same locations match the same partners,
+        so group sizes are multiplied and no match is listed.
+        """
+
+        def compatible(a, b):
+            if a is None or chemical_location == "any" or (a & b) - {""}:
+                return True
+            return chemical_location == "compatible" and ("" in a or "" in b)
+
+        found = defaultdict(dict)
+        for kind in criteria:
+            directed = kind in ("chemical_flow", "terminal_to_initial")
+            own, other = {
+                "chemical_flow": ("output", "input"),
+                "terminal_to_initial": ("terminal", "initial"),
+            }.get(kind, (kind, kind))
+            for key in self.features[own]:
+                if "chemical" in kind and not include_currency and key[-1] in CURRENCY:
+                    continue
+                left = self.grouped(kind, own, key)
+                right = left if own == other else self.grouped(kind, other, key)
+                for m, sources in left.items():
+                    for n, targets in right.items():
+                        if m == n or (not directed and m > n):
+                            continue
+                        for a, (source, source_count) in sources.items():
+                            for b, (target, target_count) in targets.items():
+                                if not compatible(a, b):
+                                    continue
+                                first = min(
+                                    (source, kind, False, key, target),
+                                    (target, kind, kind == "chemical_flow", key, source),
+                                )
+                                kinds = found[(m, n) if m < n else (n, m)]
+                                seen, count = kinds.get(kind, (first, 0))
+                                kinds[kind] = (min(seen, first), count + source_count * target_count)
+        edges = []
+        for pair, kinds in sorted(found.items(), key=lambda item: min(item[1].values())):
+            counts = Counter({kind: kinds[kind][1] for kind in sorted(kinds, key=kinds.get)})
+            edges.append(
                 {
                     "id": "network:" + "|".join(pair),
                     "source": pair[0],
                     "target": pair[1],
-                    "criteria": Counter(),
-                    "match_count": 0,
-                },
+                    "criteria": counts,
+                    "match_count": sum(counts.values()),
+                }
             )
-            edge["criteria"][match["criterion"]] += 1
-            edge["match_count"] += 1
-        if len(self._networks) >= 3:
-            self._networks.pop(next(iter(self._networks)))
-        self._networks[cache_key] = list(edges.values())
-        return self._networks[cache_key]
+        return edges
+
+    def network_edges(self, criteria, chemical_location, include_currency):
+        """Aggregate every match, with no activity or edge cap on the collection view."""
+        cache_key = (criteria, chemical_location, include_currency)
+        # Requests share the index across threads. Holding the lock while counting also keeps
+        # simultaneous first requests from doing the same work.
+        with self._networks_lock:
+            if cache_key not in self._networks:
+                edges = self.count_edges(*cache_key)
+                if len(self._networks) >= 3:
+                    self._networks.pop(next(iter(self._networks)))
+                self._networks[cache_key] = edges
+            return self._networks[cache_key]
 
     def connection(self, request):
         selected = set(request.model_ids)
         if len(selected) != 2 or not selected <= self.models.keys():
-            raise ValueError("Choose two distinct models present in this snapshot")
+            raise RequestError("Choose two distinct models present in this snapshot")
         anchors, counts = [], Counter()
         for match in self.candidates(selected, request):
             if match["source_model"] in selected and match["target_model"] in selected:
@@ -414,7 +459,7 @@ class ModelIndex:
 def network(index, engine, request):
     """Use the list's own backend/search semantics, consuming every result page."""
     if request.query.collection != "gocams":
-        raise ValueError("The model network requires the gocams collection")
+        raise RequestError("The model network requires the gocams collection")
     query = request.query.model_copy(
         update={
             "select": ["id", "label", "taxon_ids", "status", "has_review", "activity_count"],
@@ -454,11 +499,15 @@ def network(index, engine, request):
     }
 
 
+def read_models(db) -> ModelIndex:
+    rows = db.execute(
+        "SELECT path, sha256, raw_text FROM knowledge_sources WHERE collection='gocams' AND role='model' ORDER BY record_id"
+    ).fetchall()
+    return ModelIndex((parse_document(p, raw), {"path": p, "sha256": sha}) for p, sha, raw in rows)
+
+
 @lru_cache(maxsize=2)
 def model_index(path: Path):
     """Cache only immutable build paths; never read the mutable source repository."""
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
-        rows = db.execute(
-            "SELECT path, sha256, raw_text FROM knowledge_sources WHERE collection='gocams' AND role='model' ORDER BY record_id"
-        ).fetchall()
-    return ModelIndex((parse_document(p, raw), {"path": p, "sha256": sha}) for p, sha, raw in rows)
+    with open_build(path) as db:
+        return read_models(db)

@@ -1,8 +1,8 @@
 """Optional GO exclusions: off by default, sent to the API, shared in links."""
 
-import re
-
 from playwright.sync_api import expect
+
+from tests.browser.links import stored_params
 
 
 def test_enrichment_exclusion_checkboxes(page):
@@ -25,8 +25,8 @@ def test_enrichment_exclusion_checkboxes(page):
         page.locator("#enrichment-form button[type=submit]").click()
     body = sent.value.post_data_json
     assert body["exclude_review_flagged"] is True and body["exclude_anti_slim"] is False
-    expect(page).to_have_url(re.compile(r"exclude_review_flagged=1"))
-    expect(page).not_to_have_url(re.compile(r"exclude_anti_slim"))
+    stored = stored_params(page)
+    assert stored["exclude_review_flagged"] is True and "exclude_anti_slim" not in stored
     expect(page.locator("#method")).to_contain_text("Exclude annotations flagged by AI gene review")
 
     page.goto("/enrichment?genes=GENE1&species=human&aspect=F&min=1&exclude_anti_slim=1")

@@ -19,6 +19,7 @@ UNMAPPED_GO = "unmapped-go"
 
 # NCBI Taxonomy IDs, with intermediate ranks omitted for navigation.
 CLADES = {
+    "NCBITaxon:10239": ("Viruses", []),
     "NCBITaxon:2": ("Bacteria", []),
     "NCBITaxon:2157": ("Archaea", []),
     "NCBITaxon:2759": ("Eukaryota", []),
@@ -27,6 +28,7 @@ CLADES = {
     "NCBITaxon:4751": ("Fungi", ["NCBITaxon:33154"]),
     "NCBITaxon:33090": ("Viridiplantae", ["NCBITaxon:2759"]),
     "NCBITaxon:554915": ("Amoebozoa", ["NCBITaxon:2759"]),
+    "NCBITaxon:33630": ("Alveolata", ["NCBITaxon:2759"]),
 }
 
 

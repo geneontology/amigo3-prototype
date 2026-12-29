@@ -2,8 +2,9 @@
 
 GitHub login adds identity and gates research chat. Public search and record pages
 remain accessible without an account. This version has no user database, saved
-preferences, saved searches or repository access. Login and OAuth state live only
-in the server process. Restarting the server signs everyone out.
+searches or repository access; an account's default view comes from a file (see
+[per-account views](#per-account-views)). Logins live only in the server process.
+Restarting the server signs everyone out.
 
 ## Configure a GitHub App
 
@@ -15,6 +16,10 @@ experiments). For a server at `http://127.0.0.1:8030`:
   `http://127.0.0.1:8030/auth/github/callback`.
 - Leave repository, organization and account permissions unset. No repository
   installation is needed to sign in. Disable webhooks for this identity-only app.
+- For a shared deployment, make the GitHub App **public** (Advanced → Make public).
+  A private app restricts who can authorize it. App visibility permits sign-in;
+  AmiGO's membership policy still decides who can use chat. See
+  [GitHub's visibility rules](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private).
 - Generate a client secret and use the **client ID**, not the application ID.
 
 The registration and authentication flow are described in GitHub's
@@ -40,14 +45,18 @@ are hidden and the existing anonymous, local-only chat behavior is preserved.
 
 ## Behavior and boundaries
 
-- Sign-in returns to the same path, query and fragment. External return URLs are
-  rejected. Cancellation returns to the public home page with a notice.
+- Sign-in returns to the same path, query and fragment, or to the path alone if the
+  whole is longer than 2,800 bytes. External return URLs are rejected. Cancellation
+  returns to the public home page with a notice.
 - The server validates browser-bound, one-use OAuth state and exchanges the code
-  with PKCE. It fetches GitHub's numeric ID and login, then discards the GitHub token.
+  with PKCE. A pending login is kept in the visitor's own HttpOnly cookie, not on the
+  server, so other visitors' login requests cannot use up a shared limit. The OAuth
+  state authenticates that cookie, and the PKCE verifier is never sent to the browser.
+  The server fetches GitHub's numeric ID and login, then discards the GitHub token.
 - The browser gets an opaque HttpOnly, SameSite=Lax cookie, with Secure enabled for
   HTTPS. Only its hash is retained by the server. Tokens never go into JavaScript
   storage. Login expires after eight hours; pending OAuth flows expire after ten
-  minutes. Pending flows and logins each have a 1,000-entry limit.
+  minutes or when the server restarts. At most 1,000 logins are active at a time.
 - `/api/me` reports whether login is configured and the current identity.
   POST `/auth/logout` requires a matching Origin and revokes the login on the server.
   Identity, auth and chat API responses are not cacheable.
@@ -74,12 +83,24 @@ are hidden and the existing anonymous, local-only chat behavior is preserved.
   to anonymous callers. The default `public` mode preserves anonymous browsing.
   See [AWS deployment](deployment.md) for a private-site configuration.
 
-**Chat is still local-only.** Login does not remove the CLI's loopback requirement
+**Local ACP chat is still local-only.** Login does not remove the CLI's loopback requirement
 or the bridge's peer, Host and Origin checks. The agent still runs with the server
 operator's credentials and tools. This change does not provide process isolation
 for public multi-user hosting. Use one server worker: logins and chat state are
 process-local. Durable accounts, shared sessions and public hosting can be designed
 separately when needed.
+
+For hosted use, the separate [hosted research chat](chat-access.md) implementation
+uses fixed read-only tools through Claude's API, GOC membership and per-account
+budgets. It does not expose the local ACP executable to remote users.
+
+## Per-account views
+
+Users choose their own [view profile](profiles.md) in the header. Optionally, login
+can also give an account a starting view: set `AMIGO3_PROFILE_ASSIGNMENTS_FILE` to a
+JSON file such as `{"github_ids": {"1234": "go_central"}}`. This only changes where
+that account starts. Anyone can still pick any view, so keep using the allowlist and
+private mode for anything that must not be public.
 
 ## Verification
 

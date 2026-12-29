@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import fcntl
 import json
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import uuid
 from pathlib import Path
@@ -18,6 +20,7 @@ from release import extract_release, sha256
 CONFIG = Path("/etc/amigo3")
 STATE = Path("/var/lib/amigo3")
 COMPOSE = Path("/opt/amigo3/compose.yaml")
+START = ("up", "-d", "--wait", "--wait-timeout", "240")
 
 
 def run(args, **kwargs):
@@ -44,6 +47,27 @@ def compose(env_file, *args, **kwargs):
     )
 
 
+def restore(failed, working):
+    """Stop the release that failed to start and start the one it was to replace, if any.
+
+    This runs while the error that stopped the cutover is handled. A step that fails is
+    printed, not raised: the next one still runs, and the caller reports the first error.
+    Returns whether the replaced release is running again.
+    """
+    try:
+        compose(failed, "down")
+    except Exception as error:
+        print(f"Could not stop the failed release: {error}", file=sys.stderr)
+    if working is None:
+        return False
+    try:
+        compose(working, *START)
+    except Exception as error:
+        print(f"The site is down: could not start the release in {working}: {error}", file=sys.stderr)
+        return False
+    return True
+
+
 def credentials(config):
     result = run(
         [
@@ -65,9 +89,15 @@ def credentials(config):
     values = [secret["github_client_id"], secret["github_client_secret"]]
     if any(not isinstance(v, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+", v) for v in values):
         raise ValueError("GitHub client ID/secret must be nonempty single-line credentials")
+    chat_key = secret.get("anthropic_api_key", "")
+    if chat_key and (not isinstance(chat_key, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+", chat_key)):
+        raise ValueError("Anthropic API key must be a single-line credential")
+    if config.get("hosted_chat") and not chat_key:
+        raise ValueError("Hosted chat is enabled but its model credential is missing")
     atomic_write(
         CONFIG / "github.env",
-        f"AMIGO3_GITHUB_CLIENT_ID={values[0]}\nAMIGO3_GITHUB_CLIENT_SECRET={values[1]}\n",
+        f"AMIGO3_GITHUB_CLIENT_ID={values[0]}\nAMIGO3_GITHUB_CLIENT_SECRET={values[1]}\n"
+        + (f"ANTHROPIC_API_KEY={chat_key}\n" if chat_key else ""),
     )
 
 
@@ -78,7 +108,7 @@ def install(key, checksum):
     env_file = STATE / "candidate.env"
     current = STATE / "current.env"
     previous = current.read_text() if current.exists() else None
-    with tempfile.TemporaryDirectory(dir=STATE) as temporary:
+    with tempfile.TemporaryDirectory(dir=STATE) as temporary, contextlib.ExitStack() as cleanup:
         archive = Path(temporary) / "release.tar.gz"
         run(
             [
@@ -100,6 +130,10 @@ def install(key, checksum):
             if manifest["image"].split("@", 1)[0] != config["repository"]:
                 raise ValueError("Release image must belong to this deployment's ECR repository")
             run(["chown", "-R", "8983:8983", str(destination / "solr")])
+            # The app (uid 10001) keeps its short-link query store here across releases.
+            queries = STATE / "queries"
+            queries.mkdir(mode=0o700, exist_ok=True)
+            run(["chown", "10001:10001", str(queries)])
             credentials(config)
             registry = config["repository"].split("/", 1)[0]
             password = run(
@@ -112,10 +146,23 @@ def install(key, checksum):
                 input=password,
                 capture_output=True,
             )
+            # However this ends: only an installer that is killed leaves the file behind.
+            cleanup.callback(env_file.unlink, missing_ok=True)
             atomic_write(
                 env_file,
                 f"RELEASE_DIR={destination}\nAPP_IMAGE={manifest['image']}\n"
-                f"AMIGO_HOSTNAME={config['hostname']}\nSITE_ACCESS={config['site_access']}\n",
+                f"AMIGO_HOSTNAME={config['hostname']}\nSITE_ACCESS={config['site_access']}\n"
+                + (
+                    "CHAT_POLICY_FILE=/etc/amigo3/chat-policy.json\nHOSTED_CHAT_CONFIG=/etc/amigo3/hosted-chat.json\n"
+                    if config.get("hosted_chat")
+                    else ""
+                )
+                + (f"EBI_EMAIL={config['ebi_email']}\n" if config.get("ebi_email") else "")
+                + (
+                    f"SEQUENCE_BACKEND={config['sequence_backend']}\n"
+                    if config.get("sequence_backend")
+                    else ""
+                ),
             )
             compose(env_file, "pull")
         except Exception:
@@ -125,7 +172,7 @@ def install(key, checksum):
         try:
             if previous:
                 compose(current, "down")
-            compose(env_file, "up", "-d", "--wait", "--wait-timeout", "240")
+            compose(env_file, *START)
             core = "amigo3_" + manifest["build_id"]
             for collection, expected in manifest["counts"].items():
                 result = compose(
@@ -140,16 +187,13 @@ def install(key, checksum):
                 )
                 if json.loads(result.stdout)["response"]["numFound"] != expected:
                     raise ValueError(f"Restored Solr count mismatch: {collection}")
-        except Exception:
-            compose(env_file, "down")
-            if previous:
-                compose(current, "up", "-d", "--wait", "--wait-timeout", "240")
+        except BaseException:  # Also Ctrl-C: the previous release is down by now.
+            if restore(env_file, current if previous else None):
                 print("Previous release restored.")
             raise
         if previous:
             atomic_write(STATE / "previous.env", previous)
         atomic_write(current, env_file.read_text())
-        env_file.unlink()
         print(f"Active build: {manifest['build_id']}\nRelease directory: {destination}")
 
 
@@ -158,15 +202,16 @@ def rollback():
     if not current.is_file() or not previous.is_file():
         raise ValueError("No previous successful deployment to restore")
     old, new = current.read_text(), previous.read_text()
-    compose(current, "down")
     try:
-        compose(previous, "up", "-d", "--wait", "--wait-timeout", "240")
-    except Exception:
-        compose(previous, "down")
-        compose(current, "up", "-d", "--wait", "--wait-timeout", "240")
+        compose(current, "down")
+        compose(previous, *START)
+    except BaseException:
+        if restore(previous, current):
+            print("Rollback failed; the release that was active is running again.")
         raise
     atomic_write(current, new)
     atomic_write(previous, old)
+    (STATE / "candidate.env").unlink(missing_ok=True)  # Of an earlier installer that was killed.
     print("Previous release restored. Login sessions reset.")
 
 

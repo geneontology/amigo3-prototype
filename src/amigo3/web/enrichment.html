@@ -8,9 +8,7 @@
     <a class="go-home" href="https://geneontology.org/" aria-label="Gene Ontology website"><img src="/assets/go-logo.png" alt="" width="43" height="43"></a>
     <a class="brand" href="/" aria-label="AmiGO 3 home">AmiGO <span class="three">3</span></a>
     <span class="header-note">Gene Ontology browser</span>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/">Search</a><a href="/chat">Chat</a><a href="/?collection=terms">Ontology</a><a href="/megamodels">Megamodels</a><a href="/enrichment" aria-current="page">Enrichment</a><a href="/api/manifest">Data sources</a><a href="/docs">API</a><a href="https://geneontology.org/search.html">GO Help ↗</a>
-    </nav>
+    <!-- site-nav current=/enrichment -->
   </div>
 </header>
 <main id="main-content" class="gene-page enrichment-page">
@@ -25,7 +23,7 @@
       <div id="geneset-loaded" class="geneset-loaded" hidden></div>
     </div>
     <label>Study genes <small>symbols or identifiers, one per line or comma separated</small><textarea id="genes" rows="9" required spellcheck="false" placeholder="TP53&#10;MDM2&#10;UniProtKB:P38398"></textarea></label>
-    <details id="background-panel"><summary>Custom background (optional)</summary><label>Background genes <small id="background-hint">default: every gene with a qualifying annotation in the species</small><textarea id="background" rows="7" spellcheck="false"></textarea></label></details>
+    <details id="background-panel"><summary>Custom background (optional)</summary><label>Background genes <small id="background-hint">default: every gene of the species with a qualifying annotation other than “no data” (ND)</small><textarea id="background" rows="7" spellcheck="false"></textarea></label></details>
   </div>
   <div class="enrichment-options">
     <label>Test against<select id="target"></select></label>
@@ -93,7 +91,10 @@
   <div class="footer-links"><span>AmiGO 3 · Gene Ontology browser</span><a href="https://geneontology.org/">Gene Ontology ↗</a></div>
   <span id="build"></span>
 </footer>
+<script src="/common.js" defer></script>
+<script src="/chat-links.js" defer></script>
 <script src="/species.js" defer></script>
+<script src="/graph.js" defer></script>
 <script src="/enrichment-graphs.js" defer></script>
 <script src="/enrichment.js" defer></script>
 </body></html>

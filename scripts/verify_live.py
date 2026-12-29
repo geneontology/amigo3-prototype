@@ -5,8 +5,9 @@ from pathlib import Path
 
 import duckdb
 
-from amigo3.catalog import Catalog
+from amigo3.catalog import PRESENTATION, Catalog
 from amigo3.duck import DuckBackend
+from amigo3.help import exemplars_payload
 from amigo3.query import Facet, Filter, Query
 from amigo3.solr import SolrBackend
 from amigo3.sources import write_json
@@ -143,6 +144,17 @@ def main():
             db.execute("SELECT count(*) FROM source_annotations").fetchone()[0]
             == catalog.manifest["counts"]["annotations"]
         )
+    # Featured examples (docs/exemplars.yaml) are reported, not asserted: a missing one
+    # is a docs fix, and the app labels it "Not found in this build" meanwhile.
+    exemplars = exemplars_payload(catalog, solr, PRESENTATION)["exemplars"]
+    missing = [
+        {"title": e["title"], "id": e["id"], "reason": e["missing_reason"]}
+        for e in exemplars
+        if not e["available"]
+    ]
+    checks.append(
+        {"check": "featured examples present", "count": len(exemplars) - len(missing), "missing": missing}
+    )
     result = {
         "build_id": catalog.build_id,
         "checks": checks,

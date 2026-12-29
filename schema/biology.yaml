@@ -1,10 +1,11 @@
 id: https://w3id.org/amigo3/biology
 name: amigo3_biology
-title: GO-owned biological descriptions
+title: Structured biological descriptions of GO terms
 description: >-
-  Composition model for structured capabilities of GO terms. Chemicals are shared
-  references; reactions and other capabilities are owned descriptions. Search
-  projections in amigo3.yaml are derived from these normalized records.
+  Model for structured capabilities of GO terms. Chemicals and Rhea reactions are
+  shared, independently identified entities that GO terms associate with; other
+  capabilities are term-owned descriptions. Search projections in amigo3.yaml are
+  derived from these normalized records.
 prefixes:
   linkml: https://w3id.org/linkml/
   amigo3: https://w3id.org/amigo3/
@@ -33,6 +34,10 @@ classes:
         range: Chemical
         multivalued: true
         inlined_as_list: true
+      reactions:
+        range: Reaction
+        multivalued: true
+        inlined_as_list: true
   GOTerm:
     attributes:
       id:
@@ -40,36 +45,42 @@ classes:
         range: uriorcurie
       label:
         required: true
-      reactions:
-        range: Reaction
+      reaction_associations:
+        range: ReactionAssociation
         multivalued: true
         inlined_as_list: true
-      transport_capabilities:
-        range: TransportCapability
+      definition:
+        range: TermPattern
         multivalued: true
         inlined_as_list: true
+        description: >-
+          The patterns this term instantiates: its own logical definition, if any, and
+          one ReactionActivity (or CatalyticActivity) per associated Rhea reaction. A term
+          without its own axiom has no logical-definition pattern; it does not inherit a
+          parent's.
       differentiation:
         range: DifferentiationDescription
         multivalued: true
         inlined_as_list: true
-      biosynthesis:
-        range: BiosynthesisDescription
-        multivalued: true
-        inlined_as_list: true
+        description: >-
+          Earlier projection of CellDifferentiation, kept for the differentiations
+          collection and its links. New code reads definition.
   Reaction:
     description: >-
-      A term-owned description; its local identity is scoped to the owning GO term.
-      Rhea mapping assertions retain their own predicates and provenance. Multiple
-      descriptions on a term are distinct reactions, not a combined equation.
+      An undirected Rhea (master) reaction with its own identity. It exists whether or
+      not any GO term is associated with it. Left and right are equation sides in
+      Rhea's curated order, not a direction of flux.
     attributes:
       id:
         identifier: true
         range: uriorcurie
-      rhea_id:
+        description: The Rhea master (undirected) accession.
+      alt_ids:
         range: uriorcurie
-      direction:
-        range: ReactionDirection
-        required: true
+        multivalued: true
+        description: Rhea's directional and bidirectional accessions for the same reaction.
+      label:
+        description: Rhea's undirected equation.
       left:
         range: ReactionParticipant
         multivalued: true
@@ -80,10 +91,33 @@ classes:
         multivalued: true
         inlined_as_list: true
         required: true
-      mappings:
-        range: ReactionMapping
-        multivalued: true
-        inlined_as_list: true
+      is_transport:
+        range: boolean
+      source:
+        range: SourceReference
+        inlined: true
+  ReactionAssociation:
+    description: >-
+      A GO term's association with a reaction (a reference, not ownership). It keeps the
+      Rhea accession actually asserted, so a directional mapping records its direction
+      here rather than on the shared reaction.
+    attributes:
+      reaction:
+        range: Reaction
+        required: true
+        inlined: false
+      rhea_id:
+        range: uriorcurie
+        required: true
+        description: The asserted Rhea accession; the master or one of its quartet members.
+      direction:
+        range: ReactionDirection
+        required: true
+      predicate:
+        range: uriorcurie
+        required: true
+      rule_id:
+        range: uriorcurie
       source:
         range: SourceReference
         inlined: true
@@ -178,19 +212,6 @@ classes:
       source:
         range: SourceReference
         inlined: true
-  ReactionMapping:
-    attributes:
-      rhea_id:
-        range: uriorcurie
-        required: true
-      predicate:
-        range: uriorcurie
-        required: true
-      rule_id:
-        range: uriorcurie
-      source:
-        range: SourceReference
-        inlined: true
   SourceReference:
     attributes:
       id:
@@ -198,28 +219,285 @@ classes:
       sha256:
       record_uri:
         range: uriorcurie
-  TransportCapability:
-    description: Extension point; this release does not infer transport capabilities from reactions.
-    attributes:
+  # ---------------------------------------------------------------------------
+  # Term patterns: a LinkML class hierarchy inspired by GO's DOSDP patterns.
+  #
+  # Each concrete class says what a logical definition of its kind looks like:
+  # its genus (annotation `genus`) and which relation fills each slot (slot
+  # annotation `relation`). Inheritance and optional or multivalued slots stand in
+  # for DOSDP's one-pattern-per-combination: transport with or without start and
+  # end locations is one class, and symporters are transporter activities with
+  # two cargoes. amigo3.patterns reads these classes to classify GO-plus logical
+  # definitions; nothing else is configured. A definition is matched to the most
+  # specific class whose genus subsumes the axiom's genus (GO-basic is_a) and
+  # whose required slots its restrictions fill.
+  # ---------------------------------------------------------------------------
+  TermPattern:
+    abstract: true
+    description: >-
+      What a GO term's own logical definition says, as genus plus differentia. A
+      pattern is a term-owned description (composition); the entities filling its
+      slots are shared records referenced by ID.
+    slots:
+      - pattern_type
+      - defined_term
+      - genus
+  ChemicalTransformation:
+    is_a: TermPattern
+    abstract: true
+    title: Chemical metabolism
+    description: A process whose primary input or output is a chemical.
+    annotations:
+      glyph: process metabolic
+    slots:
+      - chemical
+    slot_usage:
+      chemical:
+        required: true
+  MetabolicProcess:
+    is_a: ChemicalTransformation
+    title: Metabolic process
+    description: Metabolism of a chemical, which is its primary input or output.
+    annotations:
+      glyph: process metabolic
+      genus: GO:0008152
+    slot_usage:
+      chemical:
+        annotations:
+          relation: RO:0004007
+  Biosynthesis:
+    is_a: ChemicalTransformation
+    title: Biosynthesis
+    description: Formation of a chemical, its primary output.
+    annotations:
+      glyph: process biosynthesis
+      genus: GO:0009058
+    slot_usage:
+      chemical:
+        annotations:
+          relation: RO:0004008
+  Catabolism:
+    is_a: ChemicalTransformation
+    title: Catabolism
+    description: Breakdown of a chemical, its primary input.
+    annotations:
+      glyph: process catabolism
+      genus: GO:0009056
+    slot_usage:
+      chemical:
+        annotations:
+          relation: RO:0004009
+  Transport:
+    is_a: TermPattern
+    title: Transport
+    description: >-
+      Movement of one or more cargoes. Start and end locations and the membrane
+      crossed are optional slots of one class, rather than separate patterns.
+    annotations:
+      glyph: process transport
+      genus: GO:0006810
+    slots:
+      - cargo
+      - start_location
+      - end_location
+      - membrane
+    slot_usage:
       cargo:
-        range: Chemical
-        multivalued: true
-        inlined: false
-      start:
-        range: uriorcurie
-      end:
-        range: uriorcurie
-  BiosynthesisDescription:
-    description: Extension point; a synthesized chemical does not imply a complete net reaction.
-    attributes:
-      products:
-        range: Chemical
-        multivalued: true
-        inlined: false
-      precursors:
-        range: Chemical
-        multivalued: true
-        inlined: false
+        required: true
+  TransmembraneTransport:
+    is_a: Transport
+    title: Transmembrane transport
+    annotations:
+      glyph: process transmembrane
+      genus: GO:0055085
+  TransporterActivity:
+    is_a: TermPattern
+    title: Transporter activity
+    description: A molecular function that moves its cargoes; locations are optional.
+    annotations:
+      glyph: function transport
+      genus: GO:0005215
+    slots:
+      - cargo
+      - start_location
+      - end_location
+      - membrane
+    slot_usage:
+      cargo:
+        required: true
+  TransmembraneTransporterActivity:
+    is_a: TransporterActivity
+    title: Transmembrane transporter activity
+    annotations:
+      glyph: function transmembrane
+      genus: GO:0022857
+  SymporterActivity:
+    is_a: TransmembraneTransporterActivity
+    title: Symporter activity
+    description: Moves two or more cargoes in the same direction.
+    annotations:
+      glyph: function symport
+      genus: GO:0015293
+    slot_usage:
+      cargo:
+        minimum_cardinality: 2
+  AntiporterActivity:
+    is_a: TransmembraneTransporterActivity
+    title: Antiporter activity
+    description: Exchanges two or more cargoes in opposite directions.
+    annotations:
+      glyph: function antiport
+      genus: GO:0015297
+    slot_usage:
+      cargo:
+        minimum_cardinality: 2
+  Binding:
+    is_a: TermPattern
+    title: Binding
+    description: Binding to a chemical, protein or complex.
+    annotations:
+      glyph: function binding
+      genus: GO:0005488
+    slots:
+      - bound_entity
+    slot_usage:
+      bound_entity:
+        required: true
+  ResponseToChemical:
+    is_a: TermPattern
+    title: Response to chemical
+    description: A response to a chemical stimulus.
+    annotations:
+      glyph: process response
+      genus: GO:0050896
+    slots:
+      - stimulus
+    slot_usage:
+      stimulus:
+        required: true
+  CellularResponseToChemical:
+    is_a: ResponseToChemical
+    title: Cellular response to chemical
+    annotations:
+      genus: GO:0070887
+  CellTypeProcess:
+    is_a: TermPattern
+    abstract: true
+    title: Cell type process
+    description: A process defined by the cell type it concerns.
+    annotations:
+      glyph: process cell
+    slots:
+      - cell_type
+    slot_usage:
+      cell_type:
+        required: true
+  CellDifferentiation:
+    is_a: CellTypeProcess
+    title: Cell differentiation
+    description: Differentiation that results in acquisition of the features of a cell type.
+    annotations:
+      glyph: process differentiation
+      genus: GO:0030154
+    slot_usage:
+      cell_type:
+        annotations:
+          relation: RO:0002315
+  CellFateCommitment:
+    is_a: CellTypeProcess
+    title: Cell fate commitment
+    annotations:
+      glyph: process commitment
+      genus: GO:0045165
+    slot_usage:
+      cell_type:
+        annotations:
+          relation: RO:0002348
+  CellPopulationProliferation:
+    is_a: CellTypeProcess
+    title: Cell population proliferation
+    annotations:
+      glyph: process proliferation
+      genus: GO:0008283
+    slot_usage:
+      cell_type:
+        annotations:
+          relation: RO:0012003
+  CellMigration:
+    is_a: CellTypeProcess
+    title: Cell migration
+    annotations:
+      glyph: process migration
+      genus: GO:0016477
+    slot_usage:
+      cell_type:
+        annotations:
+          relation: RO:0002565
+  Regulation:
+    is_a: TermPattern
+    title: Regulation
+    description: >-
+      Regulation of another GO process or function. The regulated term may itself
+      have a pattern, so regulation nests (positive regulation of T cell
+      differentiation) without a pattern for every combination.
+    annotations:
+      glyph_wrapper: regulation
+      genus: GO:0065007
+    slots:
+      - regulated
+    slot_usage:
+      regulated:
+        required: true
+        annotations:
+          relation: RO:0002211
+  PositiveRegulation:
+    is_a: Regulation
+    title: Positive regulation
+    annotations:
+      glyph_wrapper: positive
+    slot_usage:
+      regulated:
+        annotations:
+          relation: RO:0002213
+  NegativeRegulation:
+    is_a: Regulation
+    title: Negative regulation
+    annotations:
+      glyph_wrapper: negative
+    slot_usage:
+      regulated:
+        annotations:
+          relation: RO:0002212
+  ReactionActivity:
+    is_a: TermPattern
+    title: Reaction activity
+    description: >-
+      A molecular function associated with a Rhea reaction through Rhea's GO
+      cross-references or a repository exact mapping, rather than a GO-plus axiom.
+      Transporters map to transport reactions this way without being catalytic
+      activities. Direction belongs to each association, as for ReactionAssociation,
+      and each association keeps its own source.
+    annotations:
+      glyph: function reaction
+      genus: GO:0003674
+      source: rhea_go
+    slots:
+      - reaction
+      - direction
+    slot_usage:
+      reaction:
+        required: true
+  CatalyticActivity:
+    is_a: ReactionActivity
+    title: Catalytic activity
+    description: >-
+      A reaction activity whose GO term is an is_a descendant of catalytic activity.
+    annotations:
+      genus: GO:0003824
+    slot_usage:
+      reaction:
+        annotations:
+          phrase: catalyzes
 enums:
   ReactionDirection:
     permissible_values:
@@ -227,3 +505,89 @@ enums:
       left_to_right:
       right_to_left:
       bidirectional:
+slots:
+  pattern_type:
+    designates_type: true
+    range: string
+    description: The name of the most specific pattern class the definition matched.
+  defined_term:
+    range: GOTerm
+    description: The GO term whose logical definition this is.
+    inlined: false
+    required: true
+  genus:
+    range: GOTerm
+    inlined: false
+    required: true
+    multivalued: true
+    description: >-
+      The genera actually asserted, each of which may be a descendant of the class genus.
+      An axiom can name several (ammonium channel activity is both a channel and a
+      transmembrane transporter activity).
+  chemical:
+    range: Chemical
+    description: The chemical a metabolic process makes, breaks down or otherwise transforms.
+    inlined: false
+    annotations:
+      filler_prefixes: CHEBI
+  cargo:
+    range: Chemical
+    description: What is moved; symporters and antiporters have two or more.
+    inlined: false
+    multivalued: true
+    annotations:
+      relation: RO:0004009
+      filler_prefixes: CHEBI
+  start_location:
+    range: uriorcurie
+    description: A GO cellular component.
+    annotations:
+      relation: RO:0002338
+      filler_prefixes: GO
+  end_location:
+    range: uriorcurie
+    description: A GO cellular component.
+    annotations:
+      relation: RO:0002339
+      filler_prefixes: GO
+  membrane:
+    range: uriorcurie
+    description: The GO membrane crossed.
+    annotations:
+      relation: RO:0002342
+      filler_prefixes: GO
+  bound_entity:
+    range: uriorcurie
+    description: A ChEBI chemical, a PRO protein or a GO complex.
+    annotations:
+      relation: RO:0004009
+      filler_prefixes: CHEBI PR GO
+  stimulus:
+    range: Chemical
+    description: The chemical responded to.
+    inlined: false
+    annotations:
+      relation: RO:0004009
+      filler_prefixes: CHEBI
+  cell_type:
+    range: CellType
+    description: The Cell Ontology cell type the process concerns.
+    inlined: false
+    annotations:
+      filler_prefixes: CL
+  regulated:
+    range: GOTerm
+    description: The GO process or function regulated; it may have its own pattern.
+    inlined: false
+    annotations:
+      filler_prefixes: GO
+  reaction:
+    range: Reaction
+    description: The Rhea reaction an activity is associated with.
+    inlined: false
+    annotations:
+      phrase: is associated with
+  direction:
+    range: ReactionDirection
+    description: The direction of each association with that reaction.
+    multivalued: true

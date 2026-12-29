@@ -1,5 +1,9 @@
 # AWS deployment
 
+For a repeatable laptop-driven workflow with private settings and Terraform state
+outside the repository, start with [Deploy from a laptop](deployment-laptop.md)
+(`just aws`). The steps below describe the underlying commands.
+
 This is a single-instance preview deployment for an ordinary AWS account. Terraform
 creates its own VPC/subnet, EC2 instance, Elastic IP, private S3 release bucket,
 ECR application repository, GitHub secret container and optional budget alerts.
@@ -7,8 +11,10 @@ It does not depend on GO infrastructure. Solr and the application have no public
 ports; Caddy exposes HTTPS. Administration uses AWS Systems Manager (SSM), not SSH.
 
 The default is **private**: every page, API and download requires an approved
-GitHub identity. Hosted chat is disabled; no Claude credentials or agent runtime
-are installed. A public mode allows browsing while retaining the login allowlist.
+GitHub identity. Hosted chat is disabled unless separately configured using the
+[hosted chat procedure](chat-access.md). A public mode allows browsing while
+retaining the login allowlist; a hosted chat policy separates public sign-in from
+chat eligibility.
 
 The host only downloads an application image and restores a centrally built
 DuckDB/Parquet/Solr release. It does not run `amigo3 build` or `amigo3 publish`.
@@ -19,7 +25,8 @@ DuckDB/Parquet/Solr release. It does not run `amigo3 build` or `amigo3 publish`.
 - An AWS CLI profile allowed to create the resources above and use SSM. Deployment
   operators also need S3 upload, ECR push and Secrets Manager PutSecretValue.
   The instance role has only release/image read, the one GitHub secret, and SSM.
-- A DNS hostname you control, e.g. `amigo.example.org`.
+- A DNS hostname you control, e.g. `amigo.example.org`, or IP-only mode
+  (`hostname = ""`; `just aws init --ip` in the laptop workflow).
 - A completed, published AmiGO build and access to the matching Solr core directory.
   Run the packager on the build machine. With Docker, use the host-side mounted
   core directory; an anonymous Docker volume must first be made accessible there.
@@ -61,6 +68,19 @@ enable proxying with **Full (strict)** TLS. Bypass Cloudflare caching for a priv
 deployment; do not add a Cache Everything rule. AmiGO also marks private responses
 `Cache-Control: no-store`. Cloudflare Access is not needed for the app's GitHub gate.
 
+Pages send a `Content-Security-Policy` that runs only AmiGO's own script files
+(`src/amigo3/web_assets.py`), so leave off proxy features that add scripts to pages, such
+as Cloudflare Web Analytics. On a public site, scripts and stylesheets are cached for a
+year under a URL that changes with their content; pages and data files are checked on
+each visit.
+
+In IP-only mode, skip DNS and use the `url` and `github_callback` outputs directly.
+Caddy 2.11.9 obtains and automatically renews a publicly trusted certificate for
+the allocated Elastic IP using Let's Encrypt's `shortlived` ACME profile.
+The address is allocated independently of EC2 and remains stable on replacement.
+Keep ports 80/443 reachable so certificate validation and renewal can succeed.
+See [Let's Encrypt's IP certificate announcement](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability).
+
 Cloud-init installs Docker/Compose and the release installer. Check completion via
 the `admin_command` output and `sudo cloud-init status --wait` before deploying.
 SSM requires the AWS Session Manager plugin on your computer, or use the EC2 console's
@@ -90,8 +110,9 @@ receives it as environment variables. Do not paste it into SSM command text.
 ## 3. Build the Linux image centrally
 
 Build from a committed checkout corresponding to the release. Even on Apple
-Silicon, use `linux/amd64` for this x86 EC2 configuration. Native Python/Rust
-dependencies are built inside the image builder, not on EC2.
+Silicon, use `linux/amd64` for this x86 EC2 configuration. Dependencies are installed
+inside the image builder, not on EC2, from the wheels locked in `uv.lock`; nothing is
+compiled.
 
 ```bash
 AMIGO_REPO=$(terraform -chdir=terraform output -raw image_repository)
@@ -109,6 +130,17 @@ ECR tags are immutable. Reuse the existing digest if that commit is already
 published. Do not build changed, uncommitted code under an existing commit tag.
 Docker's build context is restricted to application source and packaging inputs;
 local data, credentials, Terraform state and development environments are excluded.
+
+`deploy/Dockerfile` names its base images by tag and digest, so a rebuild uses the same
+ones. They no longer change by themselves: to take a newer Python patch release or
+Debian security fixes, look up the tag's current digest and replace it in the file:
+
+```bash
+docker buildx imagetools inspect python:3.12-slim-bookworm
+```
+
+Update uv there together with its version in `.github/workflows/ci.yml`; a test compares
+them.
 
 ## 4. Package and upload a complete release
 
@@ -156,7 +188,9 @@ Replace both placeholders with the packager's actual SHA256. The installer:
 2. Fetches credentials and pulls the digest-pinned image from this deployment's ECR.
 3. Stops the previous stack, starts the restored release, waits for readiness, and
    checks every Solr collection count against the manifest.
-4. Records the successful release, or restarts the old release on cutover failure.
+4. Records the successful release, or restarts the old release on cutover failure. The
+   first error is the one reported; if stopping the failed release or restarting the old
+   one fails too, that is printed as well.
 
 This is a single-server deployment with a short outage during activation. App
 sessions reset on restart. A failure before cutover leaves the running stack alone.
@@ -174,6 +208,15 @@ Rollback the last successful activation:
 sudo amigo3-deploy --rollback
 ```
 
+A failed activation needs no rollback: the installer has already restored the release
+that was active. `--rollback` would replace that one with the release before it.
+
+While it works, the installer keeps the new release's settings in
+`/var/lib/amigo3/candidate.env` and removes the file when it ends. The file stays behind
+only if the installer was killed (e.g. by a reboot), or if an activation failed under an
+installer from before this was fixed; `chat-configure` then refuses to run. Check that
+the site is up. If it is, delete the file; if not, activate a release again.
+
 Inspect services on the host:
 
 ```bash
@@ -190,6 +233,36 @@ as storage fills. Failed activation directories may remain for diagnosis. S3
 versioning also retains overwritten/deleted object versions, which continue to
 cost storage. Use unique digest keys and an explicit retention policy.
 
+Short enrichment links (`/enrichment/q/{id}`) are stored in
+`/var/lib/amigo3/queries/queries.sqlite`, which the installer creates for the app
+user and every release mounts. Back it up with the chat ledger: a replacement host
+without it serves the site normally, but earlier short links return "unknown".
+
+Searching new protein sequences ([sequence annotation](sequence-annotation.md)) is
+off until the site has an EMBL-EBI contact address. To turn it on, add
+`"ebi_email": "<site contact address>"` to `/etc/amigo3/deployment.json` on the host
+(as root, via SSM) and activate a release again; the installer passes it to the app
+as `AMIGO3_EBI_EMAIL`. Use an address the site's operators read, never a user's. Read
+the cost and limits in [sequence annotation](sequence-annotation.md#cost-and-limits)
+first. Search jobs are kept in `/var/lib/amigo3/queries/sequence-jobs.sqlite`.
+
+To search on the host instead (the `lean` backend: PANTHER and Pfam, no EMBL-EBI),
+prepare its data once in `/var/lib/amigo3/sequence-search` (about 9 GB of the 100 GB
+disk; about 15 minutes) with the running release's image, then add
+`"sequence_backend": "lean"` to `/etc/amigo3/deployment.json` and activate a release
+again. Copy `config/sources.yaml` from the release's commit to the host first, so the
+PANTHER release and PAINT date match the build:
+
+```bash
+sudo install -d -o 10001 -g 10001 /var/lib/amigo3/sequence-search
+sudo docker compose --env-file /var/lib/amigo3/current.env -f /opt/amigo3/compose.yaml \
+  run --rm --no-deps -v /var/lib/amigo3/sequence-search:/work -v /tmp/sources.yaml:/sources.yaml:ro \
+  app amigo3 fetch-sequence-data --config /sources.yaml --dir /work
+```
+
+A search needs under 200 MB of the app's 3 GB memory limit and one core for a few
+seconds; see [the lean backend](sequence-annotation.md#the-lean-local-backend).
+
 The allowlist is `/etc/amigo3/access/allowlist.json`, initially populated from
 Terraform's `github_user_ids`. It has the shape `{"github_ids": [1234, 5678]}`.
 Edit via SSM using root permissions; preferably write a temporary file then rename
@@ -197,6 +270,14 @@ it over the original. The app denies removed users on their next request and end
 their existing sessions within five seconds, including local chat sessions if used
 outside this deployment. A missing, invalid or empty list fails closed. Mirror
 edits into tfvars so a future replacement preserves them.
+
+Users choose their own view profile from the header, and their choice is
+remembered in their browser. New visitors start in `public` (Standard), which hides
+AI reviews, curation checks and predictions. Optionally, to start particular
+signed-in accounts in another view, write `/etc/amigo3/access/profiles.json` the
+same way, e.g. `{"github_ids": {"1234": "go_central"}}`. Edits apply on the next
+request; a malformed edit falls back to `public` for everyone. Views are not access
+control. See [view profiles](profiles.md).
 
 Changes to bootstrap configuration (including Terraform's initial access policy)
 replace the disposable EC2 host. Review the plan, expect an outage, then redeploy

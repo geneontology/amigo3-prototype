@@ -173,3 +173,28 @@ def test_gene_redundancy_iba_priority_and_standin_core_function(built_data, tmp_
         g2_pos = {a["ontology_class_id"]: a for a in g2["annotations"] if not a["negation"]}
         assert g2_pos["GO:0016301"]["is_redundant"] is True
         assert g2_pos["GO:0004672"]["is_redundant"] is False
+
+
+def test_gene_api_keeps_review_sections_and_reference_assessments(built_data, tmp_path_factory):
+    """The gene page renders these from the frozen document; reference assessments stay reusable."""
+    import json
+    import shutil
+
+    from amigo3.build import build
+
+    data = tmp_path_factory.mktemp("review-sections") / "data"
+    shutil.copytree(built_data, data)
+    path = data / "review_repo/genes/human/GENE1/GENE1-ai-review.yaml"
+    doc = json.loads(path.read_text())
+    assessment = {"relevance": "LOW", "correctness": "MISCITED", "review_notes": "Studies a paralog."}
+    sections = {
+        "references": [{"id": "PMID:123", "title": "Synthetic kinase paper", "reference_review": assessment}],
+        "proposed_new_terms": [{"proposed_name": "Specific kinase role"}],
+        "knowledge_gaps": [{"gap_statement": "Substrate unknown.", "status": "OPEN"}],
+        "suggested_questions": [{"question": "Which substrate?"}],
+    }
+    path.write_text(json.dumps(doc | sections))
+    build(data, repository=data / "review_repo")
+    with TestClient(create_app(data, "duckdb")) as client:
+        document = client.get("/api/genes/HGNC:1").json()["reviews"][0]["document"]
+    assert {key: document[key] for key in sections} == sections

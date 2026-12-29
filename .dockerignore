@@ -6,5 +6,7 @@
 !src/**
 !schema/
 !schema/**
+!docs/
+!docs/**
 !deploy/
 !deploy/Dockerfile

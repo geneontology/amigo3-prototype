@@ -1,9 +1,9 @@
 """Species defaults must not depend on API ordering or override shared links."""
 
-import re
-
 import pytest
 from playwright.sync_api import expect
+
+from tests.browser.links import stored_params
 
 
 @pytest.mark.parametrize("human_available", [True, False])
@@ -34,4 +34,4 @@ def test_enrichment_iba_evidence_option_runs_and_round_trips(page):
     page.goto("/enrichment?genes=GENE1&species=human&aspect=F&evidence=iba&min=1")
     expect(page.locator("#evidence")).to_have_value("iba")
     expect(page.locator("#method")).to_contain_text("IBA only (phylogenetic, PAINT)")
-    expect(page).to_have_url(re.compile(r"evidence=iba"))
+    assert stored_params(page)["evidence"] == "iba"

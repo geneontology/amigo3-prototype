@@ -1,0 +1,108 @@
+# AmiGO 3 implementations of GO annotation rules, run over every loaded annotation.
+#
+# Each check is a DuckDB SELECT returning one column, annotation_id, read from the
+# integrated `annotations` and `terms` tables. Rule metadata (title, description,
+# type, status) comes from go_rules_upstream.yaml, vendored from go-site. A check
+# follows the behaviour of the GO pipeline's ontobio implementation
+# (ontobio/io/qc.py); where that differs from the go-site metadata, the
+# difference is set here and explained in `note`.
+#
+# Evidence codes are GAF three-letter codes. ontobio compares default ECO
+# mappings of the same codes, so the two agree for GAF input.
+checks:
+  GORULE:0000002:
+    sql: |
+      SELECT id AS annotation_id FROM annotations
+      WHERE negation AND ontology_class_id IN ('GO:0005488', 'GO:0005515')
+    note: Direct NOT annotations only; NOT annotations to descendants of binding are allowed.
+
+  GORULE:0000005:
+    sql: |
+      SELECT id AS annotation_id FROM annotations
+      WHERE ontology_class_id IN ('GO:0005488', 'GO:0005515')
+        AND evidence_code IN ('IEA', 'ISS', 'ISO', 'ISM', 'ISA', 'IBA', 'RCA')
+    note: Direct annotations only; descendants of binding may use these evidence codes.
+
+  GORULE:0000006:
+    sql: |
+      SELECT a.id AS annotation_id FROM annotations a JOIN terms t ON t.id = a.ontology_class_id
+      WHERE a.evidence_code IN ('IEP', 'HEP') AND a.assigned_by <> 'GOC' AND t.aspect <> 'P'
+    note: >-
+      Tests the term's namespace in the loaded ontology, not GAF column 9. As in ontobio,
+      annotations assigned by GOC are exempt, although the go-site description no longer
+      mentions this. Terms missing from the ontology are not flagged.
+
+  GORULE:0000007:
+    sql: |
+      SELECT id AS annotation_id FROM annotations
+      WHERE evidence_code = 'IPI' AND list_contains(is_a_closure, 'GO:0003824')
+    note: Catalytic activity and its is_a descendants (reflexive), following ontobio.
+
+  GORULE:0000008:
+    sql: |
+      SELECT a.id AS annotation_id FROM annotations a JOIN terms t ON t.id = a.ontology_class_id
+      WHERE list_contains(t.subsets, 'gocheck_do_not_annotate')
+         OR (a.evidence_code <> 'IEA' AND list_contains(t.subsets, 'gocheck_do_not_manually_annotate'))
+    note: >-
+      Any annotation to a gocheck_do_not_annotate term, and non-IEA annotations to a
+      gocheck_do_not_manually_annotate term, following ontobio.
+
+  GORULE:0000013:
+    fail_mode: mixed
+    requires: [go_taxon_constraints, taxon_ancestors]
+    sql: |
+      WITH pairs AS (
+        SELECT DISTINCT ontology_class_id, taxon_id FROM annotations
+        WHERE NOT negation AND taxon_id IN (SELECT taxon_id FROM taxon_ancestors)
+      ),
+      term_constraints AS (
+        SELECT DISTINCT t.id AS ontology_class_id, c.constraint_type, c.taxon_id AS constraint_taxon
+        FROM terms t, UNNEST(t.isa_partof_closure) AS u(ancestor_id)
+        JOIN go_taxon_constraints c ON c.term_id = u.ancestor_id
+        WHERE t.id IN (SELECT ontology_class_id FROM pairs)
+      ),
+      failing AS (
+        SELECT DISTINCT p.ontology_class_id, p.taxon_id
+        FROM pairs p JOIN term_constraints c USING (ontology_class_id)
+        LEFT JOIN taxon_ancestors x ON x.taxon_id = p.taxon_id AND x.ancestor_id = c.constraint_taxon
+        WHERE (c.constraint_type = 'never_in' AND x.ancestor_id IS NOT NULL)
+           OR (c.constraint_type = 'only_in' AND x.ancestor_id IS NULL)
+      )
+      SELECT a.id AS annotation_id FROM annotations a JOIN failing f USING (ontology_class_id, taxon_id)
+      WHERE NOT a.negation
+    note: >-
+      Uses only_in_taxon (in_taxon) and never_in_taxon constraints from the GO-plus snapshot,
+      inherited by is_a and part_of descendants in go-basic, and the annotated subject's taxon
+      (first GAF column 13 value) placed in GO-plus's NCBITaxon import. NOT annotations are
+      exempt. ontobio filters failing non-experimental annotations (IBA, IKR, IRD, IC, ISA,
+      ISM, ISO, ISS, NAS, RCA, TAS, ND, IEA) and only reports experimental ones, so the rule is
+      mixed; go-site metadata says soft. The GO pipeline reasons over full GO-plus, so this
+      check can miss constraints that need other relations. Annotations whose taxon is not in
+      the taxon import are not evaluated; the build report lists those taxa.
+
+  GORULE:0000016:
+    fail_mode: soft
+    sql: |
+      SELECT id AS annotation_id FROM annotations
+      WHERE evidence_code = 'IC'
+        AND len(list_filter(regexp_extract_all(with_or_from, 'GO:[0-9]{7}'), x -> x <> ontology_class_id)) = 0
+    note: >-
+      IC needs at least one GO ID in with/from that differs from the annotated term.
+      The go-site metadata says hard, but ontobio runs this rule as soft, so annotations
+      that fail it remain in released files.
+
+  GORULE:0000017:
+    sql: |
+      SELECT id AS annotation_id FROM annotations
+      WHERE evidence_code = 'IDA' AND coalesce(with_or_from, '') <> ''
+
+  GORULE:0000018:
+    sql: |
+      SELECT id AS annotation_id FROM annotations
+      WHERE evidence_code = 'IPI' AND coalesce(with_or_from, '') = ''
+
+# Loaded taxa missing from GO-plus's NCBITaxon import, attached to their NCBI
+# Taxonomy parents (https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=160488).
+taxon_parents:
+  NCBITaxon:160488: NCBITaxon:303  # Pseudomonas putida KT2440 -> Pseudomonas putida
+  NCBITaxon:303: NCBITaxon:286  # Pseudomonas putida -> Pseudomonas

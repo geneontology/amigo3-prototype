@@ -2,10 +2,13 @@
 
 import hashlib
 import re
+import time
 from urllib.parse import urlparse
 
 import pytest
 from playwright.sync_api import expect
+
+from tests.browser.links import stored_params
 
 
 def open_results(page, collection, search=""):
@@ -68,8 +71,10 @@ def test_search_gene_reviews_provenance_and_return(page):
     expect(page.locator("#rows .row")).to_have_count(4)
 
 
-def test_annotation_review_facets_evidence_and_pagination(page):
-    open_results(page, "annotations")
+def test_annotation_review_facets_evidence_and_pagination(page, review_focus_url):
+    # The reviews feature shows review facets from the start; without that default they wait for focus.
+    page.goto(review_focus_url + "/?collection=annotations")
+    expect(page.locator("#rows .row").first).to_be_visible()
     expect(page.locator('[data-group="review"]')).to_have_count(0)
     first = page.locator("[data-record]").first.get_attribute("data-record")
     page.locator("#next").click()
@@ -265,9 +270,11 @@ def test_enrichment_from_shared_link_maps_inputs_and_links_terms(page):
     page.goto("/")
     page.get_by_role("navigation", name="Main navigation").get_by_role("link", name="Enrichment").click()
     expect(page.locator("#species option")).to_have_count(2)
-    page.goto("/enrichment?genes=GENE1,GENE2,nope,GENE1&species=human&aspect=F&min=1")
+    # A prefill link keeps the input as written; Run maps it (a running link is normalized).
+    page.goto("/enrichment?genes=GENE1,GENE2,nope,GENE1&species=human&aspect=F&min=1&run=0")
+    expect(page.locator("#genes")).to_have_value("GENE1\nGENE2\nnope\nGENE1")  # Prefilled before Run.
+    page.locator("#enrichment-form button[type=submit]").click()
     expect(page.locator("#enrichment-results")).to_be_visible()
-    expect(page.locator("#genes")).to_have_value("GENE1\nGENE2\nnope\nGENE1")
     mapping = page.locator("#mapping-body")
     expect(mapping.locator(".mapping-group", has_text="Analysed (1)")).to_contain_text("GENE1")
     expect(mapping.locator(".mapping-group", has_text="No qualifying annotation")).to_contain_text("GENE2")
@@ -278,8 +285,10 @@ def test_enrichment_from_shared_link_maps_inputs_and_links_terms(page):
     page.locator("#show-all").check()
     expect(page.locator("#term-table tbody tr").first.locator("a").first).to_be_visible()
     page.locator("#aspect").select_option("P")
+    before = page.url
     page.locator("#enrichment-form button[type=submit]").click()
-    expect(page).to_have_url(re.compile(r"aspect=P"))
+    expect(page).not_to_have_url(before)  # A different query gets a different short link.
+    assert "aspect" not in stored_params(page)  # P is the default, so the query omits it.
     page.locator("#aspect").select_option("F")
     page.locator("#enrichment-form button[type=submit]").click()
     expect(page.locator("#term-table tbody tr").first.locator("a").first).to_be_visible()
@@ -310,7 +319,7 @@ def test_enrichment_mgsa_reports_posteriors(page):
     expect(page.locator("#method")).to_contain_text("Model-based (MGSA")
     page.locator("#show-all").check()
     expect(page.locator("#term-table tbody tr").first.locator("td").nth(6)).to_have_text(
-        re.compile(r"^[01]\.\d{3}$")
+        re.compile(r"^[01]\.\d{3}(unstable: [01]\.\d\d–[01]\.\d\d)?$")
     )
     # Switching back restores the FDR threshold and drops the method from the link.
     page.locator("#analysis-method").select_option("hypergeometric")
@@ -318,6 +327,37 @@ def test_enrichment_mgsa_reports_posteriors(page):
     page.locator("#enrichment-form button[type=submit]").click()
     expect(page.locator("#score-column")).to_have_text("FDR")
     expect(page).not_to_have_url(re.compile(r"method="))
+
+
+def test_enrichment_mgsa_marks_terms_whose_chains_disagree(page):
+    # Set one term's chains around the threshold, and the others' well below it, in the real response.
+    def disagree(route):
+        data = route.fetch().json()
+        data["terms"][0].update(posterior=0.55, posterior_sd=0.3, posterior_min=0.04, posterior_max=0.93)
+        for term in data["terms"][1:]:
+            term.update(posterior=0.02, posterior_sd=0.01, posterior_min=0.01, posterior_max=0.04)
+        route.fulfill(json=data)
+
+    page.route(
+        "**/api/enrichment",
+        lambda route: disagree(route) if route.request.method == "POST" else route.continue_(),
+    )
+    page.goto("/enrichment?genes=GENE1&species=human&aspect=F&min=1&method=mgsa")
+    page.locator("#show-all").check()
+    scores = page.locator("#term-table tbody tr td:nth-child(7)")
+    expect(scores.first).to_have_text("0.550unstable: 0.04–0.93")
+    expect(page.locator("#term-table .unstable")).to_have_count(1)
+    expect(page.locator("#term-note")).to_contain_text("1 terms unstable at this threshold")
+    expect(page.locator("#term-note")).to_contain_text("8 sampling chains disagree")
+    with page.expect_download() as download:
+        page.locator("#download").click()
+    lines = download.value.path().read_text().splitlines()
+    header, first = (line.split("\t") for line in [x for x in lines if not x.startswith("#")][:2])
+    row = dict(zip(header, first, strict=True))
+    assert [row[f"posterior{k}"] for k in ("", "_sd", "_min", "_max")] == ["0.55", "0.3", "0.04", "0.93"]
+    # Far from the threshold the spread cannot change whether the term passes.
+    page.locator("#threshold").fill("0.1")
+    expect(page.locator("#term-table .unstable")).to_have_count(0)
 
 
 def test_enrichment_mgsa_links_merged_gocam_models_to_model_pages(page):
@@ -335,3 +375,134 @@ def test_enrichment_mgsa_links_merged_gocam_models_to_model_pages(page):
     page.locator("#show-all").check()
     twin = page.locator("#term-table tbody").get_by_role("link", name="Twin model")
     expect(twin).to_have_attribute("href", "/gocams/gomodel%3Atwin")
+
+
+def fail_queries(page):
+    page.route(
+        "**/api/query", lambda route: route.fulfill(status=503, json={"detail": "Search backend down"})
+    )
+
+
+def test_double_previous_cannot_leave_the_first_page(page):
+    open_results(page, "annotations")
+    page.locator("#next").click()
+    expect(page.locator("#page-label")).to_contain_text("Page 2")
+
+    def slow(route):
+        time.sleep(0.4)
+        route.continue_()
+
+    page.route("**/api/query", slow)
+    page.evaluate("for (let i = 0; i < 2; i++) document.querySelector('#previous').click()")
+    expect(page.locator("#page-label")).to_contain_text("Page 1 · 25 shown")
+    expect(page.locator("#previous")).to_be_disabled()
+    page.unroute("**/api/query")
+    page.locator("#next").click()
+    expect(page.locator("#page-label")).to_contain_text("Page 2")
+    expect(page.locator("#previous")).to_be_enabled()
+
+
+@pytest.mark.parametrize("filters", ["null", "%7B%7D", "5", "%5Bnull%5D"])
+def test_malformed_filters_parameter_is_ignored(page, filters):
+    page.goto("/?filters=" + filters)
+    expect(page.locator("#rows .row")).to_have_count(4)
+    expect(page.locator("#error")).to_be_hidden()
+
+
+def test_result_pager_recovers_after_a_failed_page(page):
+    open_results(page, "annotations")
+    first = page.locator("[data-record]").first.get_attribute("data-record")
+    fail_queries(page)
+    page.locator("#next").click()
+    expect(page.locator("#error")).to_have_text("Search backend down")
+    expect(page.locator("#page-label")).to_contain_text("Page 1")
+    expect(page.locator("#next")).to_be_enabled()
+    expect(page.locator("#previous")).to_be_disabled()
+    page.unroute("**/api/query")
+    page.locator("#next").click()
+    expect(page.locator("#page-label")).to_contain_text("Page 2")
+    assert page.locator("[data-record]").first.get_attribute("data-record") != first
+    expect(page.locator("#error")).to_be_hidden()
+    fail_queries(page)
+    page.locator("#previous").click()
+    expect(page.locator("#error")).to_be_visible()
+    expect(page.locator("#previous")).to_be_enabled()
+    page.unroute("**/api/query")
+    page.locator("#previous").click()
+    expect(page.locator("#page-label")).to_contain_text("Page 1")
+    assert page.locator("[data-record]").first.get_attribute("data-record") == first
+
+
+def test_quick_page_turns_then_failure_return_to_the_page_on_screen(page):
+    cursors = []
+
+    def three_pages(route):
+        # The fixture has two pages; reuse a real cursor so the pager offers a third.
+        result = route.fetch().json()
+        if result.get("next_cursor"):
+            cursors.append(result["next_cursor"])
+        elif cursors:
+            result["next_cursor"] = cursors[0]
+        route.fulfill(json=result)
+
+    page.route("**/api/query", three_pages)
+    open_results(page, "annotations")
+    for label in ("Page 2", "Page 3"):
+        page.locator("#next").click()
+        expect(page.locator("#page-label")).to_contain_text(label)
+    page.unroute("**/api/query")
+    on_screen = page.locator("[data-record]").first.get_attribute("data-record")
+
+    held = []
+
+    def hold_first_then_fail(route):
+        # Leave the first request open so the second click aborts it in flight.
+        if not held:
+            held.append(route)
+            return
+        route.fulfill(status=503, json={"detail": "Search backend down"})
+
+    page.route("**/api/query", hold_first_then_fail)
+    # The second click aborts the first request while it is still in flight.
+    page.locator("#previous").click()
+    page.locator("#previous").click()
+    expect(page.locator("#error")).to_have_text("Search backend down")
+    assert len(held) == 1
+    page.unroute("**/api/query")
+    assert page.locator("[data-record]").first.get_attribute("data-record") == on_screen
+    # Page 3 is still on screen, so one Previous goes to page 2, not page 1.
+    page.locator("#previous").click()
+    expect(page.locator("#page-label")).to_contain_text("Page 2")
+
+
+def test_term_pager_recovers_after_a_failed_page(page):
+    page.goto("/terms/GO:0016301#annotations")
+    expect(page.locator("#term-page")).to_have_text("Page 1")
+    fail_queries(page)
+    page.locator("#term-next").click()
+    expect(page.locator("#term-annotation-status")).to_have_text("Search backend down")
+    expect(page.locator("#term-next")).to_be_enabled()
+    expect(page.locator("#term-prev")).to_be_disabled()
+    page.unroute("**/api/query")
+    page.locator("#term-next").click()
+    expect(page.locator("#term-page")).to_have_text("Page 2")
+    expect(page.locator("#term-annotation-status")).to_have_text("33 matching annotations")
+    expect(page.locator("#term-prev")).to_be_enabled()
+
+
+def test_term_tab_history_keeps_the_annotation_page(page):
+    page.goto("/terms/GO:0016301#annotations")
+    page.locator("#term-next").click()
+    expect(page.locator("#term-page")).to_have_text("Page 2")
+    page.get_by_role("tab", name="Ontology (").click()
+    expect(page.locator("#panel-annotations")).to_be_hidden()
+    queries = []
+    page.on("request", lambda request: queries.append(request.url) if "/api/query" in request.url else None)
+    page.go_back()
+    expect(page.locator("#panel-annotations")).to_be_visible()
+    page.wait_for_timeout(300)
+    expect(page.locator("#term-page")).to_have_text("Page 2")
+    assert not queries
+    # A history entry with different filters still restores them.
+    page.locator("#include-not").uncheck()
+    expect(page.locator("#term-annotation-status")).to_have_text("32 matching annotations")

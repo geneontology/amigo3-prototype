@@ -1,6 +1,6 @@
 const AmigoGenePredictions = (() => {
   const $ = id => document.getElementById(id);
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const {esc, fetchJSON} = AmigoCommon;
   function mount(gene, build) {
     let selected=new Set(), offset=0, serial=0;
     const size=50;
@@ -11,9 +11,7 @@ const AmigoGenePredictions = (() => {
       $('gene-prediction-previous').disabled=true; $('gene-prediction-next').disabled=true;
       const params=new URLSearchParams({view:build,status:[...selected].join(','),offset,size});
       try {
-        const response=await fetch(`/api/predictions/gene/${encodeURIComponent(gene)}?${params}`);
-        const result=await response.json();
-        if (!response.ok) throw new Error(result.detail || 'Unable to load predictions');
+        const result=await fetchJSON(`/api/predictions/gene/${encodeURIComponent(gene)}?${params}`,{},'Unable to load predictions');
         if (request!==serial) return;
         const categories=result.facets.status || [];
         const total=categories.reduce((n,b)=>n+b.count,0);

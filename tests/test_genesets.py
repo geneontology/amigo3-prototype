@@ -52,6 +52,43 @@ def mock_client(calls=None, status=200):
     return GenesetClient("https://mygeneset.test/v1", transport=httpx.MockTransport(handler))
 
 
+@pytest.mark.parametrize(
+    "identifier",
+    [
+        "GO_0006281_9606?fields=genes",
+        "GO_0006281_9606#fragment",
+        "../query?q=source:go",
+        "WP_LIVE/../GO_0006281_9606",
+        "a/b",
+    ],
+)
+def test_identifier_cannot_change_the_upstream_path_or_query(identifier):
+    calls = []
+    with pytest.raises(KeyError):  # No such set; never a different endpoint or a narrowed document.
+        mock_client(calls).get(identifier)
+    url = calls[-1].url
+    assert url.path == "/v1/geneset/" + identifier and not url.query and not url.fragment
+    assert url.raw_path.decode().count("/") == 3 and ".." not in url.raw_path.decode().split("/")
+
+
+@pytest.mark.parametrize("identifier", ["", ".", ".."])
+def test_dot_segment_identifiers_are_not_requested(identifier):
+    calls = []
+    with pytest.raises(KeyError):
+        mock_client(calls).get(identifier)
+    assert not calls
+
+
+def test_ordinary_identifiers_reach_upstream_unchanged():
+    calls = []
+    client = mock_client(calls)
+    assert client.get("WP_LIVE")["_id"] == "WP_LIVE"
+    assert go_derived(client.get("GO_0006281_9606"))
+    with pytest.raises(KeyError):
+        client.get("GO:0006281_9606")
+    assert calls[-1].url.raw_path == b"/v1/geneset/GO:0006281_9606"
+
+
 def test_member_candidates_prefer_stable_identifiers():
     assert member_candidates(
         {

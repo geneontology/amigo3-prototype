@@ -2,21 +2,28 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
-import mimetypes
+import os
 import re
 from collections import defaultdict
+from functools import partial
 from pathlib import Path
-from urllib.parse import quote, unquote, urlencode, urlsplit
+from urllib.parse import quote, unquote, urlencode
 
-import duckdb
 import pyarrow as pa
-import yaml
 from markdown_it import MarkdownIt
 
+from amigo3.db import open_build
+from amigo3.loading import (
+    capture_asset,
+    gene_aliases,
+    linked_path,
+    load_table,
+    split_frontmatter,
+    split_link,
+)
 from amigo3.parse import normalize_id
-from amigo3.reports import render_markdown
+from amigo3.reports import headings, render_markdown
 
 STRINGS = ("id", "label", "description", "kind", "maturity", "source_path", "search_text")
 LISTS = (
@@ -71,13 +78,8 @@ RELATIONS = {
 
 
 def parse_project(raw):
-    text = raw.replace("\r\n", "\n").lstrip("\ufeff")
-    match = re.match(r"^---\n(.*?)\n---\s*\n", text, re.S)
-    if match:
-        metadata = yaml.load(match[1], Loader=yaml.CSafeLoader)
-        if isinstance(metadata, dict):
-            return metadata, text[match.end() :].strip()
-    return {}, text.strip()
+    metadata, text = split_frontmatter(raw)
+    return metadata, text.strip()
 
 
 def strings(value):
@@ -117,7 +119,7 @@ def link_texts(body):
 
 def display_path(key, target, stem):
     """A path distinguishing same-named files, relative to the project's own folder."""
-    return (key or urlsplit(target).path or target).removeprefix("projects/" + stem + "/")
+    return (key or split_link(target).path or target).removeprefix("projects/" + stem + "/")
 
 
 def destinations(metadata, body):
@@ -146,19 +148,12 @@ def destinations(metadata, body):
 
 
 def local_path(root, page, target):
-    parsed = urlsplit(target)
+    parsed = split_link(target)
     if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith("/"):
         return None
     name = unquote(parsed.path)
-    path = (
-        (
-            root
-            if name.startswith(("genes/", "modules/", "gocams/", "interpro/", "projects/", "rules/"))
-            else page.parent
-        )
-        / name
-    ).resolve()
-    return path if path.is_relative_to(root.resolve()) else None
+    top = name.startswith(("genes/", "modules/", "gocams/", "interpro/", "projects/", "rules/"))
+    return linked_path(root if top else page.parent, name, root)
 
 
 def input_paths(root):
@@ -168,7 +163,7 @@ def input_paths(root):
         for target in destinations(metadata, body):
             path = local_path(root, page, target)
             # Only explicitly referenced files; no recursive copying of analyses.
-            if path and path.is_file():
+            if path and os.path.isfile(path):
                 paths.add(path)
     return sorted(paths)
 
@@ -220,13 +215,9 @@ def people_and_dates(metadata):
 
 def load_projects(db, root, expected, work):
     db.execute("CREATE TABLE project_documents(id VARCHAR, document_json VARCHAR)")
-    paths, aliases, gene_paths, symbols = {}, defaultdict(set), defaultdict(set), defaultdict(set)
-    for gene, symbol, species, ids in db.execute(
-        "SELECT id, symbol, species, identifiers FROM genes"
-    ).fetchall():
+    paths, aliases, gene_paths, symbols = {}, gene_aliases(db), defaultdict(set), defaultdict(set)
+    for gene, symbol, species in db.execute("SELECT id, symbol, species FROM genes").fetchall():
         symbols[species, symbol].add(gene)
-        for alias in ids:
-            aliases[normalize_id(alias)].add(gene)
     for gene, review_paths in db.execute("SELECT gene_id, review_path FROM gene_reviews").fetchall():
         for path in review_paths.split("|"):
             gene_paths[path].add(gene)
@@ -253,28 +244,12 @@ def load_projects(db, root, expected, work):
             paths[str(Path(path).with_suffix(".html"))] = record
     records, documents, asset_rows = [], [], {}
     assets = work / "report-assets"
-
-    def capture(path, name, role):
-        raw = path.read_bytes()
-        checksum = hashlib.sha256(raw).hexdigest()
-        if expected.get(str(path.relative_to(root))) != checksum:
-            raise ValueError(f"Project source changed during build: {path}")
-        (assets / checksum).write_bytes(raw)
-        media = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
-        asset_rows[checksum] = (checksum, path.name, media)
-        return dict(
-            path=name,
-            filename=path.name,
-            role=role,
-            available=True,
-            sha256=checksum,
-            media_type=media,
-            url="/api/report-assets/" + checksum,
-        )
-
+    capture = partial(
+        capture_asset, root=root, expected=expected, assets=assets, rows=asset_rows, label="Project source"
+    )
     for page in discover(root):
         relative = str(page.relative_to(root))
-        source = capture(page, page.name, "source")
+        source = capture(page, name=page.name, role="source")
         metadata, body = parse_project((assets / source["sha256"]).read_text(encoding="utf-8-sig"))
         identifier = "PROJECT:" + page.stem
         heading = re.search(r"^#\s+(.+)", body, re.M)
@@ -362,13 +337,13 @@ def load_projects(db, root, expected, work):
                 link_map[target] = "/" + collection + "/" + quote(target_id, safe="")
                 natives[target] = dict(path=target, url=link_map[target], available=True, **info)
                 continue
-            parsed = urlsplit(target)
+            parsed = split_link(target)
             if parsed.scheme in ("http", "https"):
                 resources.append(
                     dict(path=target, title=title, url=target, external=True, available=True, **info)
                 )
-            elif path and path.is_file():
-                file = capture(path, target, title)
+            elif path and os.path.isfile(path):
+                file = capture(path, name=target, role=title)
                 resources.append({**file, **info})
                 link_map[target] = file["url"]
             elif path:
@@ -402,9 +377,7 @@ def load_projects(db, root, expected, work):
             )
         )
     table = pa.Table.from_pylist(records, schema=SCHEMA)
-    db.register("_projects", table)
-    db.execute("CREATE TABLE projects AS SELECT * FROM _projects")
-    db.unregister("_projects")
+    load_table(db, "projects", table)
     db.execute("""UPDATE rules SET project_ids = linked.ids FROM (
         SELECT rule_id, list(id ORDER BY id) AS ids FROM
         (SELECT id, unnest(rule_ids) AS rule_id FROM projects) GROUP BY rule_id
@@ -421,7 +394,7 @@ def load_projects(db, root, expected, work):
 
 
 def project_detail(path, record):
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         document = json.loads(
             db.execute("SELECT document_json FROM project_documents WHERE id=?", [record["id"]]).fetchone()[0]
         )
@@ -441,26 +414,30 @@ def project_detail(path, record):
             )
             related[collection] = dict(total=len(ids), items=rows, field=field)
     body = document.pop("body")
-    files = [r for r in document["resources"] if not r.get("external") and r.get("available")]
+    # Targets are kept as written; the renderer looks links up percent-decoded.
+    files = [
+        {**r, "path": unquote(r["path"])}
+        for r in document["resources"]
+        if not r.get("external") and r.get("available")
+    ]
     files += [
-        dict(path=target, url=url, available=True, media_type="text/plain")
+        dict(path=unquote(target), url=url, available=True, media_type="text/plain")
         for target, url in document.pop("links").items()
-        if not any(f["path"] == target for f in files)
+        if not any(f["path"] == unquote(target) for f in files)
     ]
     # Preserve project-local section links using the reader's generated heading IDs.
     slugs = defaultdict(int)
-    for token in MarkdownIt("js-default").parse(body):
-        if token.type == "inline" and token.map and body.splitlines()[token.map[0]].startswith("#"):
-            slug = re.sub(r"[^\w\s-]", "", token.content.lower()).replace(" ", "-")
-            suffix = "-" + str(slugs[slug]) if slugs[slug] else ""
-            slugs[slug] += 1
-            files.append(
-                dict(
-                    path="#" + slug + suffix,
-                    url=f"#project-heading-{sum(slugs.values()) - 1}",
-                    available=True,
-                    media_type="text/plain",
-                )
+    for index, (_, inline) in enumerate(headings(MarkdownIt("js-default").parse(body))):
+        slug = re.sub(r"[^\w\s-]", "", inline.content.lower()).replace(" ", "-")
+        suffix = "-" + str(slugs[slug]) if slugs[slug] else ""
+        slugs[slug] += 1
+        files.append(
+            dict(
+                path="#" + slug + suffix,
+                url=f"#project-heading-{index}",
+                available=True,
+                media_type="text/plain",
             )
+        )
     html, toc = render_markdown(body, files, prefix="project")
     return dict(record=record, **document, html=html, toc=toc, related=related)

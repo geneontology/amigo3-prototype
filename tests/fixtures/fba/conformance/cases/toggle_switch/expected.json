@@ -1,0 +1,234 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "left": false,
+   "right": true
+  },
+  "gpr_capacities": {},
+  "mass_balance_residuals": {},
+  "reaction_bounds": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "reaction_fluxes": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "total_export_flux": 0,
+  "total_uptake_flux": 0,
+  "transition_fluxes": []
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [],
+  "entry_reactions": [],
+  "gpr_elements": [],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "right"
+    ],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "left",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "Left repressor",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "left"
+    ],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "right",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "Right repressor",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   }
+  ],
+  "terminal_reactions": [],
+  "transitions": []
+ },
+ "ordering_connections": [],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "left": true,
+    "right": false
+   },
+   "gpr_capacities": {},
+   "mass_balance_residuals": {},
+   "reaction_bounds": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "reaction_fluxes": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "settings": {
+    "left": 0.5
+   },
+   "total_export_flux": 0,
+   "total_uptake_flux": 0,
+   "transition_fluxes": []
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "left": true,
+    "right": false
+   },
+   "gpr_capacities": {},
+   "mass_balance_residuals": {},
+   "reaction_bounds": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "reaction_fluxes": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "settings": {
+    "left": 2.0
+   },
+   "total_export_flux": 0,
+   "total_uptake_flux": 0,
+   "transition_fluxes": []
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "left": false,
+    "right": true
+   },
+   "gpr_capacities": {},
+   "mass_balance_residuals": {},
+   "reaction_bounds": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "reaction_fluxes": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "settings": {
+    "left": false
+   },
+   "total_export_flux": 0,
+   "total_uptake_flux": 0,
+   "transition_fluxes": []
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "left": false,
+    "right": true
+   },
+   "gpr_capacities": {},
+   "mass_balance_residuals": {},
+   "reaction_bounds": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "reaction_fluxes": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "settings": {
+    "right": 0.5
+   },
+   "total_export_flux": 0,
+   "total_uptake_flux": 0,
+   "transition_fluxes": []
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "left": false,
+    "right": true
+   },
+   "gpr_capacities": {},
+   "mass_balance_residuals": {},
+   "reaction_bounds": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "reaction_fluxes": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "settings": {
+    "right": 2.0
+   },
+   "total_export_flux": 0,
+   "total_uptake_flux": 0,
+   "transition_fluxes": []
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "left": true,
+    "right": false
+   },
+   "gpr_capacities": {},
+   "mass_balance_residuals": {},
+   "reaction_bounds": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "reaction_fluxes": {
+    "left": 0.0,
+    "right": 0.0
+   },
+   "settings": {
+    "right": false
+   },
+   "total_export_flux": 0,
+   "total_uptake_flux": 0,
+   "transition_fluxes": []
+  }
+ ],
+ "scenarios": [],
+ "skipped_connections": [],
+ "structure_problems": []
+}

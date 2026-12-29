@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import duckdb
-
 from amigo3.breakdowns import breakdown_result, histogram_result
+from amigo3.db import open_build
+from amigo3.errors import RequestError
 from amigo3.query import Query, decode_cursor, encode_cursor
-from amigo3.sorting import resolve_sort
+from amigo3.sorting import SearchMatch, WholeWords, resolve_sort
 
 
 class DuckBackend:
@@ -44,7 +44,8 @@ class DuckBackend:
                 expression = "(" + " OR ".join(f"list_contains({column}, ?)" for _ in f.values) + ")"
             else:
                 expression = f"{column} IN (" + ",".join("?" for _ in f.values) + ")"
-            clauses.append(f"NOT ({expression})" if f.op == "not_in" else expression)
+            # Like Solr's negative clause, not_in keeps records with no value at all.
+            clauses.append(f"NOT coalesce({expression}, false)" if f.op == "not_in" else expression)
             values.extend(f.values)
         return " AND ".join(clauses) or "TRUE", values
 
@@ -52,8 +53,8 @@ class DuckBackend:
         self.catalog.validate(query)
         position = decode_cursor(self.catalog.build_id, query) or 0
         if type(position) is not int or position < 0:
-            raise ValueError("Invalid local cursor")
-        with duckdb.connect(str(self.catalog.path / "integration.duckdb"), read_only=True) as db:
+            raise RequestError("Invalid local cursor")
+        with open_build(self.catalog.path) as db:
             where, values = self._where(query)
             total = db.execute(f'SELECT count(*) FROM "{query.collection}" WHERE {where}', values).fetchone()[
                 0
@@ -65,23 +66,31 @@ class DuckBackend:
             fields = self.catalog.collections[query.collection]["fields"]
             for clause in resolve_sort(self.catalog.collections[query.collection], query):
                 column = f'"{clause.field}"'
+                if isinstance(clause, WholeWords):
+                    words = str(clause.value).split()
+                    whole = "regexp_matches(search_text, '(?i)(^|[^[:alnum:]])' || regexp_escape(?) || '([^[:alnum:]]|$)')"
+                    ordering.append(f"({' AND '.join([whole] * len(words))}) DESC")
+                    sort_values += words
+                    continue
                 if clause.value is not None:
                     expression = (
-                        f"list_contains({column}, ?)"
+                        f"lower({column}) = lower(?)"
+                        if isinstance(clause, SearchMatch)
+                        else f"list_contains({column}, ?)"
                         if fields[clause.field]["multivalued"]
                         else f"{column} = ?"
                     )
                     column = f"coalesce({expression}, false)"
                     sort_values.append(clause.value)
                 else:
-                    # Match Solr's missing scalar values: 0/false for numeric
-                    # fields, before strings ascending and after descending.
+                    # Match Solr, which does not index empty strings: a missing number
+                    # sorts as 0, any other missing or empty value last in both directions.
                     kind = fields[clause.field]["type"]
-                    if kind in ("integer", "boolean"):
-                        column = f"coalesce({column}, {'0' if kind == 'integer' else 'false'})"
-                ordering.append(
-                    f"{column} {clause.direction} NULLS {'FIRST' if clause.direction == 'asc' else 'LAST'}"
-                )
+                    if kind == "integer":
+                        column = f"coalesce({column}, 0)"
+                    elif kind == "string":
+                        column = f"NULLIF({column}, '')"
+                ordering.append(f"{column} {clause.direction} NULLS LAST")
             cursor = db.execute(
                 f'SELECT {columns} FROM "{query.collection}" WHERE {where} ORDER BY {", ".join(ordering)} LIMIT ? OFFSET ?',
                 [*values, *sort_values, query.page.size, position],

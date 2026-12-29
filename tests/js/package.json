@@ -1,0 +1,12 @@
+{
+  "name": "amigo3-js-checks",
+  "private": true,
+  "description": "Lint for the browser scripts, which have no build step and need none of this to run.",
+  "scripts": {
+    "lint": "cd ../.. && eslint --config tests/js/eslint.config.mjs 'src/amigo3/web/*.js'"
+  },
+  "devDependencies": {
+    "eslint": "9.39.1",
+    "globals": "16.5.0"
+  }
+}

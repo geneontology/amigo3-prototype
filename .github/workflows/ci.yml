@@ -28,11 +28,17 @@ jobs:
           python-version: "3.12"
           enable-cache: true
       - name: Install locked dependencies
-        run: uv sync --locked --dev --extra chat
+        run: uv sync --locked --dev --extra chat --extra sequence-search --extra landscape
       - name: Python lint and formatting
         run: |
           uv run --no-sync ruff check .
           uv run --no-sync ruff format --check .
+      - name: Python types
+        run: uv run --no-sync mypy
+      - name: JavaScript lint
+        run: |
+          npm ci --prefix tests/js --no-audit --no-fund
+          npm run --prefix tests/js lint
       - name: JavaScript syntax
         run: |
           for file in src/amigo3/web/*.js; do
@@ -48,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.11", "3.12"]
+        python: ["3.11", "3.12", "3.13", "3.14"]
     services:
       solr:
         image: solr:9.9.0-slim
@@ -74,7 +80,7 @@ jobs:
           python-version: ${{ matrix.python }}
           enable-cache: true
       - name: Install locked dependencies
-        run: uv sync --locked --dev --extra chat
+        run: uv sync --locked --dev --extra chat --extra sequence-search --extra landscape
       # The Docker image keeps bundled configsets under its installation,
       # while Core Admin resolves named configsets under SOLR_HOME.
       - name: Prepare Solr configset for Core Admin
@@ -82,15 +88,53 @@ jobs:
           docker exec '${{ job.services.solr.id }}' sh -c \
             'mkdir -p /var/solr/data/configsets && cp -R /opt/solr/server/solr/configsets/_default /var/solr/data/configsets/'
       - name: Unit, API and Solr integration tests
-        run: uv run --no-sync pytest --ignore=tests/browser -q --tb=short
+        run: >-
+          uv run --no-sync pytest --ignore=tests/browser -q --tb=short
+          ${{ matrix.python == '3.12' && '--cov=src/amigo3 --cov=deploy --cov-report=' || '' }}
+      # For information only: there is no threshold, and the browser journeys are not counted.
+      - name: Coverage summary
+        if: matrix.python == '3.12'
+        run: |
+          { echo '### Coverage without the browser journeys'
+            uv run --no-sync coverage report --format=markdown --sort=cover --skip-covered
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Solr logs on failure
         if: failure()
         run: docker logs '${{ job.services.solr.id }}'
 
+  image:
+    name: Deploy image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Built, not pushed: a release builds its own (docs/deployment.md). The last step
+      # of the build imports the API, so a missing library fails here.
+      - name: Build the image
+        run: docker build --platform linux/amd64 -f deploy/Dockerfile .
+
   browser:
     name: Browser journeys (Chromium)
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    # Installing Chromium's system packages from the runner's apt mirror has taken
+    # up to 9 minutes; per-step limits below still bound each stage.
+    timeout-minutes: 40
+    # For tests/browser/test_solr.py; the other journeys use DuckDB.
+    services:
+      solr:
+        image: solr:9.9.0-slim
+        env:
+          SOLR_HEAP: 512m
+        ports:
+          - 8983:8983
+        options: >-
+          --health-cmd="curl --fail --silent http://localhost:8983/solr/admin/info/system"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+          --health-start-period=10s
     env:
       AMIGO3_TEST_BROWSER: "1"
       AMIGO3_BROWSER_ARTIFACTS: data/browser-failures
@@ -104,12 +148,35 @@ jobs:
           python-version: "3.12"
           enable-cache: true
       - name: Install locked dependencies
-        run: uv sync --locked --dev --extra chat
+        run: uv sync --locked --dev --extra chat --extra sequence-search --extra landscape
+      - name: Find Playwright version
+        id: playwright
+        run: echo "version=$(uv run --no-sync python -c 'from importlib.metadata import version; print(version("playwright"))')" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: browser-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
+      - name: Install Chromium system packages
+        timeout-minutes: 12
+        run: uv run --no-sync playwright install-deps chromium
       - name: Install Chromium
-        run: uv run --no-sync playwright install --with-deps chromium
+        if: steps.browser-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 5
+        run: uv run --no-sync playwright install chromium
+      - name: Prepare Solr configset for Core Admin
+        run: |
+          docker exec '${{ job.services.solr.id }}' sh -c \
+            'mkdir -p /var/solr/data/configsets && cp -R /opt/solr/server/solr/configsets/_default /var/solr/data/configsets/'
       - name: Browser journeys, mobile layouts and cached upgrades
+        # The suite takes about 9-10 minutes on a hosted runner; leave headroom under the job's 40.
+        timeout-minutes: 15
+        env:
+          AMIGO3_TEST_SOLR: http://127.0.0.1:8983/solr
         run: uv run --no-sync pytest tests/browser -q --tb=short
       - name: Agentic chat journeys with fixture agent
+        timeout-minutes: 5
         env:
           AMIGO3_BROWSER_CHANNEL: chromium
         run: uv run --no-sync python scripts/check_chat_browser.py

@@ -11,7 +11,8 @@ import pyarrow.parquet as pq
 import yaml
 
 from amigo3.breakdowns import configure_dashboard, configure_ranges
-from amigo3.sorting import configure_sorts, resolve_sort
+from amigo3.errors import RequestError
+from amigo3.sorting import WholeWords, configure_sorts, resolve_sort
 
 PRESENTATION = yaml.safe_load((Path(__file__).parent / "search.yaml").read_text())
 
@@ -41,10 +42,12 @@ class Catalog:
                 "reports": "ReportRecord",
                 "projects": "ProjectRecord",
                 "rules": "RuleRecord",
+                "go_rules": "GoRuleRecord",
                 "reactions": "ReactionRecord",
                 "chemicals": "ChemicalRecord",
                 "cell_types": "CellTypeRecord",
                 "differentiations": "DifferentiationRecord",
+                "term_patterns": "TermPatternRecord",
                 "reaction_participants": "ReactionParticipantRecord",
                 "references": "ReferenceRecord",
             }.get(name, "KnowledgeRecord")
@@ -76,6 +79,8 @@ class Catalog:
                             "facet", field.name in presentation.get("facets", [])
                         )
                     ),
+                    # Solr leaves these out of its index: they are returned, not queried.
+                    "indexed": field.name not in presentation.get("unindexed", []),
                 }
             self.collections[name] = {
                 **deepcopy(presentation),
@@ -116,49 +121,82 @@ class Catalog:
                     if config.get("facet_groups"):
                         config["facet_groups"][0]["fields"].insert(1, field)
 
+            # Older immutable snapshots predate newer facet fields (e.g. GO rules).
+            config["facets"] = [f for f in config["facets"] if f in fields]
+            config["columns"] = [c for c in config.get("columns", []) if c in fields]
+            if "facet_groups" in config:
+                for group in config["facet_groups"]:
+                    for key in ("fields", "more_fields"):
+                        if key in group:
+                            group[key] = [f for f in group[key] if f in fields]
+                config["facet_groups"] = [g for g in config["facet_groups"] if g["fields"]]
             configure_dashboard(config)
             configure_ranges(config)
 
+    def check_view(self, view):
+        if view and view != self.build_id:
+            raise RequestError("Requested view is not this server's pinned build")
+
     def validate(self, query):
-        if query.view and query.view != self.build_id:
-            raise ValueError("Requested view is not this server's pinned build")
+        self.check_view(query.view)
         if query.collection not in self.collections:
-            raise ValueError("Collection is not available in this build; rebuild with --repository")
+            raise RequestError("Collection is not available in this build; rebuild with --repository")
         fields = self.collections[query.collection]["fields"]
+        queried = [f.field for f in [*query.filters, *query.facets.values()]]
+        if not isinstance(query.sort, str):
+            queried += [clause.field for clause in query.sort]
+        queried += [f for b in query.breakdowns.values() for f in (b.field, b.split_by) if f]
+        queried += [f for h in query.histograms.values() for f in (h.field, h.y_field) if f]
+        values = [v for f in [*query.filters, *query.facets.values()] for v in f.values or []]
+        if not isinstance(query.sort, str):
+            values += [clause.value for clause in query.sort]
+        if "" in values:
+            # Solr does not index empty strings, so they would match on DuckDB and not on Solr.
+            raise RequestError(
+                "An empty string cannot be matched; to find records with a value, filter with op 'exists'"
+            )
+        for name in queried:
+            if name in fields and not fields[name]["indexed"]:
+                raise RequestError(
+                    f"{name} is not indexed: it is returned with each record, but cannot be filtered, "
+                    "counted or sorted on"
+                )
         for clause in resolve_sort(self.collections[query.collection], query):
+            if isinstance(clause, WholeWords):  # Added by the recommended sort, not requested.
+                continue
             field = fields.get(clause.field)
             if not field or clause.field == "search_text":
-                raise ValueError(f"Unknown or non-public sort field: {clause.field}")
+                raise RequestError(f"Unknown or non-public sort field: {clause.field}")
             if clause.value is None and field["multivalued"]:
-                raise ValueError("Sorting a multivalued field requires an exact value to rank")
+                raise RequestError("Sorting a multivalued field requires an exact value to rank")
             if clause.value is not None:
                 expected = {"string": str, "boolean": bool, "integer": int}[field["type"]]
                 if type(clause.value) is not expected:
-                    raise ValueError(f"Expected {field['type']} sort value for {clause.field}")
+                    raise RequestError(f"Expected {field['type']} sort value for {clause.field}")
         requested = (
             [f.field for f in query.filters] + [f.field for f in query.facets.values()] + (query.select or [])
         )
         for field in requested:
             if field not in fields or field == "search_text":
-                raise ValueError(f"Unknown or non-public field: {field}")
+                raise RequestError(f"Unknown or non-public field: {field}")
         for breakdown in query.breakdowns.values():
             for field in [breakdown.field, breakdown.split_by]:
                 if field is None:
                     continue
                 if field not in fields or not fields[field]["facetable"]:
-                    raise ValueError("Breakdowns require facetable fields")
+                    raise RequestError("Breakdowns require facetable fields")
                 if field == breakdown.split_by and fields[field]["multivalued"]:
-                    raise ValueError("Breakdown splits require single-valued facetable fields")
+                    raise RequestError("Breakdown splits require single-valued facetable fields")
         for histogram in query.histograms.values():
             for field in [histogram.field, histogram.y_field]:
                 if field is None:
                     continue
                 if field not in fields or fields[field]["type"] != "integer" or fields[field]["multivalued"]:
-                    raise ValueError("Histograms require single-valued integer fields")
+                    raise RequestError("Histograms require single-valued integer fields")
         for f in [*query.filters, *(f for f in query.facets.values() if f.values is not None)]:
             kind = fields[f.field]["type"]
             if getattr(f, "op", None) in ("gte", "lte", "between") and kind != "integer":
-                raise ValueError("Range filters require an integer field")
+                raise RequestError("Range filters require an integer field")
             for value in f.values:
                 valid = (
                     isinstance(value, str)
@@ -168,4 +206,4 @@ class Catalog:
                     else type(value) is int
                 )
                 if not valid:
-                    raise ValueError(f"Expected {kind} values for {f.field}")
+                    raise RequestError(f"Expected {kind} values for {f.field}")

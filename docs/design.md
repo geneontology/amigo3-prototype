@@ -59,7 +59,8 @@ publication pointer. The backend is private to the API. The frontend never emits
 Solr query syntax.
 
 The MVP uses full rebuilds and a single Solr core per build, containing typed
-collections. It retains old cores for reproducibility. Both the browser and API are
+collections ([Solr cores and schema](solr.md)). Old builds and their cores are kept
+until pruned after the next publish. Both the browser and API are
 read-only; there are no upstream writes or changeset application semantics yet.
 
 ## Gene pages and review context
@@ -120,8 +121,17 @@ assign functions to every family member. None of these adapters manufactures GAF
 rows or applies review decisions to upstream annotations.
 
 Models from all repository taxa can be browsed; local gene pages currently cover
-human and pombe. Full phylogenetic topology and changeset execution remain separate
-future work.
+human and pombe. Changeset execution remains separate future work.
+
+PANTHER's reconciled trees and ortholog calls come from versioned PANTHER release
+files, checksummed like every other source ([PANTHER trees and orthologs](panther.md)).
+Builds prune each full tree to the loaded species and keep a map from every
+collapsed node to where it collapsed. Orthologs are PANTHER's reference-genome calls
+(from the tree for species that file does not cover); paralogs and xenologs follow
+the event at the last common ancestor. Tree leaves map to loaded genes by explicit
+identifiers within one species, never by symbol. The tree viewer (`web/tree.js`) is
+AmiGO's own SVG renderer, so it can overlay AmiGO's annotations, IBA gain and loss
+nodes and links to local pages.
 
 ## Indexed assessments and progressive presentation
 

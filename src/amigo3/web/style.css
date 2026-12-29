@@ -36,7 +36,7 @@
   gap: 4px;
   font: 600 13px var(--font-heading);
 }
-.site-nav a { padding: 9px 12px; border-radius: var(--radius); }
+.site-nav a { padding: 9px 12px; border-radius: var(--radius); white-space: nowrap; }
 .site-nav a:hover { background: var(--surface-blue); text-decoration: none; }
 .site-nav a[aria-current='page'] { background: var(--surface-blue); color: var(--go-navy); }
 main { max-width: 1440px; margin: auto; padding: 24px 28px 40px; }
@@ -65,6 +65,15 @@ h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; color: var(--go-navy); 
 .examples { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 12px; color: #d6e0f3; margin: 10px 0 0; }
 .examples button { padding: 0; border: 0; background: none; color: white; text-decoration: underline; text-underline-offset: 3px; }
 .examples button:focus-visible { outline-color: var(--go-gold); }
+.examples a { color: white; text-decoration: underline; text-underline-offset: 3px; }
+.examples a:focus-visible { outline-color: var(--go-gold); }
+.examples .examples-more { color: #d6e0f3; }
+/* A featured record (docs/exemplars.yaml): what it shows and where to look. */
+.exemplar-note { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 12px 0 0; padding: 9px 14px; border-left: 4px solid var(--go-gold); background: #fff9e8; font-size: 14px; line-height: 1.5; }
+.exemplar-note-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b4a00; }
+.exemplar-note-look { color: var(--text-muted); }
+.retired-note { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 12px 0 0; padding: 9px 14px; border-left: 4px solid #b3261e; background: #fdecea; font-size: 14px; line-height: 1.5; }
+.retired-note-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8c1d18; }
 .tabs { display: flex; gap: 5px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
 .tabs button { padding: 10px 18px; margin-bottom: -1px; color: var(--go-blue); background: var(--surface-muted); border: 1px solid var(--border); border-bottom-color: var(--border); border-radius: 4px 4px 0 0; font-weight: 700; }
 .tabs button:hover { background: var(--surface-blue); }
@@ -76,6 +85,9 @@ aside { border: 1px solid var(--border); border-radius: var(--radius); min-width
 .filter-heading h2 { font: 700 14px var(--font-body); margin: 0; color: var(--go-navy); }
 .text-button { background: none; border: 0; padding: 0; color: var(--go-blue); font-size: 12px; }
 .text-button:hover { text-decoration: underline; }
+.chat-actions { margin: 6px 0 0; }
+.chat-actions:has(> .chat-about[hidden]) { display: none; }
+.reference-card > .chat-about, .annotation-review > .chat-about { display: block; margin: 2px 0 6px; }
 .facet { padding: 12px; border-bottom: 1px solid var(--border); }
 .facet h3 { color: var(--go-navy); font: 700 12px var(--font-body); text-transform: uppercase; letter-spacing: .4px; margin: 0 0 9px; }
 .facet label { display: flex; align-items: center; gap: 7px; font-size: 13px; margin: 6px 0; cursor: pointer; }
@@ -144,8 +156,11 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--s
 dialog .primary { border: 0; border-radius: var(--radius); background: var(--go-green); color: white; padding: 8px 14px; font-size: 13px; }
 .fine { color: var(--text-muted); font-size: 12px !important; }
 
-@media (max-width: 900px) {
+@media (max-width: 1520px) {
+  /* Room for the full nav and the View control without breaking labels. */
   .header-note { display: none; }
+  .site-nav { flex-wrap: wrap; justify-content: flex-end; }
+  .site-nav a { padding: 9px 8px; }
 }
 @media (max-width: 750px) {
   .header-inner { flex-wrap: wrap; gap: 9px; padding: 10px 16px; }
@@ -258,6 +273,12 @@ dialog .primary { border: 0; border-radius: var(--radius); background: var(--go-
 
 .sort-control { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
 .sort-control select { color: var(--text); background: white; border: 1px solid var(--border); border-radius: 3px; padding: 5px 8px; font-size: 12px; }
+.rule-badge { color: #8a2c0f; background: #fdece6; border: 1px solid #efc2b2; border-radius: 3px; padding: 0 5px; font-size: 11px; text-decoration: none; }
+.rule-badge:hover { text-decoration: underline; }
+.reference-status-badge { border-radius: 3px; padding: 0 5px; font-size: 11px; text-decoration: none; border: 1px solid; }
+.reference-status-badge:hover { text-decoration: underline; }
+.reference-status-retracted { color: #8b1a1a; background: #fbe1e1; border-color: #c25555; font-weight: 600; }
+.reference-status-concern { color: #784d15; background: #fff4e5; border-color: #e5c9a1; }
 .redundant-badge { color: #6b5320; background: #fef5e0; border: 1px solid #e6d2a4; border-radius: 3px; padding: 0 5px; font-size: 11px; }
 
 /* Quantitative range facets: a mini histogram above a two-thumb slider. */
@@ -275,3 +296,36 @@ dialog .primary { border: 0; border-radius: var(--radius); background: var(--go-
 .range-inputs { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--text-muted); }
 .range-inputs input { width: 0; flex: 1 1 0; min-width: 52px; padding: 4px 6px; border: 1px solid var(--border); border-radius: var(--radius); font: 12px var(--font-body); font-variant-numeric: tabular-nums; }
 .facet .range-note, .range-empty { display: block; margin: 6px 0 0; font-size: 11px; color: var(--text-muted); }
+
+/* View profile control (profile.js). */
+.profile-picker { position: relative; align-self: center; }
+.profile-picker > summary { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: var(--radius); list-style: none; }
+.profile-picker > summary::-webkit-details-marker { display: none; }
+.profile-picker > summary:hover, .profile-picker[open] > summary { background: var(--surface-blue); }
+.profile-kicker { color: var(--text-muted); font-weight: 400; }
+.profile-chip { padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-muted); color: var(--go-navy); white-space: nowrap; }
+.profile-chip:not([data-profile='public']) { border-color: var(--go-gold); background: #fdf3d2; }
+.profile-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(340px, calc(100vw - 32px)); padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); box-shadow: 0 6px 18px #00174f22; font: 400 13px/1.4 var(--font-body); color: var(--text); }
+.profile-menu fieldset { margin: 0 0 10px; padding: 0; border: 0; }
+.profile-menu legend { margin-bottom: 4px; font: 600 12px var(--font-heading); color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.profile-option { display: flex; gap: 8px; align-items: flex-start; padding: 5px 4px; border-radius: var(--radius); cursor: pointer; }
+.profile-option:hover { background: var(--surface-muted); }
+.profile-option input { margin-top: 3px; }
+.profile-option strong { display: block; color: var(--go-navy); }
+.profile-option small { display: block; color: var(--text-muted); }
+.profile-note { margin: 6px 0; color: var(--text-muted); font-size: 12px; }
+@media (max-width: 750px) {
+  /* Span the wrapped nav row instead of overflowing the screen edge. */
+  .site-nav { position: relative; }
+  .profile-picker { position: static; }
+  .profile-menu { left: 0; right: 0; width: auto; }
+}
+/* Pattern glyphs in search rows (glyphs.js). */
+.pattern-row-title { display: inline-flex; align-items: center; gap: 8px; }
+.pattern-row-title .pattern-glyph { flex: none; color: var(--go-navy); }
+/* A tab shared by several collections (search.yaml tab_group): pick one beneath it. */
+.tab-group { display: flex; flex-wrap: wrap; gap: 6px; margin: -10px 0 18px; }
+.tab-group button { border: 1px solid var(--border); background: var(--surface); color: var(--go-blue); border-radius: 16px; padding: 4px 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.tab-group button span { margin-left: 4px; font-weight: 400; font-size: 11px; color: var(--text-muted); }
+.tab-group button[aria-pressed='true'] { background: var(--go-blue); border-color: var(--go-blue); color: #fff; }
+.tab-group button[aria-pressed='true'] span { color: #e3e8f8; }

@@ -45,6 +45,7 @@
 .annotation-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: var(--surface-blue); border: 1px solid var(--border); border-bottom: 0; font-size: 12px; font-weight: 700; color: var(--go-navy); padding: 8px 14px; }
 .gene-annotation { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; padding: 14px; border: 1px solid var(--border); border-bottom: 0; background: white; }
 .gene-annotation:nth-of-type(even) { background: #f3f6fc; }
+.gene-annotation.without-review { grid-template-columns: minmax(0,1fr); }
 .gene-annotation:last-child { border-bottom: 1px solid var(--border); }
 .gene-annotation h4 { margin: 4px 0; font-size: 14px; color: var(--go-blue-dark); }
 .assertion-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -60,6 +61,11 @@
 .badge-core-close { background: #edf7f0; border-color: #c4e2cd; color: #2b663d; }
 .badge-iba-agree { background: #e7effc; border-color: #b4caf0; color: #1f468c; }
 .badge-redundant { background: #fef5e0; border-color: #e6d2a4; color: #6b5320; }
+.badge-rule { text-decoration: none; }
+.badge-rule:hover { text-decoration: underline; }
+.badge-rule-soft { background: #fdece6; border-color: #efc2b2; color: #8a2c0f; }
+.badge-rule-hard { background: #fbe1e1; border-color: #e3a3a3; color: #8b1a1a; }
+.reference-flag-note { font-size: 12px; margin: 6px 0 0; padding: 4px 8px; background: #fff4e5; border-left: 3px solid #e5c9a1; color: #4f3a17; }
 .core-card-top { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 .core-iba-badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 3px; padding: 2px 7px; border: 1px solid transparent; }
 .iba-exact { background: #e3f3e8; border-color: #a9d5b6; color: #1b592e; }
@@ -93,6 +99,7 @@
 .retain { background: #e4f0e6; color: #235d32; }
 .reconsider { background: #fff0d5; color: #775018; }
 .pending { background: #e9ecf2; color: #47546c; }
+.flagged { background: #fbe7e7; color: #8a1f1f; }
 .no-review { color: var(--text-muted); font-size: 12px; }
 .gene-page details { font-size: 12px; }
 .gene-page summary { color: var(--go-blue); padding: 5px 0; }
@@ -126,6 +133,9 @@
 .review-card, .reference-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin: 12px 0; background: white; }
 .review-card:target, .reference-card:target, .gene-annotation:target, .core-card:target { outline: 2px solid var(--go-blue); outline-offset: 2px; scroll-margin-top: 20px; }
 .reference-card h3 { margin: 0 0 8px; }
+.reference-card.is-flagged { border-left: 3px solid #c25555; }
+.card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+#reference-assessment { margin-top: 8px; padding: 6px; border: 1px solid var(--border); border-radius: 3px; }
 .reference-card p, #reference-tally { font-size: 13px; }
 .reference-search { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
 .reference-search input { padding: 8px; border: 1px solid var(--border); border-radius: 3px; flex: 1; min-width: 0; }

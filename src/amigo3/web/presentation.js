@@ -1,5 +1,5 @@
 /* Collection presentation rules; filters remain independent of display choices. */
-let resultRows=[], reviewCache=new Map(), presentationGeneration=0, expandReviews=false;
+let reviewCache=new Map(), presentationGeneration=0, expandReviews=false;
 function normalizeDisplay() {
   const config=catalog.collections[state.collection];
   if(state.display!=='custom' && !Object.hasOwn(config.display_presets || {},state.display)) state.display='compact';
@@ -36,7 +36,7 @@ function renderFacetPicker(onUpdate) {
   }
   if(!$('#facet-picker')) return;
   const omit=new Set(state.omitFacets || []), visible=layout.flatMap(g=>g.fields);
-  $('#facet-picker').innerHTML='<option value="">Select a field…</option>'+Object.entries(config.fields).filter(([id,f])=>f.facetable && !omit.has(id) && !visible.includes(id)).map(([id,f])=>`<option value="${esc(id)}">${esc(f.label)}</option>`).join('');
+  $('#facet-picker').innerHTML='<option value="">Select a field…</option>'+Object.entries(config.fields).filter(([id,f])=>f.facetable && !f.hidden && !omit.has(id) && !visible.includes(id)).map(([id,f])=>`<option value="${esc(id)}">${esc(f.label)}</option>`).join('');
   $('#facet-picker').onchange=()=>{if($('#facet-picker').value){state.facets=[...new Set([...state.facets,$('#facet-picker').value])];onUpdate();}};
 }
 function renderDisplayTools() {
@@ -88,6 +88,7 @@ function extraFields(row) {
   const config=catalog.collections[state.collection];
   return displayFields().filter(f=>f!=='assessments').map(f=>{
     const text=fieldValue(row[f]);
+    if(state.collection==='modules' && f==='dynamics_status' && row[f]) return `<div class="extra-field" data-field="${esc(f)}"><strong>${esc(config.display_fields[f])}</strong><a class="field-value" href="/modules/${encodeURIComponent(row.id)}#dynamics">${esc(text)}</a></div>`;
     const value=text.length>320?`<details class="field-value"><summary>${esc(text.slice(0,240))}… <span class="field-more">Show all</span></summary><span>${esc(text)}</span></details>`:`<span class="field-value">${esc(text)}</span>`;
     return `<div class="extra-field" data-field="${esc(f)}"><strong>${esc(config.display_fields[f])}</strong>${value}</div>`;
   }).join('');
@@ -100,7 +101,7 @@ function annotationExtras(row) {
   const fields=displayFields();
   let html=extraFields(row);
   if(fields.includes('assessments')) html+=row.has_annotation_review?'<div class="review-preview" aria-live="polite">Loading matching assessments…</div>':'<p class="no-assessment">'+(row.has_review?'Gene review available; no matching annotation assessment.':'No gene review in this snapshot.')+'</p>';
-  if(row.has_annotation_review) html+=`<details class="card-review" ${expandReviews && fields.includes('assessments')?'open':''}><summary>Review details (${number(row.review_count)})</summary><div class="review-detail-content"></div><p class="fine">Matched by subject, term, evidence, reference, negation and isoform. Relation, extensions and with/from are not adjudicated by this match.</p></details>`;
+  if(row.has_annotation_review && AmigoProfile.has('reviews')) html+=`<details class="card-review" ${expandReviews && fields.includes('assessments')?'open':''}><summary>Review details (${number(row.review_count)})</summary><div class="review-detail-content"></div><p class="fine">Matched by subject, term, evidence, reference, negation and isoform. Relation, extensions and with/from are not adjudicated by this match.</p></details>`;
   return html?`<div class="annotation-extra" data-annotation="${esc(row.id)}">${html}</div>`:'';
 }
 async function ensureReviews(ids) {
@@ -108,7 +109,7 @@ async function ensureReviews(ids) {
   if(missing.length){const result=await api('/api/annotation-reviews',{annotation_ids:missing,view:catalog.build_id});for(const [id,items] of Object.entries(result.assessments)) reviewCache.set(id,items);}
 }
 function renderResults(rows) {
-  resultRows=rows;const generation=++presentationGeneration;
+  const generation=++presentationGeneration;
   $('#rows').innerHTML=rows.length?rows.map(renderRow).join(''):'<div class="empty">No matches in this snapshot.<br>Try another identifier or reset the filters.</div>';
   document.querySelectorAll('[data-record]').forEach(b=>b.onclick=()=>showRecord(state.collection,b.dataset.record));
   if(state.collection==='annotations') document.querySelectorAll('#rows [data-record]').forEach(button=>{

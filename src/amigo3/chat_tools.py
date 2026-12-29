@@ -9,6 +9,8 @@ from pathlib import Path
 
 import duckdb
 
+from amigo3.fba import PARAMETERS, explain
+
 MAX_RESULT_BYTES = 100_000
 
 
@@ -47,7 +49,8 @@ class DuckTools:
                     if size > MAX_RESULT_BYTES:
                         truncated = True
                         break
-                    result_rows.append(json.loads(encoded))
+                    # JSON has no Infinity or NaN (as from 3/0): return them as text, nested ones too.
+                    result_rows.append(json.loads(encoded, parse_constant=str))
                 return {
                     "build_id": self.path.name,
                     "columns": columns,
@@ -80,20 +83,51 @@ class DuckTools:
     def manifest(self) -> dict:
         return json.loads((self.path / "manifest.json").read_text())
 
+    def module_flux(
+        self,
+        module: str,
+        scenario: str | None = None,
+        settings: dict[str, bool | float] | None = None,
+        uptake_rate: float = PARAMETERS["uptake_rate"],
+    ) -> dict:
+        """Solve a module's constraint-based (FBA) model under a scenario and/or knockouts."""
+        if not 0 <= uptake_rate <= 10_000 or len(settings or {}) > 200:
+            raise ValueError("Use an uptake_rate from 0 to 10000 and at most 200 settings")
+        for key, value in (settings or {}).items():
+            if not isinstance(value, bool) and not (isinstance(value, (int, float)) and 0 <= value <= 100):
+                raise ValueError(f"Setting {key!r} must be true, false or a level from 0 to 100")
+        identifier = module if module.startswith("MODULE:") else "MODULE:" + module
+        return {"build_id": self.path.name, **explain(self.path, identifier, scenario, settings, uptake_rate)}
 
-def create_server(build_path: Path):
+
+def create_server(build_path: Path, state_dir: Path | None = None):
     from mcp.server.fastmcp import FastMCP
     from mcp.types import ToolAnnotations
+
+    from amigo3.agent_tools import (
+        GET_DESCRIPTION,
+        LANDSCAPE_DESCRIPTION,
+        REVIEWS_DESCRIPTION,
+        SEQUENCES_DESCRIPTION,
+        THEMES_DESCRIPTION,
+        agent_tools,
+    )
 
     tools = DuckTools(build_path)
     server = FastMCP(
         "amigo3-duckdb",
         instructions=(
-            "Query the immutable AmiGO build using database_schema, query_sql and build_manifest. "
-            "Inspect schema first. Results are capped; use SQL aggregation for counts and explicit "
+            "Read the immutable AmiGO build. Prefer the structured tools: enrichment_themes for enrichment "
+            "results (pass the query_id from the context), gene_reviews for AI gene reviews, and amigo_get for "
+            "any AmiGO page or query ID as JSON. Use database_schema and query_sql for questions they do not "
+            "answer: inspect schema first. Results are capped; use SQL aggregation for counts and explicit "
             "ORDER BY/LIMIT/OFFSET for paging. Cite identifiers and build provenance. Keep NOT annotations, "
             "isoforms, evidence codes, and review context distinct; reviews do not replace annotations."
+            " For coverage questions (which areas of GO lack GO-CAMs, where a term sits among similar"
+            " terms), use landscape_coverage."
             " Before linking query results to UI tools such as enrichment, read ui_skill('ui-links')."
+            " For a module with a flux (FBA) model (modules.has_fba_model), module_flux solves a curated"
+            " scenario or your knockouts and reports the steady-state fluxes against the reference run."
         ),
     )
 
@@ -123,6 +157,55 @@ def create_server(build_path: Path):
         return tools.query(sql, limit)
 
     @server.tool(annotations=read_only)
+    def module_flux(
+        module: str,
+        scenario: str | None = None,
+        settings: dict[str, bool | float] | None = None,
+        uptake_rate: float = 100.0,
+    ) -> dict:
+        """Solve a module's steady-state flux (pFBA / E-Flux) model, for modules with has_fba_model.
+
+        module: a module id (MODULE:glycerol_metabolism). scenario: a curated scenario id; omit for
+        the unperturbed module. settings: element id -> false (knock out), true, or a level
+        (0.5 halves, 2 doubles) on reaction steps or gene levels (isozymes, subunits, variants),
+        applied on top of the scenario. Returns fluxes sorted by change against the reference run
+        (the scenario when settings add to one, else the unperturbed module), mass balance,
+        unmet curated expectations, and the elements and scenarios you can use. Call it once
+        without scenario or settings to discover them.
+        """
+        return tools.module_flux(module, scenario, settings, uptake_rate)
+
+    # Compact JSON text: a returned dict would be pretty-printed, nearly doubling it, and
+    # agents set aside tool output beyond about 25k tokens rather than read it.
+    def compact(value: dict) -> str:
+        return json.dumps(value, separators=(",", ":"), default=str)
+
+    @server.tool(annotations=read_only, description=GET_DESCRIPTION)
+    def amigo_get(url_or_id: str) -> str:
+        return compact(agent_tools(build_path, state_dir).get(url_or_id))
+
+    @server.tool(annotations=read_only, description=THEMES_DESCRIPTION)
+    def enrichment_themes(query: str, threshold: float = 0.05, terms: list[str] | None = None) -> str:
+        return compact(agent_tools(build_path, state_dir).enrichment_themes(query, threshold, terms))
+
+    @server.tool(annotations=read_only, description=SEQUENCES_DESCRIPTION)
+    def annotate_sequences(fasta: str, blast: bool = False, wait_seconds: float = 0) -> str:
+        return compact(agent_tools(build_path, state_dir).annotate_sequences(fasta, blast, wait_seconds))
+
+    @server.tool(annotations=read_only, description=REVIEWS_DESCRIPTION)
+    def gene_reviews(genes: list[str], species: str | None = None) -> str:
+        return compact(agent_tools(build_path, state_dir).gene_reviews(genes, species))
+
+    @server.tool(annotations=read_only, description=LANDSCAPE_DESCRIPTION)
+    def landscape_coverage(
+        aspect: str = "all",
+        species: str | None = None,
+        term: str | None = None,
+        terms: list[str] | None = None,
+    ) -> str:
+        return compact(agent_tools(build_path, state_dir).landscape_coverage(aspect, species, term, terms))
+
+    @server.tool(annotations=read_only)
     def build_manifest() -> dict:
         """Get the pinned build's counts and input provenance, including source checksums."""
         return tools.manifest()
@@ -133,8 +216,9 @@ def create_server(build_path: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, required=True)
+    parser.add_argument("--state", type=Path, help="Query store directory shared with the AmiGO server")
     args = parser.parse_args()
-    create_server(args.build).run(transport="stdio")
+    create_server(args.build, args.state).run(transport="stdio")
 
 
 if __name__ == "__main__":

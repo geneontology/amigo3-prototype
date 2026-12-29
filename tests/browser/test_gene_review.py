@@ -1,6 +1,7 @@
 """Full frozen reviews remain readable, linked, and safe on the gene page."""
 
 import json
+import re
 import shutil
 
 import pytest
@@ -39,7 +40,16 @@ def rich_review_data(browser_data, tmp_path_factory):
                     }
                 ],
             },
-            {"id": "PMID:999", "title": "A later kinase study", "findings": []},
+            {
+                "id": "PMID:999",
+                "title": "A later kinase study",
+                "findings": [],
+                "reference_review": {
+                    "relevance": "LOW",
+                    "correctness": "MISCITED",
+                    "review_notes": "Studies a paralog; see PMID:123.",
+                },
+            },
         ],
         core_functions=[
             {
@@ -54,11 +64,25 @@ def rich_review_data(browser_data, tmp_path_factory):
         ],
         functional_isoforms=[{"name": "Active splice class", "description": "Retains catalytic activity."}],
         alternative_products=[{"id": "P00001-2", "name": "2", "sequence_note": "Alternative sequence."}],
-        knowledge_gaps=[{"description": "The physiological substrate is unknown.", "gap_kind": ["BIOLOGY"]}],
+        knowledge_gaps=[
+            {
+                "gap_statement": "The physiological substrate is unknown.",
+                "boundary": "Activity on peptides is established.",
+                "gap_kind": ["BIOLOGY"],
+                "status": "OPEN",
+                "provenance": [{"reference_id": "PMID:123", "supporting_text": "Substrate remains unknown."}],
+            }
+        ],
         suggested_questions=[{"question": "Which substrate is used in vivo?", "experts": ["Expert curator"]}],
         suggested_experiments=[{"description": "Measure substrate turnover in cells."}],
         proposed_new_terms=[
-            {"proposed_name": "Specific kinase role", "proposed_definition": "A proposed activity."}
+            {
+                "proposed_name": "Specific kinase role",
+                "proposed_definition": "A proposed activity.",
+                "proposed_parent": {"id": "GO:0004672", "label": "protein kinase activity"},
+                "justification": "No existing term captures the acceptor.",
+                "supported_by": [{"reference_id": "PMID:123", "supporting_text": "Acceptor evidence quote."}],
+            }
         ],
         future_review_field={"note": "Preserve new schema content.", "count": 0, "verified": False},
     )
@@ -105,7 +129,7 @@ def test_complete_review_and_citation_navigation(page, rich_review_url, width):
     expect(first.locator(".propagation-review")).to_contain_text("FUNCTIONAL_DIVERGENCE")
     expect(first.locator(".propagation-review")).to_contain_text("Checked the ancestral node.")
     expect(first.get_by_role("link", name="PANTHER:PTN001147669", exact=True)).to_have_attribute(
-        "href", "/?collection=families&q=PANTHER%3APTN001147669"
+        "href", "/panther/PTN001147669"
     )
     first.locator(".review-reason > summary").click()
     expect(first.locator(".review-reason")).to_contain_text("A mechanistic uncertainty.")
@@ -114,7 +138,9 @@ def test_complete_review_and_citation_navigation(page, rich_review_url, width):
     expect(page.get_by_role("tabpanel", name="References (2)")).to_be_visible()
     card = page.locator(".reference-card").filter(has_text="Experimental kinase evidence")
     expect(card).to_be_in_viewport()
-    expect(card).to_contain_text("VERIFIED")
+    expect(card.locator(".card-badges")).to_have_text("verifiedhigh relevance")
+    expect(card).to_contain_text("Checked the experimental evidence.")
+    expect(card.locator(".reference-replacement")).to_contain_text("Replaced by PMID:999")
     expect(card).to_contain_text("Measured kinase activity.")
     expect(card).to_contain_text("DISPUTED")
     expect(card).to_contain_text("false")
@@ -222,7 +248,7 @@ def test_distinct_review_sources_keep_reference_assessments_separate(page, rich_
     core.locator("summary").click()
     core.get_by_role("link", name="PMID:123", exact=True).click()
     expect(page.locator(".reference-card:target")).to_contain_text("Independent source assessment")
-    expect(page.locator(".reference-card:target")).not_to_contain_text("VERIFIED")
+    expect(page.locator(".reference-card:target .card-badges")).to_have_count(0)
 
 
 def test_questions_tab_is_deep_linkable(page, rich_review_url):
@@ -239,6 +265,28 @@ def test_questions_tab_is_deep_linkable(page, rich_review_url):
     expect(page.locator("#" + anchor)).to_be_in_viewport()
 
 
+def test_standard_view_still_opens_shared_question_and_reference_links(page, rich_review_url):
+    page.goto(rich_review_url + "/genes/HGNC:1?profile=go_central#questions")
+    item = page.locator('#questions article[id^="suggested_experiments-"]').get_attribute("id")
+    page.goto(rich_review_url + "/genes/HGNC:1?profile=public")
+    expect(page.get_by_role("tab", name=re.compile(r"^(Questions|References)"))).to_have_count(0)
+    for anchor in ("questions", "experiments", item, "references"):
+        page.goto(f"{rich_review_url}/genes/HGNC:1?link={anchor}#{anchor}")
+        panel = "References" if anchor == "references" else "Questions & experiments"
+        expect(page.get_by_role("tabpanel", name=re.compile("^" + panel))).to_be_visible()
+        # Both document-only panels open, since questions cite the references.
+        expect(page.get_by_role("tab", name="Questions & experiments (2)")).to_be_visible()
+        expect(page.get_by_role("tab", name=re.compile(r"^References \("))).to_be_visible()
+        # The rest of the page stays Standard.
+        expect(page.locator(".profile-chip")).to_have_text("Standard")
+        expect(page.locator("#review-overview")).to_be_hidden()
+        expect(page.locator("#review-biology")).to_be_empty()
+        expect(page.locator("#core-functions .core-card:not(.iba-standin-card)")).to_have_count(0)
+        expect(page.locator("#review-coverage")).to_be_empty()
+        expect(page.locator(".annotation-review")).to_have_count(0)
+    expect(page.locator("#" + item)).to_be_attached()
+
+
 def test_questions_tab_hidden_without_suggestions(page, rich_review_url):
     def strip(route):
         response = route.fetch()
@@ -251,3 +299,62 @@ def test_questions_tab_hidden_without_suggestions(page, rich_review_url):
     expect(page.get_by_role("tab", name="Questions & experiments")).to_have_count(0)
     expect(page.locator("#questions")).to_be_hidden()
     expect(page.get_by_role("tabpanel", name="Core Functions (1)")).to_be_visible()
+
+
+def test_reference_assessments_are_badged_and_filterable(page, rich_review_url):
+    page.goto(rich_review_url + "/genes/HGNC:1#references")
+    expect(page.locator("#reference-tally")).to_have_text("2 of 2 references · 1 flagged by reviewer")
+    flagged = page.locator(".reference-card.is-flagged")
+    expect(flagged).to_have_count(1)
+    expect(flagged.locator(".card-badges .flagged")).to_have_text("miscited")
+    expect(flagged).to_contain_text("low relevance")
+    expect(flagged.locator(".reference-notes")).to_contain_text("Studies a paralog; see PMID:123.")
+    page.locator("#reference-assessment").select_option("flagged")
+    expect(page.locator(".reference-card")).to_have_count(1)
+    expect(page.locator(".reference-card")).to_contain_text("A later kinase study")
+    page.locator("#reference-assessment").select_option("VERIFIED")
+    expect(page.locator(".reference-card")).to_contain_text("Experimental kinase evidence")
+    expect(page.locator("#reference-tally")).to_contain_text("1 of 2 references")
+    # Following a citation clears the filter so the target is visible.
+    page.locator("#reference-assessment").select_option("flagged")
+    flagged.locator(".reference-notes").get_by_role("link", name="PMID:123", exact=True).click()
+    expect(page.locator("#reference-assessment")).to_have_value("")
+    expect(page.locator(".reference-card:target")).to_contain_text("Experimental kinase evidence")
+
+
+def test_proposed_terms_and_knowledge_gaps_have_structured_cards(page, rich_review_url):
+    page.goto(rich_review_url + "/genes/HGNC:1#overview")
+    proposed = page.locator('#review-biology article[id^="proposed_new_terms-"]')
+    expect(proposed.locator("h4")).to_have_text("Specific kinase role")
+    expect(proposed).to_contain_text("A proposed activity.")
+    expect(proposed.get_by_role("link", name="protein kinase activity")).to_have_attribute(
+        "href", "/terms/GO%3A0004672"
+    )
+    expect(proposed).to_contain_text("No existing term captures the acceptor.")
+    proposed.locator("summary").click()
+    expect(proposed).to_contain_text("Acceptor evidence quote.")
+    gap = page.locator('#review-biology article[id^="knowledge_gaps-"]')
+    expect(gap.locator("h4")).to_have_text("The physiological substrate is unknown.")
+    expect(gap.locator(".card-badges .action")).to_have_text(["open", "biology"])
+    expect(gap).to_contain_text("Activity on peptides is established.")
+    gap.locator("summary").click()
+    expect(gap).to_contain_text("Substrate remains unknown.")
+
+
+def test_review_sections_hidden_when_empty(page, rich_review_url):
+    def strip(route):
+        response = route.fetch()
+        data = response.json()
+        doc = data["reviews"][0]["document"]
+        doc.update(proposed_new_terms=[], knowledge_gaps=None)
+        for ref in doc["references"]:
+            ref.pop("reference_review", None)
+        route.fulfill(response=response, json=data)
+
+    page.route("**/api/genes/HGNC%3A1", strip)
+    page.goto(rich_review_url + "/genes/HGNC:1#references")
+    expect(page.locator(".reference-card")).to_have_count(2)
+    expect(page.locator("#reference-assessment")).to_be_hidden()
+    expect(page.locator(".reference-card .card-badges")).to_have_count(0)
+    expect(page.locator("#reference-tally")).to_have_text("2 of 2 references")
+    expect(page.locator('[id^="proposed-new-terms-"], [id^="knowledge-gaps-"]')).to_have_count(0)

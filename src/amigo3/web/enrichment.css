@@ -30,6 +30,7 @@
 #term-table tbody tr:nth-child(even) { background: #f3f6fc; }
 #term-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #term-table .term-id { display: block; font-size: 11px; color: var(--text-muted); }
+#term-table .unstable { display: block; font-size: 11px; color: #775018; }
 #term-table .gene-list { font-size: 12px; line-height: 1.6; min-width: 220px; }
 #term-table .gene-list a { margin-right: 6px; }
 .fold-bar { display: inline-block; height: 6px; margin-left: 6px; background: var(--go-blue); border-radius: 3px; vertical-align: middle; }

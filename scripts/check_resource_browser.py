@@ -48,10 +48,10 @@ def main():
                 page.locator("#term-annotations tbody tr").first.wait_for()
                 first = page.locator(".source-row").first.get_attribute("data-source")
                 page.locator("#term-next").click()
-                page.wait_for_function("document.querySelector('#term-page').textContent === 'Page 2'")
+                page.locator("#term-page:text-is('Page 2')").wait_for()
                 assert page.locator(".source-row").first.get_attribute("data-source") != first
                 page.locator("#term-scope").select_option("ontology_class_id")
-                page.wait_for_function("document.querySelector('#term-page').textContent === 'Page 1'")
+                page.locator("#term-page:text-is('Page 1')").wait_for()
                 page.locator(".source-row summary").first.click()
                 page.locator(".source-row pre").first.wait_for()
                 assert "GO:0016301" in page.locator(".source-row pre").first.inner_text()

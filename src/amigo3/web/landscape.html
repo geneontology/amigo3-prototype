@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GO landscape · AmiGO 3</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/landscape.css"></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="go-home" href="https://geneontology.org/" aria-label="Gene Ontology website"><img src="/assets/go-logo.png" alt="" width="43" height="43"></a><a class="brand" href="/">AmiGO <span class="three">3</span></a><span class="header-note">Gene Ontology browser</span><!-- site-nav current=/landscape --></div></header>
+<main id="main-content" class="landscape-page">
+  <div class="landscape-heading"><div><p class="eyebrow">GO term embeddings</p><h1>GO landscape</h1><p>Every GO term placed by the meaning of its text. Color it by annotations, GO-CAMs or reviews to see which regions of GO are well covered and where the gaps are. <a href="/help/landscape">How this map is made</a></p></div></div>
+  <div class="landscape-app">
+    <aside class="landscape-sidebar" aria-label="Landscape settings">
+      <label for="ls-projection">Map</label>
+      <select id="ls-projection"></select>
+      <label for="ls-species">Species</label>
+      <select id="ls-species"><option value="">All species</option></select>
+      <label for="ls-overlay">Color by</label>
+      <select id="ls-overlay"></select>
+      <button id="ls-gaps" class="ls-primary" type="button">Show GO-CAM gaps</button>
+      <label class="ls-check"><input id="ls-density" type="checkbox"> Density shading</label>
+      <label class="ls-check"><input id="ls-labels" type="checkbox" checked> Cluster labels</label>
+      <label class="ls-check"><input id="ls-obsolete" type="checkbox"> Obsolete terms</label>
+      <form id="ls-find" autocomplete="off"><label for="ls-query">Find a term</label><input id="ls-query" type="search" placeholder="Label or GO ID" list="ls-suggestions"><datalist id="ls-suggestions"></datalist></form>
+      <div id="ls-legend" aria-live="polite"></div>
+      <p class="fine">Drag to pan, scroll to zoom. Box or lasso selects terms; shift adds to the selection. Click a point to inspect it, double-click to open its page.</p>
+    </aside>
+    <section class="landscape-stage" aria-label="GO term map">
+      <div class="landscape-toolbar" role="toolbar" aria-label="Map tools">
+        <div class="ls-tools" role="radiogroup" aria-label="Pointer tool"><button data-tool="pan" aria-pressed="true">Pan</button><button data-tool="box" aria-pressed="false">Box select</button><button data-tool="lasso" aria-pressed="false">Lasso</button></div>
+        <button id="ls-fit" type="button">Fit</button><button id="ls-in" type="button" aria-label="Zoom in">+</button><button id="ls-out" type="button" aria-label="Zoom out">−</button>
+        <button id="ls-clear" type="button">Clear selection</button><button id="ls-png" type="button">PNG ↓</button>
+        <span id="ls-status" role="status" aria-live="polite">Loading the landscape…</span>
+      </div>
+      <p id="ls-error" role="alert" hidden></p>
+      <div id="ls-canvas" class="ls-canvas"><canvas id="ls-density-layer"></canvas><canvas id="ls-gl" role="img" aria-label="Scatter plot of GO terms; use Find a term or the inspector lists for keyboard access."></canvas><canvas id="ls-overlay-layer"></canvas><div id="ls-tooltip" hidden></div></div>
+    </section>
+    <aside id="ls-inspector" aria-label="Landscape inspector" aria-live="polite"><p>Loading…</p></aside>
+  </div>
+</main>
+<footer><div class="footer-links"><span>AmiGO 3 · Gene Ontology browser</span><a href="https://geneontology.org/">Gene Ontology ↗</a></div><span id="build"></span></footer>
+<script src="/common.js" defer></script>
+<script src="/landscape-plot.js" defer></script><script src="/landscape.js" defer></script>
+</body></html>

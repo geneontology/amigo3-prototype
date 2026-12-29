@@ -1,0 +1,2968 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "conjugative_pilus": true,
+   "envelope_core_complex": true,
+   "mating_pair_stabilization": true,
+   "substrate_coupling_protein": true,
+   "virb11_family_atpase": true,
+   "virb4_family_atpase": true
+  },
+  "gpr_capacities": {
+   "conjugative_pilus": 1.0,
+   "envelope_core_complex": 1.0,
+   "pilin_maturation_chaperone": 1.0,
+   "substrate_coupling_protein": 1.0,
+   "virb10_membrane_spanning_subunit": 1.0,
+   "virb11_atpase": 1.0,
+   "virb11_family_atpase": 1.0,
+   "virb2_pilin": 1.0,
+   "virb4_atpase": 1.0,
+   "virb4_family_atpase": 1.0,
+   "virb7_lipoprotein": 1.0,
+   "virb9_core_subunit": 1.0,
+   "vird4_coupling_protein": 1.0
+  },
+  "mass_balance_residuals": {
+   "conjugative_pilus": 0.0,
+   "envelope_core_complex": 0.0,
+   "substrate_coupling_protein": 0.0,
+   "virb11_family_atpase": 0.0,
+   "virb4_family_atpase": 0.0
+  },
+  "reaction_bounds": {
+   "conjugative_pilus": 100.0,
+   "envelope_core_complex": 100.0,
+   "mating_pair_stabilization": 0.0,
+   "substrate_coupling_protein": 100.0,
+   "virb11_family_atpase": 15.0,
+   "virb4_family_atpase": 100.0
+  },
+  "reaction_fluxes": {
+   "conjugative_pilus": 15.0,
+   "envelope_core_complex": 15.0,
+   "mating_pair_stabilization": 0.0,
+   "substrate_coupling_protein": 15.0,
+   "virb11_family_atpase": 15.0,
+   "virb4_family_atpase": 15.0
+  },
+  "total_export_flux": 15.0,
+  "total_uptake_flux": 15.0,
+  "transition_fluxes": [
+   15.0,
+   15.0,
+   15.0,
+   15.0
+  ]
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [
+   "conjugative_pilus"
+  ],
+  "entry_reactions": [
+   "virb11_family_atpase"
+  ],
+  "gpr_elements": [
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "vird4_coupling_protein",
+    "kind": "annoton",
+    "label": "VirD4/TraD-family coupling protein",
+    "reaction_id": "substrate_coupling_protein",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "virb4_atpase",
+    "kind": "annoton",
+    "label": "VirB4-family ATPase",
+    "reaction_id": "virb4_family_atpase",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "virb11_atpase",
+    "kind": "annoton",
+    "label": "VirB11-family ATPase",
+    "reaction_id": "virb11_family_atpase",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "virb7_lipoprotein",
+    "kind": "annoton",
+    "label": "VirB7/TraV-family outer-membrane lipoprotein",
+    "reaction_id": "envelope_core_complex",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "virb9_core_subunit",
+    "kind": "annoton",
+    "label": "VirB9/TraK-family core-complex subunit",
+    "reaction_id": "envelope_core_complex",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "virb10_membrane_spanning_subunit",
+    "kind": "annoton",
+    "label": "VirB10/TraB-family membrane-spanning subunit",
+    "reaction_id": "envelope_core_complex",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "virb2_pilin",
+    "kind": "annoton",
+    "label": "VirB2/TraA-family pilin",
+    "reaction_id": "conjugative_pilus",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "pilin_maturation_chaperone",
+    "kind": "annoton",
+    "label": "Pilin maturation chaperone",
+    "reaction_id": "conjugative_pilus",
+    "representative_genes": []
+   }
+  ],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "virb4_family_atpase"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "vird4_coupling_protein"
+    },
+    "gpr_rule_text": "vird4_coupling_protein",
+    "id": "substrate_coupling_protein",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "Type IV coupling protein",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "virb11_family_atpase"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "virb4_atpase"
+    },
+    "gpr_rule_text": "virb4_atpase",
+    "id": "virb4_family_atpase",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "VirB4-family translocation ATPase",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "virb11_atpase"
+    },
+    "gpr_rule_text": "virb11_atpase",
+    "id": "virb11_family_atpase",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": true,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "VirB11-family accessory ATPase",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 15.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "substrate_coupling_protein"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "virb7_lipoprotein"
+      },
+      {
+       "element": "virb9_core_subunit"
+      },
+      {
+       "element": "virb10_membrane_spanning_subunit"
+      }
+     ]
+    },
+    "gpr_rule_text": "(virb7_lipoprotein | virb9_core_subunit | virb10_membrane_spanning_subunit)",
+    "id": "envelope_core_complex",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "Type IV secretion envelope core complex",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": {
+     "all_of": [
+      {
+       "element": "envelope_core_complex"
+      },
+      {
+       "element": "virb4_family_atpase"
+      }
+     ]
+    },
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "envelope_core_complex"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "virb2_pilin"
+      },
+      {
+       "element": "pilin_maturation_chaperone"
+      }
+     ]
+    },
+    "gpr_rule_text": "(virb2_pilin | pilin_maturation_chaperone)",
+    "id": "conjugative_pilus",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "Type IV secretion pilus",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "mating_pair_stabilization",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": true,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "Mating-pair stabilization",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   }
+  ],
+  "terminal_reactions": [
+   "conjugative_pilus"
+  ],
+  "transitions": [
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "substrate_coupling_protein"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "substrate_coupling_protein",
+    "target": "envelope_core_complex"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "virb4_family_atpase"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "virb4_family_atpase",
+    "target": "substrate_coupling_protein"
+   },
+   {
+    "activation_logic": {
+     "all_of": [
+      {
+       "element": "envelope_core_complex"
+      },
+      {
+       "element": "virb4_family_atpase"
+      }
+     ]
+    },
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "envelope_core_complex"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "envelope_core_complex",
+    "target": "conjugative_pilus"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "virb11_family_atpase"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "virb11_family_atpase",
+    "target": "virb4_family_atpase"
+   }
+  ]
+ },
+ "ordering_connections": [
+  [
+   "virb4_family_atpase",
+   "CAUSES",
+   "conjugative_pilus"
+  ]
+ ],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 0.5,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 50.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "conjugative_pilus": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 2.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 200.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "conjugative_pilus": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": false,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "settings": {
+    "conjugative_pilus": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 0.5,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 50.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "envelope_core_complex": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 2.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 200.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "envelope_core_complex": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": false,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 0.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "settings": {
+    "envelope_core_complex": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "mating_pair_stabilization": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "mating_pair_stabilization": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": false,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "mating_pair_stabilization": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 0.5,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "pilin_maturation_chaperone": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 2.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "pilin_maturation_chaperone": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 0.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "pilin_maturation_chaperone": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 0.5,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 50.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "substrate_coupling_protein": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 2.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 200.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "substrate_coupling_protein": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": false,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 0.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "settings": {
+    "substrate_coupling_protein": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 0.5,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb10_membrane_spanning_subunit": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 2.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb10_membrane_spanning_subunit": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 0.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb10_membrane_spanning_subunit": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 0.5,
+    "virb11_family_atpase": 0.5,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 7.5,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 7.5,
+    "envelope_core_complex": 7.5,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 7.5,
+    "virb11_family_atpase": 7.5,
+    "virb4_family_atpase": 7.5
+   },
+   "settings": {
+    "virb11_atpase": 0.5
+   },
+   "total_export_flux": 7.5,
+   "total_uptake_flux": 7.5,
+   "transition_fluxes": [
+    7.5,
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 2.0,
+    "virb11_family_atpase": 2.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 30.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 30.0,
+    "envelope_core_complex": 30.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 30.0,
+    "virb11_family_atpase": 30.0,
+    "virb4_family_atpase": 30.0
+   },
+   "settings": {
+    "virb11_atpase": 2.0
+   },
+   "total_export_flux": 30.0,
+   "total_uptake_flux": 30.0,
+   "transition_fluxes": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": false,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "settings": {
+    "virb11_atpase": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 0.5,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 7.5,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 7.5,
+    "envelope_core_complex": 7.5,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 7.5,
+    "virb11_family_atpase": 7.5,
+    "virb4_family_atpase": 7.5
+   },
+   "settings": {
+    "virb11_family_atpase": 0.5
+   },
+   "total_export_flux": 7.5,
+   "total_uptake_flux": 7.5,
+   "transition_fluxes": [
+    7.5,
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 2.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 30.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 30.0,
+    "envelope_core_complex": 30.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 30.0,
+    "virb11_family_atpase": 30.0,
+    "virb4_family_atpase": 30.0
+   },
+   "settings": {
+    "virb11_family_atpase": 2.0
+   },
+   "total_export_flux": 30.0,
+   "total_uptake_flux": 30.0,
+   "transition_fluxes": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": false,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 0.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "settings": {
+    "virb11_family_atpase": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 0.5,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb2_pilin": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 2.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb2_pilin": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 0.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb2_pilin": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 0.5,
+    "virb4_family_atpase": 0.5,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 50.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb4_atpase": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 2.0,
+    "virb4_family_atpase": 2.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 200.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb4_atpase": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": false,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": false
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 0.0,
+    "virb4_family_atpase": 0.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "settings": {
+    "virb4_atpase": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 0.5,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 50.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb4_family_atpase": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 2.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 200.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb4_family_atpase": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": false,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": false
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 0.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "settings": {
+    "virb4_family_atpase": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 0.5,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb7_lipoprotein": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 2.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb7_lipoprotein": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 0.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb7_lipoprotein": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 0.5,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb9_core_subunit": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 2.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb9_core_subunit": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 1.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 0.0,
+    "vird4_coupling_protein": 1.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 100.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "virb9_core_subunit": false
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 0.5,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 0.5
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 50.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "vird4_coupling_protein": 0.5
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": true,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 2.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 2.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 200.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 15.0,
+    "envelope_core_complex": 15.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 15.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 15.0
+   },
+   "settings": {
+    "vird4_coupling_protein": 2.0
+   },
+   "total_export_flux": 15.0,
+   "total_uptake_flux": 15.0,
+   "transition_fluxes": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "conjugative_pilus": true,
+    "envelope_core_complex": true,
+    "mating_pair_stabilization": true,
+    "substrate_coupling_protein": false,
+    "virb11_family_atpase": true,
+    "virb4_family_atpase": true
+   },
+   "gpr_capacities": {
+    "conjugative_pilus": 1.0,
+    "envelope_core_complex": 1.0,
+    "pilin_maturation_chaperone": 1.0,
+    "substrate_coupling_protein": 0.0,
+    "virb10_membrane_spanning_subunit": 1.0,
+    "virb11_atpase": 1.0,
+    "virb11_family_atpase": 1.0,
+    "virb2_pilin": 1.0,
+    "virb4_atpase": 1.0,
+    "virb4_family_atpase": 1.0,
+    "virb7_lipoprotein": 1.0,
+    "virb9_core_subunit": 1.0,
+    "vird4_coupling_protein": 0.0
+   },
+   "mass_balance_residuals": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "substrate_coupling_protein": 0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "reaction_bounds": {
+    "conjugative_pilus": 100.0,
+    "envelope_core_complex": 100.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 15.0,
+    "virb4_family_atpase": 100.0
+   },
+   "reaction_fluxes": {
+    "conjugative_pilus": 0.0,
+    "envelope_core_complex": 0.0,
+    "mating_pair_stabilization": 0.0,
+    "substrate_coupling_protein": 0.0,
+    "virb11_family_atpase": 0.0,
+    "virb4_family_atpase": 0.0
+   },
+   "settings": {
+    "vird4_coupling_protein": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "scenarios": [],
+ "skipped_connections": [],
+ "structure_problems": []
+}

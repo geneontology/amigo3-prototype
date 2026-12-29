@@ -9,9 +9,8 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 
-# gocam-py IMPLICIT_CAUSAL_ASSOCIATION_CHAINS: output -> input/regulator predicates.
-OUTPUTS = {"RO:0002234", "RO:0004008"}
-CONSUMERS = {"RO:0002233", "RO:0004009", "RO:0012000", "RO:0012001", "RO:0012002"}
+from amigo3.gocam_graph import activity_graph
+
 # Module connection types that relate parts in sequence; PART_OF is containment.
 NON_FLOW = {"PART_OF"}
 # Realization counts are combinatorial; saturate well inside int64.
@@ -59,23 +58,13 @@ def components(edges: dict[str, set[str]], nodes) -> int:
 def gocam_metrics(model: dict) -> dict[str, int]:
     activities = model.get("activities") or []
     enabled = [a for a in activities if a.get("enabled_by")]
-    ids = [a["id"] for a in enabled]
+    graph = activity_graph(model)
+    ids = [n["id"] for n in graph["nodes"] if n["activity"].get("enabled_by")]
     known = set(ids)
-    consumers = defaultdict(set)
-    for activity in enabled:
-        for association in activity.get("molecular_associations") or []:
-            if association.get("molecule") and association.get("predicate") in CONSUMERS:
-                consumers[association["molecule"]].add(activity["id"])
     edges = defaultdict(set)
-    for activity in enabled:
-        for causal in activity.get("causal_associations") or []:
-            if causal.get("downstream_activity") in known:
-                edges[activity["id"]].add(causal["downstream_activity"])
-        for association in activity.get("molecular_associations") or []:
-            if association.get("predicate") in OUTPUTS:
-                edges[activity["id"]].update(
-                    consumers.get(association.get("molecule"), set()) - {activity["id"]}
-                )
+    for edge in graph["edges"]:
+        if edge["source"] in known and edge["target"] in known:
+            edges[edge["source"]].add(edge["target"])
     enabled_by = {a["enabled_by"].get("term") for a in enabled if a["enabled_by"].get("term")}
     edge_count = sum(len(targets) for targets in edges.values())
     return {

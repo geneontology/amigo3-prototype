@@ -1,0 +1,78 @@
+# View profiles: named presets of features. See docs/profiles.md.
+#
+# Each user chooses and combines their view at run time (the header's View menu,
+# ?profile= links). Every profile and feature is available to everyone; a server
+# setting only picks the view a new visitor starts with.
+#
+# A profile decides what the site shows, never who may see it: every route stays
+# reachable, and access control remains the job of login (docs/login.md).
+#
+# Each feature lists what it owns. Anything that no feature owns is always shown;
+# something owned by several features is shown when any one of them is on.
+#   collections: search tabs (detail pages stay reachable by URL)
+#   fields:      facets, columns, sorts, display fields and dashboard charts
+#   tabs:        detail-page tabs, as <page>.<tab>, e.g. gene.questions
+#   nav:         site navigation links, by href
+#
+# A feature can also set search defaults per collection: what a search tab starts
+# with, in any view where the feature is on, when the URL doesn't say. A link that
+# sets a value always wins. Facet groups accumulate across features; filters merge
+# by field; for sort and display the later feature in this file wins.
+#   sort:         a sort option id (search.yaml sort_options, or recommended, id...)
+#   display:      a display preset id
+#   facet_groups: facet group ids to show without first filtering on them
+#   filters:      {field: [values]} applied on arrival; Reset returns to them
+# A default the view can't honor (e.g. a hidden field) is dropped.
+default: public
+features:
+  reviews:
+    label: AI reviews
+    description: >-
+      AI-assisted gene reviews: core functions, annotation assessments, questions,
+      deep-research reports and projects, and GO-CAM and family reviews. Review
+      facets are shown from the start.
+    collections: [reports, projects]
+    fields:
+      - has_review
+      - has_annotation_review
+      - review_actions
+      - review_action
+      - review_status
+      - review_replacement_ids
+      - review_has_support
+      - review_multiple
+      - review_count
+      - review_description
+      - review_path
+      - review_gene_ids
+      - assessments
+    tabs: [gene.questions, gene.references, gene.reports]
+    defaults:
+      genes:
+        facet_groups: [review]
+      annotations:
+        facet_groups: [review]
+  curation:
+    label: Curation checks
+    description: Rules & mappings, GO rule checks, and rule-violation facets and badges.
+    collections: [rules, go_rules]
+    fields: [has_rule_violation, rule_violation_groups, rule_violations]
+  predictions:
+    label: Predictions
+    description: External prediction sets compared with upstream annotations.
+    nav: [/predictions]
+    tabs: [gene.predictions]
+  chat:
+    label: Research chat
+    description: The chat page and "Chat about this" buttons. Using chat still requires sign-in.
+    nav: [/chat]
+profiles:
+  public:
+    label: Standard
+    description: Upstream GO annotations, ontology, pathways, families, enrichment and research chat.
+    features: [chat]
+  go_central:
+    label: GO Central
+    description: Standard, plus AI reviews, curation checks and predictions.
+    extends: public
+    features: [reviews, curation, predictions]

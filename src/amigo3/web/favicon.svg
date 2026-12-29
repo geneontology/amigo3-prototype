@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>AmiGO 3</title>
+  <style>
+    .disc { fill: #fff; stroke: #4252af; }
+    .ink { fill: #293a88; stroke: #293a88; }
+    .badge { fill: #f3c84b; stroke: #fff; }
+    .three { stroke: #00174f; }
+    @media (prefers-color-scheme: dark) {
+      .disc { fill: #00174f; stroke: #8da2f0; }
+      .ink { fill: #c9d4ff; stroke: #c9d4ff; }
+      .badge { stroke: #00174f; }
+    }
+  </style>
+  <circle class="disc" cx="14" cy="14" r="11.8" stroke-width="3"/>
+  <g class="ink" stroke-width="3" stroke-linecap="round">
+    <path d="M9 10.5 L18 8.5 M9 10.5 L11.5 19" fill="none"/>
+    <circle cx="9" cy="10.5" r="3.4" stroke="none"/>
+    <circle cx="18.5" cy="8.5" r="2.6" stroke="none"/>
+    <circle cx="11.5" cy="19" r="2.6" stroke="none"/>
+  </g>
+  <circle class="badge" cx="23.5" cy="23.5" r="8.5" stroke-width="1.5"/>
+  <path class="three" d="M20 18.8 H26.8 L23.4 22.6 C26 22.5 27.4 23.9 27.4 25.6 C27.4 27.5 25.9 28.6 23.9 28.6 C22.4 28.6 21.1 28 20.4 27" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

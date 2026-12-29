@@ -1,7 +1,6 @@
 /* Shared external-claim rendering; comparisons remain scoped to each protein. */
 const AmigoPredictions = (() => {
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const number = n => Number(n || 0).toLocaleString();
+  const {esc, numberOrZero: number} = AmigoCommon;
   const termLink = (id, label = id) => `<a href="/terms/${encodeURIComponent(id)}">${esc(label)}</a>`;
   const labels = {aspect:{F:'Molecular function',P:'Biological process',C:'Cellular component'},model_type:{HMM:'HMM families',ArchId:'CDD architecture (ArchId)',BlastRule:'NCBI BlastRules',cluster:'Cluster identifiers',Unclassified:'Other identifiers',None:'No model identifier'},mapping_status:{mapped:'Mapped',identity:'Same identifier',unmapped:'Unmapped',ambiguous:'Ambiguous',out_of_scope:'Outside catalog'}};
   const proteinLink = id => id.startsWith('RefSeq:') ? `<a href="https://www.ncbi.nlm.nih.gov/protein/${encodeURIComponent(id.slice(7))}" target="_blank" rel="noopener">${esc(id)} ↗</a>` : esc(id);

@@ -24,6 +24,7 @@ from fastapi.responses import Response
 from markdown_it import MarkdownIt
 from pydantic import BaseModel, Field
 
+from amigo3.chat_access import BudgetLedger, read_policy
 from amigo3.chat_workspace import list_files, read_file
 
 LOG = logging.getLogger(__name__)
@@ -57,18 +58,68 @@ def local_socket(socket: WebSocket) -> bool:
     )
 
 
+def prompt_blocks(params):
+    """Return a prompt's content blocks, rejecting shapes the bridge cannot read.
+
+    >>> prompt_blocks({"prompt": [{"type": "text", "text": "hi"}]})
+    [{'type': 'text', 'text': 'hi'}]
+    >>> prompt_blocks({"prompt": "hi"})
+    Traceback (most recent call last):
+    ...
+    ValueError: Expected a list of prompt content blocks
+    >>> prompt_blocks({"prompt": [{"type": "text", "text": 5}]})
+    Traceback (most recent call last):
+    ...
+    ValueError: Expected text prompt blocks to contain text
+    """
+    blocks = params.get("prompt", [])
+    if not isinstance(blocks, list) or not all(isinstance(block, dict) for block in blocks):
+        raise ValueError("Expected a list of prompt content blocks")
+    if any(block.get("type") == "text" and not isinstance(block.get("text"), str) for block in blocks):
+        raise ValueError("Expected text prompt blocks to contain text")
+    return blocks
+
+
+def prompt_title(blocks):
+    """Title a conversation from the last text block of its first prompt.
+
+    >>> prompt_title([{"type": "text", "text": "  Compare\\nkinase evidence  "}])
+    'Compare kinase evidence'
+    >>> prompt_title([{"type": "image"}])
+    'New conversation'
+    >>> prompt_title([{"type": "text", "text": "   "}])
+    'New conversation'
+    """
+    texts = [block["text"] for block in blocks if block.get("type") == "text"]
+    return " ".join((texts[-1] if texts else "").split())[:80] or "New conversation"
+
+
 SESSION_GRACE_SECONDS = 30 * 60
 MAX_HISTORY_BYTES = 16_000_000
 MAX_SESSIONS = 8
 
 
+# Options for Claude Code ACP agents (claude-agent-acp reads _meta.claudeCode.options on
+# session/new). Research runs on the read-only AmiGO tools, which are pre-approved and
+# loaded up front, so no ToolSearch step or approval prompt interrupts it. Of the built-in
+# tools only Write is offered, still behind approval, to save a file the user asks for in
+# the session workspace; shell, file-reading, web and subagent tools are not offered, so
+# the agent cannot reach outside the build. Other ACP agents ignore these options.
+AGENT_OPTIONS = {
+    "tools": ["Write"],
+    "allowedTools": ["mcp__amigo3-duckdb"],
+    "env": {"ENABLE_TOOL_SEARCH": "false"},
+}
+
+
 class AgentSession:
     """An agent outlives its browser socket; one attached page receives its event log."""
 
-    def __init__(self, command, catalog, resumable=False, global_permissions=None):
+    def __init__(self, command, catalog, resumable=False, global_permissions=None, state_dir=None):
         self.owner = None
         self.command = command
         self.catalog = catalog
+        self.state_dir = state_dir
         self.resumable = resumable
         self.workspace = tempfile.TemporaryDirectory(prefix="amigo3-chat-")
         self.workspace_fd = os.open(self.workspace.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
@@ -98,6 +149,8 @@ class AgentSession:
         self.updated_at = self.created_at
         self.detached_at = None
         self.message_count = 0
+        self.hosted = None
+        self.user_id = None
 
     @property
     def effective_permission_mode(self):
@@ -194,6 +247,8 @@ class AgentSession:
         async with self.lifecycle_lock:
             if self.cleaned_up:
                 raise OSError("Session ended before agent startup")
+            if self.hosted:
+                return
             self.process = await asyncio.create_subprocess_exec(
                 *self.command,
                 cwd=self.workspace.name,
@@ -208,7 +263,8 @@ class AgentSession:
     def publish(self, message):
         if message.get("method") in {"amigo/user_prompt", "session/update", "session/request_permission"}:
             self.updated_at = datetime.now(UTC)
-        size = len(json.dumps(message).encode())
+        # Browsers cannot parse the Infinity and NaN that Python would write by default.
+        size = len(json.dumps(message, allow_nan=False).encode())
         if self.history_bytes + size > MAX_HISTORY_BYTES:
             raise ValueError("Session transcript limit reached; download it and start a new session")
         self.history_bytes += size
@@ -233,6 +289,9 @@ class AgentSession:
     async def write(self, message):
         if self.closed:
             raise ValueError("Agent session has ended; download the transcript and start a new session")
+        if self.hosted:
+            await self.hosted.handle(message)
+            return
         self.process.stdin.write((json.dumps(message) + "\n").encode())
         await self.process.stdin.drain()
 
@@ -272,16 +331,15 @@ class AgentSession:
             if method == "session/new":
                 if not self.init_result:
                     raise ValueError("Initialize the connection before creating a session")
+                tools_args = ["-m", "amigo3.chat_tools", "--build", str(self.catalog.path.resolve())]
+                if self.state_dir:
+                    tools_args += ["--state", str(Path(self.state_dir).resolve())]
                 message["params"] = {
                     "cwd": str(Path(self.workspace.name).resolve()),
                     "mcpServers": [
-                        {
-                            "name": "amigo3-duckdb",
-                            "command": sys.executable,
-                            "args": ["-m", "amigo3.chat_tools", "--build", str(self.catalog.path.resolve())],
-                            "env": [],
-                        }
+                        {"name": "amigo3-duckdb", "command": sys.executable, "args": tools_args, "env": []}
                     ],
+                    "_meta": {"claudeCode": {"options": AGENT_OPTIONS}},
                 }
             if method in {"session/prompt", "session/cancel"}:
                 if not self.session_result or params.get("sessionId") != self.session_result["sessionId"]:
@@ -289,30 +347,21 @@ class AgentSession:
             if method == "session/prompt":
                 if self.prompt_id is not None:
                     raise ValueError("A prompt is already running")
-                self.prompt_id = identifier
-                self.cancelling = False
-                if not self.message_count:
-                    texts = [
-                        block.get("text", "")
-                        for block in params.get("prompt", [])
-                        if block.get("type") == "text"
-                    ]
-                    self.title = (
-                        " ".join((texts[-1] if texts else "New conversation").split())[:80]
-                        or "New conversation"
-                    )
-                self.message_count += 1
+                blocks = prompt_blocks(params)
+                # Everything that can reject the prompt runs before the session is marked busy.
                 if self.resumable:
                     self.publish(
                         {
                             "jsonrpc": "2.0",
                             "method": "amigo/user_prompt",
-                            "params": {
-                                "id": identifier,
-                                "prompt": params.get("prompt", []),
-                            },
+                            "params": {"id": identifier, "prompt": blocks},
                         }
                     )
+                if not self.message_count:
+                    self.title = prompt_title(blocks)
+                self.message_count += 1
+                self.prompt_id = identifier
+                self.cancelling = False
             if identifier is not None:
                 self.requests[identifier] = method
             if method == "session/cancel":
@@ -320,57 +369,61 @@ class AgentSession:
                 for request_id in list(self.permissions):
                     await self.resolve_permission(request_id, {"outcome": "cancelled"})
         else:
-            await self.resolve_permission(identifier, message.get("result", {}).get("outcome", {}))
+            result = message.get("result")
+            if not isinstance(result, dict) or not isinstance(result.get("outcome"), dict):
+                raise ValueError("Expected a permission outcome object")
+            await self.resolve_permission(identifier, result["outcome"])
             return
         await self.write(message)
+
+    async def agent_message(self, message):
+        if not isinstance(message, dict):
+            raise ValueError("Expected an ACP object")
+        if "method" not in message and "id" in message:
+            method = self.requests.pop(message["id"], None)
+            if method == "initialize":
+                self.init_result = message.get("result")
+            elif method == "session/new":
+                self.session_result = message.get("result")
+            elif method == "session/prompt":
+                self.prompt_id = None
+                self.resolved_permissions.update(self.permissions)
+                self.permissions.clear()
+                if "error" in message:
+                    self.publish(
+                        {
+                            "jsonrpc": "2.0",
+                            "method": "amigo/turn_error",
+                            "params": {"message": message["error"].get("message", "Agent turn failed")},
+                        }
+                    )
+            future = self.handshakes.pop(method, None)
+            if future and not future.done():
+                future.set_result(None)
+        elif message.get("method") == "session/request_permission":
+            self.resolved_permissions.discard(message["id"])
+            self.permissions[message["id"]] = message
+        elif "method" in message and "id" in message:
+            await self.write(
+                {
+                    "jsonrpc": "2.0",
+                    "id": message["id"],
+                    "error": {"code": -32601, "message": "Client capability not supported"},
+                }
+            )
+            return
+        self.publish(message)
+        if message.get("method") == "session/request_permission":
+            if self.cancelling:
+                await self.resolve_permission(message["id"], {"outcome": "cancelled"})
+            else:
+                await self.apply_permission_policy()
 
     async def read_agent(self):
         try:
             while line := await self.process.stdout.readline():
-                message = json.loads(line)
-                if not isinstance(message, dict):
-                    raise ValueError("Expected an ACP object")
-                if "method" not in message and "id" in message:
-                    method = self.requests.pop(message["id"], None)
-                    if method == "initialize":
-                        self.init_result = message.get("result")
-                    elif method == "session/new":
-                        self.session_result = message.get("result")
-                    elif method == "session/prompt":
-                        self.prompt_id = None
-                        self.resolved_permissions.update(self.permissions)
-                        self.permissions.clear()
-                        if "error" in message:
-                            self.publish(
-                                {
-                                    "jsonrpc": "2.0",
-                                    "method": "amigo/turn_error",
-                                    "params": {
-                                        "message": message["error"].get("message", "Agent turn failed")
-                                    },
-                                }
-                            )
-                    future = self.handshakes.pop(method, None)
-                    if future and not future.done():
-                        future.set_result(None)
-                elif message.get("method") == "session/request_permission":
-                    self.resolved_permissions.discard(message["id"])
-                    self.permissions[message["id"]] = message
-                elif "method" in message and "id" in message:
-                    await self.write(
-                        {
-                            "jsonrpc": "2.0",
-                            "id": message["id"],
-                            "error": {"code": -32601, "message": "Client capability not supported"},
-                        }
-                    )
-                    continue
-                self.publish(message)
-                if message.get("method") == "session/request_permission":
-                    if self.cancelling:
-                        await self.resolve_permission(message["id"], {"outcome": "cancelled"})
-                    else:
-                        await self.apply_permission_policy()
+                message = json.loads(line, parse_constant=str)
+                await self.agent_message(message)
         except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
             LOG.warning("ACP session ended: %s", exc)
         finally:
@@ -397,6 +450,10 @@ class AgentSession:
                     self.expiry.cancel()
                     self.expiry = None
                 self.closed = True
+                if self.hosted:
+                    await self.hosted.close()
+                    if self.subscriber:
+                        self.subscriber.put_nowait({"jsonrpc": "2.0", "method": "amigo/ended", "params": {}})
                 for task in self.tasks:
                     task.cancel()
                 await asyncio.gather(*self.tasks, return_exceptions=True)
@@ -417,24 +474,55 @@ class AgentSession:
                 self.cleaned_up = True
 
 
-def attach_chat(app, catalog, command: list[str] | None, browser_files):
+def attach_chat(app, catalog, command: list[str] | None, browser_files, hosted_allowed: bool = True):
+    from amigo3.hosted_chat import HostedConfig, HostedRunner
+
     auth = app.state.auth
-    available = bool(command) and all(importlib.util.find_spec(name) for name in ("mcp", "websockets"))
+    hosted = HostedConfig.from_env() if hosted_allowed else None
+    if hosted and (
+        command
+        or not auth.config
+        or not auth.config.chat_policy_file
+        or not auth.config.origin.startswith("https://")
+    ):
+        raise ValueError(
+            "Hosted chat requires HTTPS GitHub auth and a chat policy, and cannot use --chat-command"
+        )
+    available = bool(hosted) or (
+        bool(command) and all(importlib.util.find_spec(name) for name in ("mcp", "websockets"))
+    )
+
+    def usage_for(login):
+        if not hosted or not login or not auth.chat_allowed(login.user):
+            return None
+        policy = read_policy(auth.config.chat_policy_file)
+        return {
+            **BudgetLedger(hosted.ledger).usage(login.user["id"]),
+            "daily_allowance_usd": policy.allowance(login.user["id"]) / 1_000_000,
+        }
 
     @app.get("/chat", include_in_schema=False)
-    def chat_page():
-        return browser_files.page(Path(__file__).parent / "web" / "chat.html")
+    def chat_page(request: Request):
+        return browser_files.page(Path(__file__).parent / "web" / "chat.html", request)
 
     @app.get("/api/chat/config")
     def chat_config(request: Request):
-        login_required = bool(auth.config) and auth.session(request) is None
+        login = auth.session(request)
+        login_required = bool(auth.config) and login is None
+        allowed = auth.chat_allowed(login.user if login else None)
         return {
-            "enabled": available and not login_required,
+            "enabled": available and not login_required and allowed,
             "login_required": login_required,
             "build_id": catalog.build_id,
-            "agent": Path(command[0]).name if command else None,
+            "agent": hosted.model if hosted else Path(command[0]).name if command else None,
+            "hosted": bool(hosted),
+            "usage": usage_for(login),
             "message": "Sign in with GitHub to use chat."
             if login_required
+            else "Chat is currently available to approved GOC users only."
+            if not allowed
+            else "Ready to research with Claude and read-only AmiGO tools."
+            if hosted
             else "Ready to start a local agent session."
             if available
             else "Chat is not enabled. Install the chat extra and start serve with --chat-command (see README).",
@@ -466,6 +554,9 @@ def attach_chat(app, catalog, command: list[str] | None, browser_files):
 
     def require_local(request: Request, mutation=False):
         owner = auth.owner(request)
+        if hosted:
+            auth.check_origin(request, mutation=mutation)
+            return owner
         host = request.headers.get("host", "")
         origin = request.headers.get("origin")
         if (
@@ -490,7 +581,8 @@ def attach_chat(app, catalog, command: list[str] | None, browser_files):
             "sessions": sorted(
                 items, key=lambda item: (item["pending_approvals"] > 0, item["updated_at"]), reverse=True
             ),
-            "limit": MAX_SESSIONS,
+            "limit": hosted.max_sessions_per_user if hosted else MAX_SESSIONS,
+            "usage": usage_for(auth.session(request)),
             "global_permission_mode": permissions_for(owner)["mode"],
         }
 
@@ -576,14 +668,36 @@ def attach_chat(app, catalog, command: list[str] | None, browser_files):
 
     @app.websocket("/api/chat/acp")
     async def chat_socket(socket: WebSocket):
+        valid_origin = (
+            (
+                socket.headers.get("origin") == auth.config.origin
+                and socket.headers.get("host") == urlsplit(auth.config.origin).netloc
+                and socket.headers.get("sec-fetch-site") != "cross-site"
+            )
+            if hosted
+            else local_socket(socket)
+        )
+        if not valid_origin:
+            # Refuse the handshake: another website learns nothing, not even whether its visitor is signed in.
+            await socket.close(code=1008)
+            return
+        # Browsers report every refused handshake as code 1006 without a reason. For our own pages,
+        # accept and then close, so they can show why. Nothing is sent or started before these checks.
+        await socket.accept()
         login = auth.session(socket)
         if auth.config and login is None:
             await socket.close(code=4401, reason="Sign in with GitHub to use chat")
             return
+        if login and not auth.chat_allowed(login.user):
+            await socket.close(code=4403, reason="Chat is currently available to approved GOC users only")
+            return
         owner = login.owner if login else None
         key = socket.query_params.get("connection")
-        if not available or not local_socket(socket) or (key and not re.fullmatch(r"[a-f0-9]{32}", key)):
-            await socket.close(code=1008)
+        if not available:
+            await socket.close(code=1008, reason="Chat is not enabled on this server")
+            return
+        if (key and not re.fullmatch(r"[a-f0-9]{32}", key)) or (hosted and not key):
+            await socket.close(code=1008, reason="Invalid chat connection")
             return
         # URLs without a reconnect key preserve the original ephemeral ACP bridge contract.
         session = sessions.get(key) if key else None
@@ -591,20 +705,46 @@ def attach_chat(app, catalog, command: list[str] | None, browser_files):
             await socket.close(code=1008, reason="Session no longer available")
             return
         if session and session.subscriber is not None:
-            await socket.close(code=1008, reason="Session already open in another page")
+            await socket.close(code=4409, reason="Session already open in another page")
             return
         if not session and len(sessions) >= MAX_SESSIONS:
-            await socket.close(code=1013, reason="Too many sessions; close an existing session first")
+            reason = (
+                "The site's chat sessions are all in use; try again later"
+                if hosted
+                else "Too many sessions; close an existing session first"
+            )
+            await socket.close(code=1013, reason=reason)
             return
-        await socket.accept()
+        if (
+            hosted
+            and not session
+            and sum(s.user_id == login.user["id"] for s in sessions.values()) >= hosted.max_sessions_per_user
+        ):
+            await socket.close(code=1013, reason="Your active chat session limit is reached")
+            return
         if not session:
             session = AgentSession(
-                command, catalog, resumable=bool(key), global_permissions=permissions_for(owner)
+                command,
+                catalog,
+                resumable=bool(key),
+                global_permissions=permissions_for(owner),
+                state_dir=app.state.queries.path.parent,
             )
             session.owner = owner
-            session.subscriber = asyncio.Queue()
+            if hosted:
+                session.user_id = login.user["id"]
+                session.hosted = HostedRunner(
+                    hosted,
+                    catalog,
+                    auth.config.chat_policy_file,
+                    login.user["id"],
+                    session.agent_message,
+                    state_dir=app.state.queries.path.parent,
+                )
             if key:
                 sessions[key] = session
+            # Attached before the first pause below, so that no second page can attach meanwhile.
+            session.subscriber = queue = asyncio.Queue()
             try:
                 await session.start()
             except OSError:
@@ -613,12 +753,12 @@ def attach_chat(app, catalog, command: list[str] | None, browser_files):
                 await session.close()
                 await socket.close(code=1011, reason="Unable to start agent")
                 return
+        else:
+            session.subscriber = queue = asyncio.Queue()
         if session.expiry:
             session.expiry.cancel()
             session.expiry = None
         session.detached_at = None
-        queue = asyncio.Queue()
-        session.subscriber = queue
         tasks = []
         explicitly_closed = False
         try:
@@ -633,7 +773,7 @@ def attach_chat(app, catalog, command: list[str] | None, browser_files):
                 nonlocal explicitly_closed
                 while True:
                     raw = await socket.receive_text()
-                    if auth.config and auth.session(socket) is None:
+                    if auth.config and (auth.session(socket) is None or not auth.chat_allowed(login.user)):
                         explicitly_closed = True
                         await socket.close(code=4401, reason="Sign-in expired")
                         return

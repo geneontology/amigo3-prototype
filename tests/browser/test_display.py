@@ -58,7 +58,12 @@ def test_customize_every_collection_with_a_warm_browser_cache(biology_data, page
                     and response.request.post_data_json["collection"] == name
                 )
             ) as query:
-                page.locator(f'[data-collection="{name}"]').click()
+                tab = page.locator(f'[data-collection="{name}"]')
+                # Grouped and non-tab collections (search.yaml tab_group / tab: false) have no tab.
+                if tab.count():
+                    tab.click()
+                else:
+                    page.evaluate("name => selectCollection(name)", name)
             assert query.value.ok
             expect(page.locator("#display-tools")).to_be_visible()
             expect(page.locator("#rows .row").first).to_be_visible()
@@ -124,8 +129,9 @@ def test_presets_tab_choices_and_invalid_fields(page):
     expect(page.locator('[data-display="compact"]')).to_have_attribute("aria-pressed", "true")
 
 
-def test_gene_review_facets_follow_review_focus_and_keep_active_filters(page):
-    page.goto("/?collection=genes")
+def test_gene_review_facets_follow_review_focus_and_keep_active_filters(page, review_focus_url):
+    # The reviews feature shows review facets from the start; without that default they wait for focus.
+    page.goto(review_focus_url + "/?collection=genes")
     expect(page.locator("#rows .row")).to_have_count(4)
     review = page.locator('[data-group="review"]')
     expect(review).to_have_count(0)

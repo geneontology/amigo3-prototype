@@ -1,0 +1,705 @@
+{
+  "source": {
+    "build_id": "cbc23895b3d898af",
+    "graph": "ontology_edges"
+  },
+  "locations": [
+    "GO:0000785",
+    "GO:0003713",
+    "GO:0004972",
+    "GO:0015187",
+    "GO:0030160",
+    "GO:0045211",
+    "GO:0052866",
+    "GO:0099092"
+  ],
+  "nodes": [
+    {
+      "id": "GO:0000785",
+      "label": "chromatin"
+    },
+    {
+      "id": "GO:0003674",
+      "label": "molecular_function"
+    },
+    {
+      "id": "GO:0003712",
+      "label": "transcription coregulator activity"
+    },
+    {
+      "id": "GO:0003713",
+      "label": "transcription coactivator activity"
+    },
+    {
+      "id": "GO:0003824",
+      "label": "catalytic activity"
+    },
+    {
+      "id": "GO:0004888",
+      "label": "transmembrane signaling receptor activity"
+    },
+    {
+      "id": "GO:0004970",
+      "label": "glutamate-gated receptor activity"
+    },
+    {
+      "id": "GO:0004972",
+      "label": "NMDA glutamate receptor activity"
+    },
+    {
+      "id": "GO:0005215",
+      "label": "transporter activity"
+    },
+    {
+      "id": "GO:0005216",
+      "label": "monoatomic ion channel activity"
+    },
+    {
+      "id": "GO:0005230",
+      "label": "extracellular ligand-gated monoatomic ion channel activity"
+    },
+    {
+      "id": "GO:0005244",
+      "label": "voltage-gated monoatomic ion channel activity"
+    },
+    {
+      "id": "GO:0005310",
+      "label": "dicarboxylic acid transmembrane transporter activity"
+    },
+    {
+      "id": "GO:0005575",
+      "label": "cellular_component"
+    },
+    {
+      "id": "GO:0005622",
+      "label": "intracellular anatomical structure"
+    },
+    {
+      "id": "GO:0005694",
+      "label": "chromosome"
+    },
+    {
+      "id": "GO:0005886",
+      "label": "plasma membrane"
+    },
+    {
+      "id": "GO:0008066",
+      "label": "glutamate receptor activity"
+    },
+    {
+      "id": "GO:0014069",
+      "label": "postsynaptic density"
+    },
+    {
+      "id": "GO:0015075",
+      "label": "monoatomic ion transmembrane transporter activity"
+    },
+    {
+      "id": "GO:0015171",
+      "label": "amino acid transmembrane transporter activity"
+    },
+    {
+      "id": "GO:0015175",
+      "label": "neutral L-amino acid transmembrane transporter activity"
+    },
+    {
+      "id": "GO:0015187",
+      "label": "glycine transmembrane transporter activity"
+    },
+    {
+      "id": "GO:0015267",
+      "label": "channel activity"
+    },
+    {
+      "id": "GO:0015276",
+      "label": "ligand-gated monoatomic ion channel activity"
+    },
+    {
+      "id": "GO:0016020",
+      "label": "membrane"
+    },
+    {
+      "id": "GO:0016787",
+      "label": "hydrolase activity"
+    },
+    {
+      "id": "GO:0016788",
+      "label": "hydrolase activity, acting on ester bonds"
+    },
+    {
+      "id": "GO:0016791",
+      "label": "phosphatase activity"
+    },
+    {
+      "id": "GO:0022803",
+      "label": "passive transmembrane transporter activity"
+    },
+    {
+      "id": "GO:0022824",
+      "label": "transmitter-gated monoatomic ion channel activity"
+    },
+    {
+      "id": "GO:0022832",
+      "label": "voltage-gated channel activity"
+    },
+    {
+      "id": "GO:0022834",
+      "label": "ligand-gated channel activity"
+    },
+    {
+      "id": "GO:0022835",
+      "label": "transmitter-gated channel activity"
+    },
+    {
+      "id": "GO:0022836",
+      "label": "gated channel activity"
+    },
+    {
+      "id": "GO:0022857",
+      "label": "transmembrane transporter activity"
+    },
+    {
+      "id": "GO:0030054",
+      "label": "cell junction"
+    },
+    {
+      "id": "GO:0030159",
+      "label": "signaling receptor complex adaptor activity"
+    },
+    {
+      "id": "GO:0030160",
+      "label": "synaptic receptor adaptor activity"
+    },
+    {
+      "id": "GO:0030594",
+      "label": "neurotransmitter receptor activity"
+    },
+    {
+      "id": "GO:0030674",
+      "label": "protein-macromolecule adaptor activity"
+    },
+    {
+      "id": "GO:0032279",
+      "label": "asymmetric synapse"
+    },
+    {
+      "id": "GO:0035591",
+      "label": "signaling adaptor activity"
+    },
+    {
+      "id": "GO:0038023",
+      "label": "signaling receptor activity"
+    },
+    {
+      "id": "GO:0042578",
+      "label": "phosphoric ester hydrolase activity"
+    },
+    {
+      "id": "GO:0043226",
+      "label": "organelle"
+    },
+    {
+      "id": "GO:0043228",
+      "label": "membraneless organelle"
+    },
+    {
+      "id": "GO:0043229",
+      "label": "intracellular organelle"
+    },
+    {
+      "id": "GO:0043232",
+      "label": "intracellular membraneless organelle"
+    },
+    {
+      "id": "GO:0045202",
+      "label": "synapse"
+    },
+    {
+      "id": "GO:0045211",
+      "label": "postsynaptic membrane"
+    },
+    {
+      "id": "GO:0046943",
+      "label": "carboxylic acid transmembrane transporter activity"
+    },
+    {
+      "id": "GO:0052866",
+      "label": "phosphatidylinositol phosphate phosphatase activity"
+    },
+    {
+      "id": "GO:0060089",
+      "label": "molecular transducer activity"
+    },
+    {
+      "id": "GO:0060090",
+      "label": "molecular adaptor activity"
+    },
+    {
+      "id": "GO:0071944",
+      "label": "cell periphery"
+    },
+    {
+      "id": "GO:0097060",
+      "label": "synaptic membrane"
+    },
+    {
+      "id": "GO:0098590",
+      "label": "plasma membrane region"
+    },
+    {
+      "id": "GO:0098794",
+      "label": "postsynapse"
+    },
+    {
+      "id": "GO:0098984",
+      "label": "neuron to neuron synapse"
+    },
+    {
+      "id": "GO:0099091",
+      "label": "postsynaptic specialization, intracellular component"
+    },
+    {
+      "id": "GO:0099092",
+      "label": "postsynaptic density, intracellular component"
+    },
+    {
+      "id": "GO:0099572",
+      "label": "postsynaptic specialization"
+    },
+    {
+      "id": "GO:0110165",
+      "label": "cellular anatomical structure"
+    },
+    {
+      "id": "GO:0140110",
+      "label": "transcription regulator activity"
+    }
+  ],
+  "edges": [
+    {
+      "subject": "GO:0000785",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0000785",
+      "predicate": "part_of",
+      "object": "GO:0005694"
+    },
+    {
+      "subject": "GO:0003712",
+      "predicate": "is_a",
+      "object": "GO:0140110"
+    },
+    {
+      "subject": "GO:0003713",
+      "predicate": "is_a",
+      "object": "GO:0003712"
+    },
+    {
+      "subject": "GO:0003824",
+      "predicate": "is_a",
+      "object": "GO:0003674"
+    },
+    {
+      "subject": "GO:0004888",
+      "predicate": "is_a",
+      "object": "GO:0038023"
+    },
+    {
+      "subject": "GO:0004970",
+      "predicate": "is_a",
+      "object": "GO:0005310"
+    },
+    {
+      "subject": "GO:0004970",
+      "predicate": "is_a",
+      "object": "GO:0008066"
+    },
+    {
+      "subject": "GO:0004970",
+      "predicate": "is_a",
+      "object": "GO:0015171"
+    },
+    {
+      "subject": "GO:0004970",
+      "predicate": "is_a",
+      "object": "GO:0022824"
+    },
+    {
+      "subject": "GO:0004972",
+      "predicate": "is_a",
+      "object": "GO:0004970"
+    },
+    {
+      "subject": "GO:0004972",
+      "predicate": "is_a",
+      "object": "GO:0005244"
+    },
+    {
+      "subject": "GO:0005215",
+      "predicate": "is_a",
+      "object": "GO:0003674"
+    },
+    {
+      "subject": "GO:0005216",
+      "predicate": "is_a",
+      "object": "GO:0015075"
+    },
+    {
+      "subject": "GO:0005216",
+      "predicate": "is_a",
+      "object": "GO:0015267"
+    },
+    {
+      "subject": "GO:0005230",
+      "predicate": "is_a",
+      "object": "GO:0015276"
+    },
+    {
+      "subject": "GO:0005244",
+      "predicate": "is_a",
+      "object": "GO:0005216"
+    },
+    {
+      "subject": "GO:0005244",
+      "predicate": "is_a",
+      "object": "GO:0022832"
+    },
+    {
+      "subject": "GO:0005310",
+      "predicate": "is_a",
+      "object": "GO:0046943"
+    },
+    {
+      "subject": "GO:0005622",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0005694",
+      "predicate": "is_a",
+      "object": "GO:0043232"
+    },
+    {
+      "subject": "GO:0005886",
+      "predicate": "is_a",
+      "object": "GO:0016020"
+    },
+    {
+      "subject": "GO:0005886",
+      "predicate": "part_of",
+      "object": "GO:0071944"
+    },
+    {
+      "subject": "GO:0008066",
+      "predicate": "is_a",
+      "object": "GO:0004888"
+    },
+    {
+      "subject": "GO:0014069",
+      "predicate": "is_a",
+      "object": "GO:0099572"
+    },
+    {
+      "subject": "GO:0014069",
+      "predicate": "part_of",
+      "object": "GO:0032279"
+    },
+    {
+      "subject": "GO:0015075",
+      "predicate": "is_a",
+      "object": "GO:0022857"
+    },
+    {
+      "subject": "GO:0015171",
+      "predicate": "is_a",
+      "object": "GO:0022857"
+    },
+    {
+      "subject": "GO:0015175",
+      "predicate": "is_a",
+      "object": "GO:0015171"
+    },
+    {
+      "subject": "GO:0015187",
+      "predicate": "is_a",
+      "object": "GO:0015175"
+    },
+    {
+      "subject": "GO:0015187",
+      "predicate": "is_a",
+      "object": "GO:0046943"
+    },
+    {
+      "subject": "GO:0015267",
+      "predicate": "is_a",
+      "object": "GO:0022803"
+    },
+    {
+      "subject": "GO:0015276",
+      "predicate": "is_a",
+      "object": "GO:0005216"
+    },
+    {
+      "subject": "GO:0015276",
+      "predicate": "is_a",
+      "object": "GO:0022834"
+    },
+    {
+      "subject": "GO:0016020",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0016787",
+      "predicate": "is_a",
+      "object": "GO:0003824"
+    },
+    {
+      "subject": "GO:0016788",
+      "predicate": "is_a",
+      "object": "GO:0016787"
+    },
+    {
+      "subject": "GO:0016791",
+      "predicate": "is_a",
+      "object": "GO:0042578"
+    },
+    {
+      "subject": "GO:0022803",
+      "predicate": "is_a",
+      "object": "GO:0022857"
+    },
+    {
+      "subject": "GO:0022824",
+      "predicate": "is_a",
+      "object": "GO:0005230"
+    },
+    {
+      "subject": "GO:0022824",
+      "predicate": "is_a",
+      "object": "GO:0022835"
+    },
+    {
+      "subject": "GO:0022832",
+      "predicate": "is_a",
+      "object": "GO:0022836"
+    },
+    {
+      "subject": "GO:0022834",
+      "predicate": "is_a",
+      "object": "GO:0022836"
+    },
+    {
+      "subject": "GO:0022835",
+      "predicate": "is_a",
+      "object": "GO:0022834"
+    },
+    {
+      "subject": "GO:0022835",
+      "predicate": "is_a",
+      "object": "GO:0030594"
+    },
+    {
+      "subject": "GO:0022836",
+      "predicate": "is_a",
+      "object": "GO:0015267"
+    },
+    {
+      "subject": "GO:0022857",
+      "predicate": "is_a",
+      "object": "GO:0005215"
+    },
+    {
+      "subject": "GO:0030054",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0030159",
+      "predicate": "is_a",
+      "object": "GO:0035591"
+    },
+    {
+      "subject": "GO:0030160",
+      "predicate": "is_a",
+      "object": "GO:0030159"
+    },
+    {
+      "subject": "GO:0030594",
+      "predicate": "is_a",
+      "object": "GO:0038023"
+    },
+    {
+      "subject": "GO:0030674",
+      "predicate": "is_a",
+      "object": "GO:0060090"
+    },
+    {
+      "subject": "GO:0032279",
+      "predicate": "is_a",
+      "object": "GO:0098984"
+    },
+    {
+      "subject": "GO:0035591",
+      "predicate": "is_a",
+      "object": "GO:0030674"
+    },
+    {
+      "subject": "GO:0038023",
+      "predicate": "is_a",
+      "object": "GO:0060089"
+    },
+    {
+      "subject": "GO:0042578",
+      "predicate": "is_a",
+      "object": "GO:0016788"
+    },
+    {
+      "subject": "GO:0043226",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0043228",
+      "predicate": "is_a",
+      "object": "GO:0043226"
+    },
+    {
+      "subject": "GO:0043229",
+      "predicate": "is_a",
+      "object": "GO:0043226"
+    },
+    {
+      "subject": "GO:0043229",
+      "predicate": "part_of",
+      "object": "GO:0005622"
+    },
+    {
+      "subject": "GO:0043232",
+      "predicate": "is_a",
+      "object": "GO:0043228"
+    },
+    {
+      "subject": "GO:0043232",
+      "predicate": "is_a",
+      "object": "GO:0043229"
+    },
+    {
+      "subject": "GO:0045202",
+      "predicate": "is_a",
+      "object": "GO:0030054"
+    },
+    {
+      "subject": "GO:0045211",
+      "predicate": "is_a",
+      "object": "GO:0097060"
+    },
+    {
+      "subject": "GO:0045211",
+      "predicate": "part_of",
+      "object": "GO:0098794"
+    },
+    {
+      "subject": "GO:0046943",
+      "predicate": "is_a",
+      "object": "GO:0022857"
+    },
+    {
+      "subject": "GO:0052866",
+      "predicate": "is_a",
+      "object": "GO:0016791"
+    },
+    {
+      "subject": "GO:0060089",
+      "predicate": "is_a",
+      "object": "GO:0003674"
+    },
+    {
+      "subject": "GO:0060090",
+      "predicate": "is_a",
+      "object": "GO:0003674"
+    },
+    {
+      "subject": "GO:0071944",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0097060",
+      "predicate": "is_a",
+      "object": "GO:0098590"
+    },
+    {
+      "subject": "GO:0097060",
+      "predicate": "part_of",
+      "object": "GO:0045202"
+    },
+    {
+      "subject": "GO:0098590",
+      "predicate": "is_a",
+      "object": "GO:0016020"
+    },
+    {
+      "subject": "GO:0098590",
+      "predicate": "part_of",
+      "object": "GO:0005886"
+    },
+    {
+      "subject": "GO:0098794",
+      "predicate": "is_a",
+      "object": "GO:0110165"
+    },
+    {
+      "subject": "GO:0098794",
+      "predicate": "part_of",
+      "object": "GO:0045202"
+    },
+    {
+      "subject": "GO:0098984",
+      "predicate": "is_a",
+      "object": "GO:0045202"
+    },
+    {
+      "subject": "GO:0099091",
+      "predicate": "is_a",
+      "object": "GO:0043232"
+    },
+    {
+      "subject": "GO:0099091",
+      "predicate": "part_of",
+      "object": "GO:0099572"
+    },
+    {
+      "subject": "GO:0099092",
+      "predicate": "is_a",
+      "object": "GO:0099091"
+    },
+    {
+      "subject": "GO:0099092",
+      "predicate": "part_of",
+      "object": "GO:0014069"
+    },
+    {
+      "subject": "GO:0099572",
+      "predicate": "is_a",
+      "object": "GO:0043226"
+    },
+    {
+      "subject": "GO:0099572",
+      "predicate": "part_of",
+      "object": "GO:0098794"
+    },
+    {
+      "subject": "GO:0110165",
+      "predicate": "is_a",
+      "object": "GO:0005575"
+    },
+    {
+      "subject": "GO:0140110",
+      "predicate": "is_a",
+      "object": "GO:0003674"
+    }
+  ]
+}

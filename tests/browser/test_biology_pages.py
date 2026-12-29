@@ -31,15 +31,20 @@ def test_structures_and_cell_targets(browser, serve_app, biology_data, width):
             page.goto(base + "/chemicals/CHEBI:999999")
             expect(page.locator(".structure-unavailable")).to_have_text("No structure in this snapshot")
             page.goto(base + "/terms/GO:0030217")
-            expect(page.locator(".differentiation-card")).to_contain_text(
-                "Results in acquisition of features of"
-            )
-            page.locator(".differentiation-card").get_by_role("link", name="T cell", exact=True).click()
+            card = page.locator(".pattern-card")
+            expect(card).to_contain_text("results in acquisition of features of")
+            expect(card.locator(".pattern-badge")).to_have_text("Cell differentiation")
+            card.get_by_role("link", name="T cell", exact=True).click()
             expect(page.locator("#resource-title")).to_have_text("T cell")
-            page.get_by_role("tab", name="Differentiation (1)", exact=True).click()
-            expect(page.locator("#differentiation")).to_contain_text("This cell type and its subtypes (2)")
-            page.get_by_role("link", name="Browse targets including subtypes").click()
+            page.get_by_role("tab", name="GO terms (1)", exact=True).click()
+            expect(page.locator("#pattern-status")).to_have_text("1 GO term pattern")
+            page.get_by_label("Including subtypes (2)").check()
+            expect(page.locator("#pattern-results tbody tr")).to_have_count(2)
+            page.get_by_role("link", name="Open these GO terms in search").click()
             expect(page.locator(".row")).to_have_count(2)
+            # Earlier differentiation deep links still open the definition.
+            page.goto(base + "/terms/GO:0030217#differentiation-GO:0030217/differentiation/CL:0000084")
+            expect(page.locator(".pattern-card")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors
         finally:

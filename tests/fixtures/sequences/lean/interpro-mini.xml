@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE interprodb SYSTEM "interpro.dtd">
+<interprodb>
+<release>
+  <dbinfo version="39.0" dbname="PFAM" entry_count="53275" file_date="01-OCT-26"/>
+  <dbinfo version="111.0" dbname="INTERPRO" entry_count="72944" file_date="05-NOV-26"/>
+  <dbinfo version="19.0" dbname="PANTHER" entry_count="143695" file_date="20-JUN-24"/>
+  <dbinfo version="9.0" dbname="SMART" entry_count="1322" file_date="14-FEB-20"/>
+</release>
+<interpro id="IPR005243" protein_count="2741" short_name="THIRX-like_proc" type="Family">
+  <name>Thioredoxin-like, prokaryotic</name>
+  <member_list>
+    <db_xref protein_count="2139" db="PIRSF" dbkey="PIRSF037031" name="Redox_disulphide_2"/>
+    <db_xref protein_count="2725" db="PANTHER" dbkey="PTHR36450" name=""/>
+  </member_list>
+</interpro>
+<interpro id="IPR012336" protein_count="1" short_name="Thioredoxin-like_fold" type="Domain">
+  <name>Thioredoxin-like fold</name>
+  <member_list>
+    <db_xref protein_count="1" db="PFAM" dbkey="PF13192" name="Thioredoxin_3"/>
+  </member_list>
+</interpro>
+<interpro id="IPR014048" protein_count="1" short_name="MethylDNA_cys_MeTrfase_DNA-bd" type="Domain">
+  <name>Methylated-DNA-[protein]-cysteine S-methyltransferase, DNA binding</name>
+  <member_list>
+    <db_xref protein_count="1" db="PFAM" dbkey="PF01035" name="DNA_binding_1"/>
+  </member_list>
+</interpro>
+<interpro id="IPR052520" protein_count="11358" short_name="ATL_DNA_repair" type="Family">
+  <name>Alkyltransferase-like DNA repair</name>
+  <member_list>
+    <db_xref protein_count="11358" db="PANTHER" dbkey="PTHR42942" name="ATL_DNA_repair"/>
+  </member_list>
+</interpro>
+</interprodb>

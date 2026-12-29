@@ -5,6 +5,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from amigo3.gocam_graph import activity_graph
+
 BASE = os.getenv("AMIGO3_BROWSER_URL", "http://127.0.0.1:8030")
 MODEL = "gomodel:568b0f9600000284"
 CY = "document.getElementById('pathway-canvas')._cy"
@@ -90,6 +92,7 @@ def main():
         activities[2]["enabled_by"]["term"] = "<script>bad()</script>"
         data["documents"]["model"]["activities"] = activities
         data["documents"]["model"]["molecules"] = []
+        data["activity_graph"] = activity_graph(data["documents"]["model"])
         page.route("**/api/resources/gocams/*", lambda route: route.fulfill(json=data))
         page.goto(BASE + "/gocams/gomodel:test", wait_until="networkidle")
         page.locator("#pathway-canvas[data-ready=true]").wait_for()
@@ -108,6 +111,7 @@ def main():
         )
         for a in activities:
             a.pop("causal_associations", None)
+        data["activity_graph"] = activity_graph(data["documents"]["model"])
         page.reload(wait_until="networkidle")
         page.locator("#pathway-canvas[data-ready=true]").wait_for()
         assert page.evaluate(CY + ".edges().length") == 0

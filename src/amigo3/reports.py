@@ -4,17 +4,25 @@ from __future__ import annotations
 
 import hashlib
 import json
-import mimetypes
+import os
 import re
 from collections import defaultdict
+from functools import partial
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote
 
-import duckdb
 import pyarrow as pa
-import yaml
 from markdown_it import MarkdownIt
 
+from amigo3.db import open_build
+from amigo3.loading import (
+    capture_asset,
+    gene_aliases,
+    linked_path,
+    load_table,
+    split_frontmatter,
+    split_link,
+)
 from amigo3.parse import normalize_id
 
 STRINGS = (
@@ -42,16 +50,7 @@ SCHEMA = pa.schema(
 
 
 def split_report(raw):
-    text = raw.replace("\r\n", "\n").lstrip("\ufeff")
-    metadata = {}
-    match = re.match(r"^---\n(.*?)\n---\s*\n", text, re.S)
-    if match:
-        try:
-            parsed = yaml.load(match[1], Loader=yaml.CSafeLoader)
-            if isinstance(parsed, dict):
-                metadata, text = parsed, text[match.end() :]
-        except yaml.YAMLError:
-            pass
+    metadata, text = split_frontmatter(raw, strict=False)
     parts = re.split(r"^## Output\s*$", text, maxsplit=1, flags=re.M)
     body = parts[-1].strip("\n")
     prompt = parts[0].strip() if len(parts) > 1 else ""
@@ -98,16 +97,17 @@ def attachments(path, metadata, raw):
     ):
         if candidate.is_file():
             found[candidate.name] = "citations"
-    for target in re.findall(r"!?\[[^\]]*\]\(([^\s)]+)", raw):
-        if not urlsplit(target).scheme and not target.startswith(("#", "/")):
+    # A target with spaces is written either percent-encoded or between angle brackets.
+    for bracketed, plain in re.findall(r"!?\[[^\]]*\]\((?:<([^<>\n]+)>|([^\s)]+))", raw):
+        target = bracketed or plain
+        if not split_link(target).scheme and not target.startswith(("#", "/")):
             found.setdefault(unquote(target), "attachment")
     result = []
-    base = path.parent.resolve()
     for relative, role in sorted(found.items()):
-        target = (base / relative).resolve()
-        if not target.is_relative_to(base):
-            continue
-        result.append((relative, role, target if target.is_file() else None))
+        target = linked_path(path.parent, relative, path.parent)
+        if target:
+            # os.path.isfile, unlike Path.is_file, takes a name too long for the file system as absent.
+            result.append((relative, role, target if os.path.isfile(target) else None))
     return result
 
 
@@ -125,10 +125,7 @@ def load_reports(db, root, expected, work):
     db.execute("CREATE TABLE report_assets(sha256 VARCHAR, filename VARCHAR, media_type VARCHAR)")
     assets = work / "report-assets"
     assets.mkdir()
-    aliases, review_genes = defaultdict(set), defaultdict(set)
-    for identifier, ids in db.execute("SELECT id, identifiers FROM genes").fetchall():
-        for alias in ids:
-            aliases[normalize_id(alias)].add(identifier)
+    aliases, review_genes = gene_aliases(db), defaultdict(set)
     for gene, paths in db.execute("SELECT gene_id, review_path FROM gene_reviews").fetchall():
         for path in paths.split("|"):
             review_genes[str(Path(path).parent)].add(gene)
@@ -136,28 +133,12 @@ def load_reports(db, root, expected, work):
         db.execute("SELECT path, record_id FROM knowledge_sources WHERE collection='modules'").fetchall()
     )
     records, documents, asset_rows = [], [], {}
-
-    def capture(path, role, relative):
-        raw = path.read_bytes()
-        checksum = hashlib.sha256(raw).hexdigest()
-        if expected.get(str(path.relative_to(root))) != checksum:
-            raise ValueError(f"Report source changed during build: {path}")
-        (assets / checksum).write_bytes(raw)
-        media = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
-        asset_rows[checksum] = (checksum, path.name, media)
-        return dict(
-            path=relative,
-            role=role,
-            filename=path.name,
-            sha256=checksum,
-            media_type=media,
-            url="/api/report-assets/" + checksum,
-            available=True,
-        )
-
+    capture = partial(
+        capture_asset, root=root, expected=expected, assets=assets, rows=asset_rows, label="Report source"
+    )
     for path in discover(root):
         relative = str(path.relative_to(root))
-        source = capture(path, "source", path.name)
+        source = capture(path, name=path.name, role="source")
         raw = (assets / source["sha256"]).read_text(encoding="utf-8-sig")
         metadata, body, prompt = split_report(raw)
         variables = metadata.get("template_variables") or {}
@@ -204,7 +185,7 @@ def load_reports(db, root, expected, work):
         files = []
         for name, role, target in attachments(path, metadata, raw):
             files.append(
-                capture(target, role, name)
+                capture(target, name=name, role=role)
                 if target
                 else dict(path=name, role=role, filename=Path(name).name, available=False)
             )
@@ -245,9 +226,7 @@ def load_reports(db, root, expected, work):
             )
         )
     table = pa.Table.from_pylist(records, schema=SCHEMA)
-    db.register("_reports", table)
-    db.execute("CREATE TABLE reports AS SELECT * FROM _reports")
-    db.unregister("_reports")
+    load_table(db, "reports", table)
     if documents:
         db.executemany("INSERT INTO report_documents VALUES (?, ?)", documents)
     if asset_rows:
@@ -255,16 +234,22 @@ def load_reports(db, root, expected, work):
     return {"reports": len(records), "assets": len(asset_rows)}
 
 
+def headings(tokens):
+    """(opening token, inline content token) for each heading, in the order anchors are numbered."""
+    return [(token, tokens[i + 1]) for i, token in enumerate(tokens) if token.type == "heading_open"]
+
+
 def render_markdown(body, files, prefix="report"):
+    """HTML and table of contents, with links to ``files`` (paths percent-decoded) pointing at their URLs."""
     md = MarkdownIt("js-default")
     tokens = md.parse(body)
     toc = []
     known = {f["path"]: f for f in files if f.get("available")}
-    for i, token in enumerate(tokens):
-        if token.type == "heading_open":
-            anchor = f"{prefix}-heading-{len(toc)}"
-            token.attrSet("id", anchor)
-            toc.append(dict(id=anchor, label=tokens[i + 1].content, level=int(token.tag[1:])))
+    for index, (heading, inline) in enumerate(headings(tokens)):
+        anchor = f"{prefix}-heading-{index}"
+        heading.attrSet("id", anchor)
+        toc.append(dict(id=anchor, label=inline.content, level=int(heading.tag[1:])))
+    for token in tokens:
         for child in token.children or []:
             if child.type not in ("image", "link_open"):
                 continue
@@ -279,7 +264,7 @@ def render_markdown(body, files, prefix="report"):
             elif child.type == "image":
                 child.type, child.tag, child.content = "text", "", "[Image: " + child.content + "]"
                 child.children = None
-            elif urlsplit(target).scheme.lower() not in ("https", "http", "mailto"):
+            elif split_link(target).scheme.lower() not in ("https", "http", "mailto"):
                 child.attrSet("href", "#" + prefix + "-source")
                 child.attrSet("title", "See original source for this local reference")
             else:
@@ -290,7 +275,7 @@ def render_markdown(body, files, prefix="report"):
 def report_detail(path, record):
     from amigo3.details import related
 
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         neighbors = related(db, "report_ids", record["id"])
         document = json.loads(
             db.execute("SELECT document_json FROM report_documents WHERE id=?", [record["id"]]).fetchone()[0]

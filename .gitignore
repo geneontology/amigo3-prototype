@@ -20,3 +20,5 @@ dist/
 crash.log
 deploy/github-secret.json
 showcase/
+data-demo/
+tests/js/node_modules/

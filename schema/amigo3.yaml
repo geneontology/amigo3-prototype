@@ -136,6 +136,31 @@ classes:
         annotations:
           facet: false
           searchable: false
+      retired:
+        description: The record is a UniProtKB accession that current UniProt has retired (deleted, merged or demerged); its annotations come from the older release GO used.
+        range: boolean
+        annotations:
+          facet: true
+          searchable: false
+      retired_reason:
+        description: UniProt's inactive reason type, lower case (deleted, merged, demerged); empty when current.
+        range: string
+        annotations:
+          facet: false
+          searchable: false
+      retired_detail:
+        description: UniProt's stated reason for a deletion, e.g. "Deleted from sequence source (ENSEMBL)".
+        range: string
+        annotations:
+          facet: false
+          searchable: false
+      replaced_by:
+        description: Accessions UniProt merged or demerged a retired entry into; empty for a deletion.
+        range: string
+        multivalued: true
+        annotations:
+          facet: false
+          searchable: false
       search_text:
         range: string
         annotations:
@@ -382,9 +407,80 @@ classes:
         annotations:
           facet: true
           searchable: false
+      reference_status:
+        description: Status of the cited references. RETRACTED, EXPRESSION_OF_CONCERN and ERRATUM
+          are about the paper (PubMed, via the AIGR RETRACTIONS project) and apply to every
+          annotation citing it. WRONG_IDENTIFIER, MISCITED, DISPUTED and LOW_QUALITY are a gene
+          review's reference_review correctness and apply only to that gene's annotations.
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      reference_flags:
+        description: One "<reference id> <status>" entry per flagged reference, for row badges.
+        range: string
+        multivalued: true
+        annotations:
+          facet: false
+          searchable: false
+      rule_violations:
+        description: GO rules (GORULE IDs) this annotation fails, as checked by AmiGO over the loaded snapshot.
+        range: string
+        multivalued: true
+        annotations:
+          facet: false
+          searchable: false
+      has_rule_violation:
+        range: boolean
+        annotations:
+          facet: true
+          searchable: false
+      rule_violation_groups:
+        description: Failed GO rules together with their fail-mode groups, for hierarchical faceting.
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
   TermRecord:
     description: GO terms
     attributes:
+      pattern_lineage:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      pattern_chemical_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      pattern_chemical_closure:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      pattern_cell_type_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      pattern_cell_type_closure:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      has_reaction_activity:
+        range: boolean
+        annotations:
+          facet: true
+          searchable: false
       id:
         range: string
         identifier: true
@@ -542,6 +638,49 @@ classes:
         range: integer
       connection_count:
         description: Curated connections across all levels of a module.
+        range: integer
+      dynamics_status:
+        description: Boolean translation status, in precedence order no_signed_connections, too_large, logic_problems, simulable. Logic problems use fallback rules in the Dynamics tab.
+        range: string
+      boolean_variable_count:
+        description: Variables in the translated base Boolean network.
+        range: integer
+      boolean_input_count:
+        description: Variables without update rules in the base Boolean network.
+        range: integer
+      has_boolean_scenarios:
+        description: Whether a derived Boolean executable model has curated scenarios shown in Dynamics.
+        range: boolean
+      has_tree:
+        description: Whether a PANTHER gene tree pruned to the loaded species is in this build (families only).
+        range: boolean
+      tree_leaf_count:
+        description: Loaded-species genes in the family's PANTHER tree; 0 without a tree.
+        range: integer
+      boolean_scenario_count:
+        description: Curated scenarios across derived Boolean executable models, including scenarios with reported problems.
+        range: integer
+      expected_attractor_kinds:
+        description: Distinct curated scenario expectations (FIXED_POINT or CYCLIC), not computed attractors.
+        range: string
+        multivalued: true
+      has_fba_model:
+        description: Whether the module declares a CONSTRAINT_BASED executable model derived from the module (solved by the Dynamics tab's flux engine).
+        range: boolean
+      fba_status:
+        description: Flux model status, in precedence order no_model, no_flow (no metabolite handoffs), structure_problems (closed cycle or unsupported connection), no_steady_flux (the unperturbed model exports nothing or does not balance), scenario_failures, solves.
+        range: string
+      fba_reaction_count:
+        description: Reaction steps (metabolite-handoff flow stages) in the compiled flux model.
+        range: integer
+      fba_gene_level_count:
+        description: Gene levels (isozymes, complex subunits, variants) below the flux model's reaction steps.
+        range: integer
+      fba_scenario_count:
+        description: Curated scenarios across the module's CONSTRAINT_BASED models.
+        range: integer
+      fba_scenarios_passing:
+        description: Curated flux scenarios whose expectations hold when solved at build time.
         range: integer
       has_review:
         range: boolean
@@ -737,6 +876,13 @@ classes:
         range: string
       publication_type:
         range: string
+      retraction_status:
+        description: Worst PubMed signal for the paper (RETRACTED, EXPRESSION_OF_CONCERN, ERRATUM), from the AIGR RETRACTIONS project; empty when not flagged or not checked.
+        range: string
+      retraction_notice_ids:
+        description: PMIDs of the retraction, concern or erratum notices.
+        range: string
+        multivalued: true
       source_path:
         range: string
       search_text:
@@ -780,7 +926,58 @@ classes:
         range: boolean
       has_abstract:
         range: boolean
+  GoRuleRecord:
+    description: GO annotation rules from go-site metadata, with AmiGO's violation counts
+      over the loaded annotations. Rules without an AmiGO check have no counts.
+    attributes:
+      id:
+        range: string
+      label:
+        range: string
+      description:
+        range: string
+      rule_type:
+        range: string
+        annotations:
+          facet: true
+      fail_mode:
+        description: Fail mode applied by the GO pipeline's implementation, where it differs from go-site metadata.
+        range: string
+        annotations:
+          facet: true
+      upstream_fail_mode:
+        range: string
+      upstream_status:
+        range: string
+        annotations:
+          facet: true
+      check_sql:
+        range: string
+      check_note:
+        range: string
+      source_url:
+        range: string
+      upstream_commit:
+        range: string
+      search_text:
+        range: string
+      is_checked:
+        range: boolean
+        annotations:
+          facet: true
+      violation_count:
+        range: integer
+      violating_gene_count:
+        range: integer
+      violating_species:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
   ReactionRecord:
+    description: >-
+      One undirected Rhea (master) reaction. GO terms are associated with it, not owners of
+      it; the direction of a GO term's mapping lives on the association.
     attributes:
       id:
         range: string
@@ -788,25 +985,10 @@ classes:
         annotations:
           facet: false
           searchable: false
-      go_term_id:
-        range: string
-        annotations:
-          facet: true
-          searchable: false
-      rhea_id:
-        range: string
-        annotations:
-          facet: true
-          searchable: false
       label:
         range: string
         annotations:
           facet: false
-          searchable: false
-      direction:
-        range: string
-        annotations:
-          facet: true
           searchable: false
       source_id:
         range: string
@@ -827,6 +1009,29 @@ classes:
         range: boolean
         annotations:
           facet: true
+          searchable: false
+      has_go_term:
+        range: boolean
+        annotations:
+          facet: true
+          searchable: false
+      alt_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: false
+          searchable: false
+      go_term_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      go_term_closure:
+        range: string
+        multivalued: true
+        annotations:
+          facet: false
           searchable: false
       chemical_ids:
         range: string
@@ -923,16 +1128,6 @@ classes:
         annotations:
           facet: false
           searchable: false
-      go_term_id:
-        range: string
-        annotations:
-          facet: true
-          searchable: false
-      rhea_id:
-        range: string
-        annotations:
-          facet: true
-          searchable: false
       side:
         range: string
         annotations:
@@ -1026,6 +1221,141 @@ classes:
           searchable: false
       obsolete:
         range: boolean
+        annotations:
+          facet: true
+          searchable: false
+  TermPatternRecord:
+    description: >-
+      One GO term's own logical definition classified by a biology.yaml pattern class, or
+      one catalytic activity's Rhea reaction. Filler IDs are typed for entity-page queries;
+      closures add subtypes (Cell Ontology is_a; ChEBI is_a over conjugate and
+      zwitterion forms).
+    attributes:
+      id:
+        range: string
+        identifier: true
+        annotations:
+          facet: false
+          searchable: false
+      go_term_id:
+        range: string
+        annotations:
+          facet: true
+          searchable: false
+      label:
+        range: string
+        annotations:
+          facet: false
+          searchable: false
+      aspect:
+        range: string
+        annotations:
+          facet: true
+          searchable: false
+      pattern_type:
+        range: string
+        annotations:
+          facet: true
+          searchable: false
+      genus_id:
+        range: string
+        annotations:
+          facet: true
+          searchable: false
+      source_kind:
+        range: string
+        annotations:
+          facet: true
+          searchable: false
+      slots_json:
+        range: string
+        annotations:
+          facet: false
+          searchable: false
+      source_id:
+        range: string
+        annotations:
+          facet: false
+          searchable: false
+      source_sha256:
+        range: string
+        annotations:
+          facet: false
+          searchable: false
+      search_text:
+        range: string
+        annotations:
+          facet: false
+          searchable: true
+      genus_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      pattern_lineage:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      chemical_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      chemical_form_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      chemical_closure:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      cell_type_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      cell_type_closure:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      go_filler_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      reaction_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      other_filler_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      nested_term_ids:
+        range: string
+        multivalued: true
+        annotations:
+          facet: true
+          searchable: false
+      unmapped_relations:
+        range: string
+        multivalued: true
         annotations:
           facet: true
           searchable: false

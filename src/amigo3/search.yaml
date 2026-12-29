@@ -1,3 +1,7 @@
+# Search collections, in tab order. Besides facets, columns and labels, a collection can set
+#   tab_group: <label>  share one search tab with the other collections of that label; a
+#                       switcher under the tab picks one, and each keeps its own facets
+#   tab: false          stay queryable (API, links, entity pages) without being a search tab
 genes:
   dashboard:
     fields: [gene_product_type_groups, gene_product_types, species, has_review, evidence_codes, review_actions]
@@ -43,7 +47,7 @@ genes:
   label: Genes & products
   title_field: symbol
   description_field: name
-  facets: [species, gene_product_types, has_review, evidence_codes]
+  facets: [species, gene_product_types, has_review, evidence_codes, retired]
   facet_limits:
     gene_product_types: 50
   columns: [symbol, name, species, annotation_count, has_review]
@@ -52,11 +56,12 @@ genes:
     gene_product_type_groups: Gene product type
     has_review: Gene review available
     review_actions: Review action
+    retired: Retired from UniProtKB
   review_count_note: Action facets count genes/products with that action anywhere in their review. Evidence and action filters may refer to different annotations on the same gene. Decisions have not been applied.
   facet_groups:
     - id: gene
       label: Gene / product
-      fields: [species, gene_product_types, evidence_codes]
+      fields: [species, gene_product_types, evidence_codes, retired]
     - id: coverage
       label: Review coverage
       fields: [has_review]
@@ -67,8 +72,12 @@ genes:
         any_true_filters: [has_review]
         display_fields: [review_actions, review_description, review_path]
 annotations:
+  # Returned with each record but left out of Solr's index, which they would make a quarter
+  # larger: a hash and a line number that nobody searches, and the gene's name and identifiers
+  # again on each of its annotations (use gene_id, or search the text).
+  unindexed: [record_fingerprint, source_line, gene_name, gene_identifiers]
   dashboard:
-    fields: [species, evidence_code, method, aspect, assigned_by, is_redundant, has_review, has_annotation_review, review_actions, negation]
+    fields: [species, evidence_code, method, aspect, assigned_by, is_redundant, has_review, has_annotation_review, review_actions, negation, has_rule_violation, rule_violation_groups, reference_status]
     group: species
     split: evidence_code
     cards: [species, evidence_code]
@@ -101,7 +110,7 @@ annotations:
   label: Annotations
   title_field: gene_symbol
   description_field: term_label
-  facets: [species, aspect, evidence_code, method, assigned_by, negation, is_redundant, has_review]
+  facets: [species, aspect, evidence_code, method, assigned_by, negation, is_redundant, has_review, has_rule_violation, rule_violation_groups, reference_status]
   columns: [gene_symbol, term_label, relation, evidence_code, method, assigned_by]
   review_count_note: Action facets count annotation rows with matching assessments. A row can appear under multiple actions; combined review filters may match different assessments on that row. Decisions have not been applied.
   field_labels:
@@ -114,6 +123,9 @@ annotations:
     review_has_support: Supporting evidence recorded
     review_multiple: Multiple matching assessments
     review_count: Matching assessment count
+    has_rule_violation: Fails a GO rule
+    rule_violations: GO rule violations
+    reference_status: Cited reference status
   display_presets:
     compact:
       label: Compact
@@ -128,6 +140,7 @@ annotations:
     annotation_extensions: Annotation extensions
     annotation_date: Annotation date
     source_id: Source dataset
+    rule_violations: GO rule violations
   facet_groups:
     - id: annotation
       label: Annotation
@@ -135,6 +148,12 @@ annotations:
     - id: coverage
       label: Review coverage
       fields: [has_review, has_annotation_review]
+    - id: go_rules
+      label: GO rule checks
+      fields: [has_rule_violation, rule_violation_groups]
+    - id: reference_checks
+      label: Reference checks
+      fields: [reference_status]
     - id: review
       label: Review assessment
       fields: [review_actions]
@@ -143,29 +162,37 @@ annotations:
         any_true_filters: [has_review, has_annotation_review]
         display_fields: [assessments]
 reactions:
+  tab_group: Reactions, chemicals & cell types
   dashboard:
-    fields: [direction, is_transport, go_term_id, chemical_ids]
-    group: direction
+    fields: [has_go_term, is_transport, go_term_ids, chemical_ids]
+    group: has_go_term
     split: is_transport
-    cards: [direction, is_transport]
+    cards: [has_go_term, is_transport]
   display_presets:
     compact: {label: Compact, fields: []}
-    details: {label: Details, fields: [left_chemical_ids, right_chemical_ids]}
+    details: {label: Details, fields: [go_term_ids, left_chemical_ids, right_chemical_ids, alt_ids]}
   label: Reactions
   title_field: label
-  description_field: rhea_id
-  facets: [direction, is_transport, go_term_id, chemical_ids]
-  columns: [id, label, go_term_id, rhea_id, direction]
+  description_field: id
+  facets: [has_go_term, go_term_ids, is_transport, chemical_ids]
+  columns: [id, label, go_term_ids]
   display_fields:
+    go_term_ids: Associated GO terms
     left_chemical_ids: Chemicals on the left
     right_chemical_ids: Chemicals on the right
+    alt_ids: Directional Rhea IDs
     source_sha256: Source checksum
   field_labels:
-    go_term_id: Owning GO term
+    id: Rhea ID
+    has_go_term: Associated with a GO term
+    go_term_ids: Associated GO term
+    go_term_closure: Associated GO term or ancestor
+    alt_ids: Directional Rhea IDs
     chemical_ids: Chemicals on either side
     left_chemical_ids: Chemicals on the left
     right_chemical_ids: Chemicals on the right
 chemicals:
+  tab_group: Reactions, chemicals & cell types
   dashboard:
     fields: [has_structure, source_id]
     group: source_id
@@ -185,6 +212,8 @@ chemicals:
     polymerization_index: Polymerization index
     reactive_part_ids: Reactive parts
 reaction_participants:
+  # Not a search tab; links and the API still open it (see profiles.hide_fields).
+  tab: false
   dashboard:
     fields: [side, chemical_id, stoichiometry, compartment]
     group: side
@@ -232,11 +261,18 @@ terms:
   label: GO terms
   title_field: label
   description_field: definition
-  facets: [aspect, subsets, obsolete]
+  facets: [aspect, pattern_lineage, has_reaction_activity, subsets, obsolete]
   facet_limits:
     subsets: 100
+    pattern_lineage: 40
   field_labels:
     subsets: GO subset / slim
+    pattern_lineage: Pattern class
+    has_reaction_activity: Associated with a Rhea reaction
+    pattern_chemical_ids: About chemical (including conjugate and zwitterion forms)
+    pattern_chemical_closure: About chemical or a subtype
+    pattern_cell_type_ids: About cell type
+    pattern_cell_type_closure: About cell type or a subtype
   columns: [id, label, aspect]
 gocams:
   dashboard:
@@ -304,7 +340,7 @@ gocams:
   columns: [label, taxon_ids, activity_count, has_review]
 modules:
   dashboard:
-    fields: [kind, scope, status]
+    fields: [kind, scope, status, dynamics_status, has_boolean_scenarios, expected_attractor_kinds, has_fba_model, fba_status]
     group: kind
     split: status
     cards: [kind, scope]
@@ -320,10 +356,24 @@ modules:
     max_depth: {scale: linear}
     annoton_count: {scale: log}
     connection_count: {scale: linear}
+    boolean_variable_count: {scale: linear}
+    boolean_input_count: {scale: linear}
+    boolean_scenario_count: {scale: linear}
+    fba_reaction_count: {scale: linear}
+    fba_scenario_count: {scale: linear}
   recommended_sort:
     description: Exact search matches first; then reviewed modules and node count.
     sort: [{field: has_review, direction: desc}, {field: node_count, direction: desc}, {field: label}]
   sort_options:
+    curated_dynamics:
+      label: Curated dynamics first
+      sort: [{field: has_boolean_scenarios, direction: desc}, {field: boolean_scenario_count, direction: desc}, {field: label}]
+    boolean_scenarios:
+      label: Most Boolean scenarios
+      sort: [{field: boolean_scenario_count, direction: desc}, {field: label}]
+    flux_models:
+      label: Flux (FBA) models first
+      sort: [{field: has_fba_model, direction: desc}, {field: fba_scenario_count, direction: desc}, {field: label}]
     nodes:
       label: Most nodes
       sort: [{field: node_count, direction: desc}]
@@ -347,6 +397,9 @@ modules:
     structure:
       label: Structure
       fields: [realization_count, variant_set_count, part_count, longest_path_length, max_depth, annoton_count]
+    dynamics:
+      label: Dynamics
+      fields: [dynamics_status, boolean_variable_count, boolean_input_count, has_boolean_scenarios, boolean_scenario_count, expected_attractor_kinds, has_fba_model, fba_status, fba_reaction_count, fba_scenario_count, fba_scenarios_passing]
   display_fields:
     description: Full description
     scope: Scope
@@ -367,6 +420,18 @@ modules:
     max_depth: Nesting depth
     annoton_count: Annotons
     connection_count: Connections
+    dynamics_status: Dynamics status
+    boolean_variable_count: Boolean variables
+    boolean_input_count: Boolean inputs
+    has_boolean_scenarios: Curated Boolean scenarios
+    boolean_scenario_count: Boolean scenarios
+    expected_attractor_kinds: Expected attractor kinds
+    has_fba_model: Flux (FBA) model
+    fba_status: Flux model status
+    fba_reaction_count: Flux model reactions
+    fba_gene_level_count: Flux model gene levels
+    fba_scenario_count: Flux scenarios
+    fba_scenarios_passing: Flux scenarios passing
   field_labels:
     realization_count: Realizations (variability)
     variant_set_count: OR branch points
@@ -376,10 +441,22 @@ modules:
     max_depth: Nesting depth
     annoton_count: Annotons
     connection_count: Connections
+    dynamics_status: Dynamics status
+    boolean_variable_count: Boolean variables
+    boolean_input_count: Boolean inputs
+    has_boolean_scenarios: Curated Boolean scenarios
+    boolean_scenario_count: Boolean scenarios
+    expected_attractor_kinds: Expected attractor kinds
+    has_fba_model: Flux (FBA) model
+    fba_status: Flux model status
+    fba_reaction_count: Flux model reactions
+    fba_gene_level_count: Flux model gene levels
+    fba_scenario_count: Flux scenarios
+    fba_scenarios_passing: Flux scenarios passing
   label: Modules
   title_field: label
   description_field: description
-  facets: [kind, status, scope]
+  facets: [kind, status, scope, dynamics_status, has_boolean_scenarios, expected_attractor_kinds, has_fba_model, fba_status]
   columns: [label, kind, node_count]
 families:
   dashboard:
@@ -388,12 +465,15 @@ families:
     split: has_review
     cards: [taxon_ids, has_review]
   recommended_sort:
-    description: Exact search matches first; then reviewed families and cached member count.
-    sort: [{field: has_review, direction: desc}, {field: member_count, direction: desc}, {field: label}]
+    description: Exact search matches first; then reviewed families, cached member count and genes in the PANTHER tree.
+    sort: [{field: has_review, direction: desc}, {field: member_count, direction: desc}, {field: tree_leaf_count, direction: desc}, {field: label}]
   sort_options:
     members:
       label: Most cached members
       sort: [{field: member_count, direction: desc}]
+    tree:
+      label: Most genes in tree
+      sort: [{field: tree_leaf_count, direction: desc}]
   display_presets:
     compact:
       label: Compact
@@ -417,11 +497,17 @@ families:
     functional_coherence: Functional coherence
     reported_protein_count: Reported proteins
     has_review: Review available
+    has_tree: PANTHER tree loaded
+    tree_leaf_count: Loaded-species genes in tree
   label: Families
   title_field: label
   description_field: description
-  facets: [has_review, functional_coherence, taxon_ids]
-  columns: [label, member_count, status]
+  facets: [has_review, has_tree, functional_coherence, taxon_ids]
+  columns: [label, member_count, tree_leaf_count, status]
+  field_labels:
+    member_count: Cached members
+    has_tree: PANTHER tree loaded
+    tree_leaf_count: Genes in tree
 reports:
   dashboard:
     fields: [provider, kind, scope, organism, has_artifacts]
@@ -579,7 +665,7 @@ rules:
     antecedent_status: Antecedent representation
 references:
   dashboard:
-    fields: [kind, annotation_species, evidence_codes, aspects, has_review, publication_type, has_abstract]
+    fields: [kind, annotation_species, evidence_codes, aspects, has_review, publication_type, retraction_status, has_abstract]
     group: kind
     split: has_review
     cards: [annotation_species, has_review]
@@ -631,7 +717,7 @@ references:
   label: References
   title_field: label
   description_field: description
-  facets: [kind, annotation_species, evidence_codes, aspects, assigned_by_groups, has_review, publication_type, has_abstract]
+  facets: [kind, annotation_species, evidence_codes, aspects, assigned_by_groups, has_review, publication_type, retraction_status, has_abstract]
   columns: [label, kind, year, annotation_count, review_count]
   field_labels:
     kind: Reference type
@@ -641,8 +727,51 @@ references:
     assigned_by_groups: Assigned by
     has_review: Cited in a gene review
     publication_type: Publication type
+    retraction_status: Retraction status (PubMed)
     has_abstract: Abstract cached
+go_rules:
+  dashboard:
+    fields: [fail_mode, is_checked, upstream_status, rule_type, violating_species]
+    group: upstream_status
+    split: is_checked
+    cards: [is_checked, fail_mode]
+  recommended_sort:
+    description: Exact search matches first; then rules with the most violations in this snapshot.
+    sort: [{field: is_checked, direction: desc}, {field: violation_count, direction: desc}, {field: id}]
+  sort_options:
+    violations:
+      label: Most violations
+      sort: [{field: violation_count, direction: desc}]
+    identifier:
+      label: Rule ID
+      sort: [{field: id}]
+  display_presets:
+    compact:
+      label: Compact
+      fields: []
+    details:
+      label: Details
+      fields: [violating_species, upstream_fail_mode, check_note]
+  display_fields:
+    violating_species: Species with violations
+    upstream_fail_mode: go-site fail mode
+    check_note: AmiGO check notes
+    source_url: go-site source
+  label: GO rules
+  title_field: label
+  description_field: description
+  facets: [is_checked, fail_mode, upstream_status, rule_type, violating_species]
+  columns: [id, label, fail_mode, violation_count]
+  field_labels:
+    is_checked: Checked by AmiGO
+    fail_mode: Fail mode
+    upstream_status: go-site status
+    rule_type: Rule type
+    violating_species: Species with violations
+    violation_count: Violations
+    violating_gene_count: Genes with violations
 cell_types:
+  tab_group: Reactions, chemicals & cell types
   dashboard:
     fields: [obsolete, parent_ids]
     group: parent_ids
@@ -661,6 +790,8 @@ cell_types:
     compact: {label: Compact, fields: []}
     details: {label: Details, fields: [synonyms, parent_ids]}
 differentiations:
+  # Not a search tab; links and the API still open it (see profiles.hide_fields).
+  tab: false
   dashboard:
     fields: [target_cell_type_id, target_cell_type_closure, axiom_kinds]
     group: axiom_kinds
@@ -683,3 +814,43 @@ differentiations:
   display_presets:
     compact: {label: Compact, fields: []}
     details: {label: Details, fields: [go_term_id, target_cell_type_id, predicate]}
+term_patterns:
+  # Not a search tab; links and the API still open it (see profiles.hide_fields).
+  tab: false
+  dashboard:
+    fields: [pattern_type, aspect, source_kind, unmapped_relations]
+    group: pattern_type
+    split: aspect
+    cards: [pattern_type, aspect, source_kind]
+  label: GO term patterns
+  title_field: label
+  description_field: pattern_type
+  facets: [pattern_lineage, pattern_type, aspect, source_kind, chemical_closure, cell_type_closure, unmapped_relations]
+  columns: [label, go_term_id, pattern_type]
+  field_labels:
+    go_term_id: GO term
+    pattern_type: Pattern class
+    pattern_lineage: Pattern class or subclass
+    genus_id: Asserted genus
+    source_kind: Source
+    chemical_ids: Chemical named in the definition
+    chemical_form_ids: Chemical, including conjugate acid/base and zwitterion forms
+    chemical_closure: Chemical or a subtype
+    cell_type_ids: Cell type named in the definition
+    cell_type_closure: Cell type or a subtype
+    go_filler_ids: GO term named in the definition
+    reaction_ids: Rhea reaction
+    other_filler_ids: Other entity named in the definition
+    nested_term_ids: Regulated term with its own pattern
+    unmapped_relations: Relation no slot claims
+  display_fields:
+    go_term_id: GO term
+    genus_id: Asserted genus
+    chemical_ids: Chemicals
+    cell_type_ids: Cell types
+    go_filler_ids: GO terms
+    reaction_ids: Reactions
+    other_filler_ids: Other entities
+  display_presets:
+    compact: {label: Compact, fields: []}
+    details: {label: Details, fields: [go_term_id, genus_id, chemical_ids, cell_type_ids, go_filler_ids]}

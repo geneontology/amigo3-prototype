@@ -1,6 +1,5 @@
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const number = n => Number(n).toLocaleString();
+const {esc, number, fetchJSON} = AmigoCommon;
 const names = {genes:'Referenced genes',terms:'Referenced terms',gocams:'Referenced GO-CAMs',modules:'Referenced modules',families:'Referenced families',reports:'Reports',projects:'Related projects',rules:'Rules & mappings'};
 // Link text or project-relative path; the path disambiguates the many index.html artifacts.
 const label = r => r.label || r.title || r.filename || r.path;
@@ -18,12 +17,11 @@ const summary = (r,s) => {
   $('#back-results').href=from?.startsWith('?')?'/'+from:'/?collection=projects';
   try {
     const id=decodeURIComponent(location.pathname.split('/').slice(2).join('/'));
-    const response=await fetch('/api/projects/'+encodeURIComponent(id));
-    const data=await response.json();if(!response.ok)throw new Error(data.detail || 'Project unavailable');
+    const data=await fetchJSON('/api/projects/'+encodeURIComponent(id),{},'Project unavailable');
     const r=data.record;
     document.title=r.label+' · AmiGO 3';
     $('#resource-kind').textContent='Project · '+r.maturity.replaceAll('_',' ');
-    $('#resource-title').textContent=r.label;$('#resource-id').textContent=r.id;
+    $('#resource-title').textContent=r.label;$('#resource-id').textContent=r.id;AmigoExemplars.note($('#resource-exemplar'),'projects',r.id);
     const s=data.summary || {};$('#project-summary').innerHTML=summary(r,s);$('#project-summary').hidden=false;
     // Main artifacts lead the resource list, so they are not lost among dozens of files.
     const primaryPaths=new Set((s.primary||[]).map(x=>x.path));

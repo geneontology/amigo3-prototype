@@ -1,0 +1,745 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "p38_mapk": true,
+   "p38_negative_regulation": false,
+   "p38_output": true
+  },
+  "gpr_capacities": {
+   "p38_mapk": 1.0,
+   "p38_mapk_activity": 1.0,
+   "p38_output": 1.0,
+   "p38_substrate_output": 1.0
+  },
+  "mass_balance_residuals": {
+   "p38_mapk": 0.0,
+   "p38_output": 0.0
+  },
+  "reaction_bounds": {
+   "p38_mapk": 100.0,
+   "p38_negative_regulation": 0.0,
+   "p38_output": 100.0
+  },
+  "reaction_fluxes": {
+   "p38_mapk": 100.0,
+   "p38_negative_regulation": 0.0,
+   "p38_output": 100.0
+  },
+  "total_export_flux": 100.0,
+  "total_uptake_flux": 100.0,
+  "transition_fluxes": [
+   100.0
+  ]
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [
+   "p38_output"
+  ],
+  "entry_reactions": [
+   "p38_mapk"
+  ],
+  "gpr_elements": [
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "p38_mapk_activity",
+    "kind": "annoton",
+    "label": "p38 MAP kinase activity",
+    "reaction_id": "p38_mapk",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "p38_substrate_output",
+    "kind": "annoton",
+    "label": "p38 substrate phosphorylation and transcriptional activation",
+    "reaction_id": "p38_output",
+    "representative_genes": []
+   }
+  ],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "p38_negative_regulation"
+    ],
+    "gpr_logic": {
+     "element": "p38_mapk_activity"
+    },
+    "gpr_rule_text": "p38_mapk_activity",
+    "id": "p38_mapk",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "p38 MAP kinase activation",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "p38_mapk"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "p38_substrate_output"
+    },
+    "gpr_rule_text": "p38_substrate_output",
+    "id": "p38_output",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "p38 effector and transcriptional output",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": false,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "p38_negative_regulation",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "DUSP/MKP dephosphorylation of p38",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   }
+  ],
+  "terminal_reactions": [
+   "p38_output"
+  ],
+  "transitions": [
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "p38_mapk"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "p38_mapk",
+    "target": "p38_output"
+   }
+  ]
+ },
+ "ordering_connections": [
+  [
+   "stress_input",
+   "CAUSES",
+   "p38_relay"
+  ],
+  [
+   "p38_output",
+   "CAUSES",
+   "p38_negative_regulation"
+  ],
+  [
+   "p38_map3k",
+   "CAUSES",
+   "p38_map2k"
+  ],
+  [
+   "p38_map2k",
+   "CAUSES",
+   "p38_mapk"
+  ]
+ ],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 0.5,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 50.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 50.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 50.0
+   },
+   "settings": {
+    "p38_mapk": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 2.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 200.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "settings": {
+    "p38_mapk": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": false,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 0.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 0.0
+   },
+   "settings": {
+    "p38_mapk": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 0.5,
+    "p38_mapk_activity": 0.5,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 50.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 50.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 50.0
+   },
+   "settings": {
+    "p38_mapk_activity": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 2.0,
+    "p38_mapk_activity": 2.0,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 200.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "settings": {
+    "p38_mapk_activity": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": false,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 0.0,
+    "p38_mapk_activity": 0.0,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 0.0
+   },
+   "settings": {
+    "p38_mapk_activity": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": false,
+    "p38_negative_regulation": true,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 0.0
+   },
+   "settings": {
+    "p38_negative_regulation": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": false,
+    "p38_negative_regulation": true,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 0.0
+   },
+   "settings": {
+    "p38_negative_regulation": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 1.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "settings": {
+    "p38_negative_regulation": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 0.5,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 50.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 50.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 50.0
+   },
+   "settings": {
+    "p38_output": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 2.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 200.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "settings": {
+    "p38_output": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": false
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 0.0,
+    "p38_substrate_output": 1.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 0.0
+   },
+   "settings": {
+    "p38_output": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 0.5,
+    "p38_substrate_output": 0.5
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 50.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 50.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 50.0
+   },
+   "settings": {
+    "p38_substrate_output": 0.5
+   },
+   "total_export_flux": 50.0,
+   "total_uptake_flux": 50.0,
+   "transition_fluxes": [
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": true
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 2.0,
+    "p38_substrate_output": 2.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 200.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 100.0
+   },
+   "settings": {
+    "p38_substrate_output": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "p38_mapk": true,
+    "p38_negative_regulation": false,
+    "p38_output": false
+   },
+   "gpr_capacities": {
+    "p38_mapk": 1.0,
+    "p38_mapk_activity": 1.0,
+    "p38_output": 0.0,
+    "p38_substrate_output": 0.0
+   },
+   "mass_balance_residuals": {
+    "p38_mapk": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_bounds": {
+    "p38_mapk": 100.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 0.0
+   },
+   "reaction_fluxes": {
+    "p38_mapk": 0.0,
+    "p38_negative_regulation": 0.0,
+    "p38_output": 0.0
+   },
+   "settings": {
+    "p38_substrate_output": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  }
+ ],
+ "scenarios": [],
+ "skipped_connections": [],
+ "structure_problems": []
+}

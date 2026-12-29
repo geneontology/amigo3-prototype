@@ -1,0 +1,81 @@
+# A small build for documentation screenshots and showcase tours: three species with
+# well-annotated metabolism (human, fission yeast, E. coli K-12) over all of Rhea,
+# GO-plus, the Cell Ontology and one PANTHER release. Entries are copied from
+# sources.yaml; keep them in step when that file changes.
+#
+#   just demo /path/to/ai-gene-review   # fetch and build into data-demo/
+#   just demo-serve                     # serve it on port 8030
+species:
+  human:
+    label: Human
+    taxon: NCBITaxon:9606
+    panther_genome: human
+    gene_id_prefix: 'HGNC:'
+  pombe:
+    label: Fission yeast
+    taxon: NCBITaxon:4896
+    gene_id_prefix: 'PomBase:'
+    aliases:
+    - SCHPO
+    panther_genome: fission_yeast
+  ECOLI:
+    label: Escherichia coli K-12
+    taxon: NCBITaxon:83333
+    panther_genome: e_coli
+sources:
+- id: rhea_structures
+  kind: rhea_sdf
+  url: https://ftp.expasy.org/databases/rhea/ctfiles/rhea.sdf.gz
+- id: go_plus
+  kind: go_plus_json
+  url: https://current.geneontology.org/ontology/extensions/go-plus.json
+- id: cl
+  kind: cl_json
+  url: https://purl.obolibrary.org/obo/cl/cl-basic.json
+- id: rhea
+  kind: rhea_rdf
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+- id: rhea_go
+  kind: rhea_go
+  url: https://ftp.expasy.org/databases/rhea/tsv/rhea2go.tsv
+- id: human_gaf
+  kind: gaf
+  species: human
+  url: https://current.geneontology.org/annotations/gaf/HUMAN-uniprot.gaf.gz
+- id: human_gpi
+  kind: gpi
+  species: human
+  url: https://current.geneontology.org/annotations/gpi/HUMAN-uniprot.gpi.gz
+- id: pombe_gaf
+  kind: gaf
+  species: pombe
+  allowed_taxa:
+  - NCBITaxon:4896
+  - NCBITaxon:284812
+  url: https://current.geneontology.org/annotations/gaf/SCHPO-mod.gaf.gz
+- id: pombe_gpi
+  kind: gpi
+  species: pombe
+  url: https://current.geneontology.org/annotations/gpi/SCHPO-mod.gpi.gz
+- id: ecoli_gaf
+  kind: gaf
+  species: ECOLI
+  url: https://current.geneontology.org/annotations/gaf/ECOLI-mod.gaf.gz
+- id: ecoli_gpi
+  kind: gpi
+  species: ECOLI
+  url: https://current.geneontology.org/annotations/gpi/ECOLI-mod.gpi.gz
+- id: hgnc
+  kind: hgnc
+  url: https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
+- id: go
+  kind: obo
+  url: https://current.geneontology.org/ontology/go-basic.obo
+- id: eco_mapping
+  kind: eco_mapping
+  url: https://raw.githubusercontent.com/evidenceontology/evidenceontology/master/gaf-eco-mapping.txt
+- id: panther
+  kind: panther_bulk
+  url: https://data.pantherdb.org/ftp/
+  release: '19.0'
+  paint_release: '2026-08-28'

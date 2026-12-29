@@ -1,0 +1,337 @@
+# Featured examples: records, searches and views that show AmiGO 3's features off well.
+#
+# This is the one place to record "what's a good ID to demo X?". The app reads it for
+#   - /help/exemplars, which lists every entry, grouped as below;
+#   - help pages, which list the entries that cite them under `docs`;
+#   - the search page's "Try" row, which offers the first entries of the open collection;
+#   - record pages, which say why a featured record is worth showing and where to look.
+# Each entry is checked against the build being served: a record must exist and a search
+# must find at least one record. One that fails is labelled rather than hidden, so drift is
+# visible, and is not offered on the search page.
+#
+# Fields
+#   title      What it demonstrates, as a short phrase. Required.
+#   collection The search collection (search.yaml key). Required for id and search entries.
+#   id         A record. Its label comes from the build unless `label` is given.
+#   search     A search in `collection`; optionally with
+#   filters    facet filters: [{field: ..., values: [...]}]
+#   url        Any other same-origin view (an analysis, a network). Use instead of id/search.
+#   anchor     The tab or section of the record page to open (its URL hash, without '#').
+#   why        One or two sentences: what is on screen that makes this a good example.
+#   look_at    Where to click once there.
+#   docs       Help pages that explain the feature: file.md or file.md#heading-anchor,
+#              relative to docs/ (README.md means the project README).
+#
+# Order matters: entries appear in this order, and the search page offers the first ones.
+# Comments note where each entry was chosen or checked, so it can be re-verified.
+
+exemplars:
+  # Genes ------------------------------------------------------------------
+  # Showcase "gene-page" tour; scripts/check_browser.py (>100 annotations, REMOVE verdicts).
+  - collection: genes
+    id: HGNC:11998
+    title: Gene page led by an AI gene review
+    why: >-
+      More than 100 GO annotations with the gene review's verdict beside each, including
+      REMOVE recommendations, plus core functions, pathways and evolution.
+    look_at: >-
+      Core Functions first; then Annotations, switched to Summary to roll annotations up by term.
+    docs: [README.md#tour]
+  # scripts/check_browser.py: annotation evidence expands to the raw PomBase GAF line.
+  - collection: genes
+    id: PomBase:SPAC1002.01
+    title: Annotation provenance down to the source line
+    why: A fission yeast gene whose annotations each expand to the exact GAF line they came from.
+    look_at: Annotations → *Evidence & source* on any row.
+    docs: [species.md]
+  # Showcase "search-and-facets" tour.
+  - collection: genes
+    search: kinase
+    title: Faceted search across nine species
+    why: A broad search across every loaded species; the Species facet follows the taxonomy, so one click narrows to plants.
+    look_at: Expand Viridiplantae in the Species facet, tick it, then open Dashboard.
+    docs: [README.md#tour, species.md]
+
+  # GO terms ---------------------------------------------------------------
+  # Showcase "ontology" tour (README term and term-annotations screenshots).
+  - collection: terms
+    id: GO:0006281
+    title: Every path to the root, and annotations across species
+    why: A process term with several paths to the root, drawn as a layered ancestry graph.
+    look_at: Overview → *Fit graph*; then Annotations, filtered to fly.
+    docs: [README.md#tour]
+  # scripts/check_resource_browser.py: term annotation rows expand to their GAF lines.
+  - collection: terms
+    id: GO:0016301
+    title: Term annotations, including descendants, back to their sources
+    why: >-
+      Kinase activity is annotated, directly or through more specific terms, across many
+      species; each row expands to the GAF line it came from.
+    look_at: Annotations → switch between exact term and descendants; expand a row's source.
+  # docs/reactions.md.
+  - collection: terms
+    id: GO:0047034
+    title: A GO term's associated Rhea reaction
+    why: The Overview shows the reaction this term is associated with, its direction and both sides' chemicals.
+    look_at: Overview → the reaction card, then follow it to the reaction page.
+    docs: [reactions.md#api-and-queries]
+  - collection: terms
+    id: GO:0030217
+    title: Differentiation term linked to its Cell Ontology target
+    why: T cell differentiation names its target cell type, CL:0000084, and links to its page.
+    look_at: Overview → the Logical definition card.
+    docs: [patterns.md, reactions.md#cell-differentiation]
+  # docs/patterns.md screenshot pattern-regulation.png.
+  - collection: terms
+    id: GO:0043372
+    title: A regulation pattern nesting the regulated term's own pattern
+    why: >-
+      Positive regulation of CD4-positive, alpha-beta T cell differentiation regulates a term
+      that is itself a cell differentiation, so the card shows both.
+    look_at: Overview → the Logical definition card.
+    docs: [patterns.md#screenshots]
+  # docs/patterns.md screenshot pattern-symporter.png.
+  - collection: terms
+    id: GO:0005412
+    title: A symporter's two cargoes in one pattern
+    why: >-
+      D-glucose:sodium symporter activity fills a multivalued cargo slot with both chemicals,
+      and its Rhea reactions add catalytic activity patterns.
+    docs: [patterns.md#pattern-classes]
+
+  # GO-CAMs ----------------------------------------------------------------
+  # Showcase "gocams" tour (README gocam screenshot).
+  - collection: gocams
+    id: gomodel:5745387b00001516
+    title: GO-CAM as an interactive pathway
+    why: The model in the README screenshot and video tour, with readable activity cards and causal arrows.
+    look_at: Pathway → *Fit*; select an activity to see its neighbours; then the Activities tab.
+    docs: [README.md#tour]
+  # scripts/check_graph_browser.py: 10 activities, 9 edges, 3 negative.
+  - collection: gocams
+    id: gomodel:568b0f9600000284
+    anchor: graph
+    title: Negative regulation drawn as inhibition bars
+    why: >-
+      A C. elegans model with ten activities and nine causal edges, three of them negative,
+      in a directed acyclic layout.
+    look_at: Select pmk-1 to see its four connections and the exact relation with PMID evidence; switch the flow direction.
+    docs: [verification.md#interactive-go-cam-pathway-layout]
+  # docs/spatial-scenes.md "Bound examples".
+  - collection: gocams
+    id: gomodel:67c10cc400009089
+    title: "Spatial scene: ligand, membrane receptor and cascade"
+    why: EGF signaling (human) places its ligand outside, the receptor in the membrane and the cascade inside.
+    look_at: Pathway → *Spatial scene*.
+    docs: [spatial-scenes.md#bound-examples]
+  - collection: gocams
+    id: gomodel:5f46c3b700001570
+    title: "Spatial scene: compartment panels"
+    why: TBK1–IRF3 matches no membrane motif, so the scene falls back to panels for each occupied compartment.
+    look_at: Pathway → *Spatial scene*.
+    docs: [spatial-scenes.md#corpus-coverage-and-live-samples]
+  - collection: gocams
+    id: gomodel:62900b6400001630
+    title: "Spatial scene: neuronal postsynapse"
+    why: PTEN in hippocampal long-term depression has activities in the postsynaptic density and membrane.
+    look_at: Pathway → *Spatial scene*.
+    docs: [spatial-scenes.md#neuronal-compartments]
+  # docs/network-neighborhood-experiments.md, G2M case.
+  - collection: gocams
+    id: gomodel:653b0ce600000623
+    anchor: neighbors
+    title: Expanding into neighbouring models
+    why: >-
+      Negative regulation of the G2/M transition via inhibition of CDK1, with CHEK1 and CDC25A.
+      Shared activities connect it to other models in the megamodel network.
+    look_at: Neighboring models → open the workspace and expand from an activity.
+    docs: [megamodels.md, network-neighborhood-experiments.md#failure-case-hallmark_g2m_checkpoint]
+  # scripts/check_resource_browser.py.
+  - collection: gocams
+    id: gomodel:6246724f00000549
+    title: Participants kept distinct from molecules
+    why: Its Molecules table lists input and output molecules, including AGT, apart from the genes that enable each activity.
+    look_at: Molecules and Activities tabs.
+  # scripts/check_graph_browser.py: 132 nodes.
+  - collection: gocams
+    id: gomodel:MGI_MGI_109482
+    anchor: graph
+    title: A very large legacy model
+    why: 132 activities, for showing that the layout, panning and table views still cope.
+
+  # Modules ----------------------------------------------------------------
+  # Showcase "modules" tour (README module and satisfiability screenshots).
+  - collection: modules
+    id: MODULE:abscisic_acid_signaling
+    title: Steps, alternatives and gap filling
+    why: A plant signaling module drawn as steps and alternatives, which the satisfiability tab checks against each genome.
+    look_at: Structure, then Species satisfiability with a plant species selected.
+    docs: [satisfiability.md, README.md#module-satisfiability]
+  # scripts/check_resource_browser.py: at least two variant sets.
+  - collection: modules
+    id: MODULE:generic_gluconeogenesis
+    title: OR branch points (variant sets)
+    why: Gluconeogenesis has alternative enzymes at more than one step, shown as variant sets.
+    look_at: Structure → the variant sets; the Size & structure facets count them.
+    docs: [quantitative-facets.md#modules]
+  - collection: modules
+    id: MODULE:bcl2_family_momp_control
+    title: Nested module structure
+    why: BCL-2 family control of mitochondrial outer membrane permeabilization nests several module nodes with their annotons.
+    look_at: Structure; click a node to inspect it.
+
+  # Reactions and chemicals -------------------------------------------------
+  # docs/reactions.md; README reaction-go-terms screenshot.
+  - collection: reactions
+    id: RHEA:57720
+    anchor: go-terms
+    title: One reaction, two GO terms, opposite directions
+    why: ATP synthase (right to left) and ATPase (left to right) are both associated with this one undirected reaction.
+    look_at: GO terms tab → the Direction column.
+    docs: [reactions.md#screenshots]
+  - collection: reactions
+    id: RHEA:23260
+    title: A master reaction and its directional accessions
+    why: The undirected master reaction; RHEA:23261, RHEA:23262 and RHEA:23263 resolve to it as alternate IDs.
+    look_at: Overview → the *Directional Rhea IDs* row; links to any of them arrive here.
+    docs: [reactions.md#storage-and-identity]
+  # docs/reactions.md neighbor screenshots.
+  - collection: reactions
+    id: RHEA:11612
+    anchor: neighbors
+    title: Neighboring reactions through non-currency chemicals
+    why: >-
+      Glutamate dehydrogenase (NADP+) hops through L-glutamate to about 250 reactions; NADP(+),
+      water and the other currency chemicals are chips that switch their reactions back on.
+    look_at: Neighbors → *Hop via NADP(+)*; then the Annotations and Classification tabs.
+    docs: [reactions.md#neighboring-reactions]
+  # docs/patterns.md chemical screenshots.
+  - collection: chemicals
+    id: CHEBI:4167
+    anchor: go-patterns
+    title: Every GO term about a chemical, by pattern class
+    why: >-
+      D-glucose is named by transport, binding, metabolism, regulation and catalytic activity
+      terms; including subtypes adds terms about alpha- and beta-D-glucose.
+    look_at: GO terms → pattern chips; then *Including subtypes*, and the Ontology tab.
+    docs: [patterns.md#screenshots]
+  - collection: chemicals
+    id: CHEBI:57540
+    title: A hub chemical and every reaction using it
+    why: NAD(+) is one of the most connected chemicals in Rhea, appearing on either side of its reactions.
+    look_at: Reactions tab, or filter the Reactions collection by left-side chemical.
+    docs: [reactions.md#api-and-queries]
+  - collection: cell_types
+    id: CL:0000084
+    anchor: go-patterns
+    title: A cell type and the GO terms that target it
+    why: >-
+      T cell, with the differentiation, fate commitment, proliferation, migration and
+      regulation terms that name it or a subtype, and its Cell Ontology parents and children.
+    look_at: GO terms → *Including subtypes*, then a pattern chip.
+    docs: [patterns.md, reactions.md#cell-differentiation]
+
+  # PANTHER families --------------------------------------------------------
+  # docs/panther.md "Relationships".
+  - collection: families
+    id: PANTHER:PTHR11863
+    anchor: tree
+    title: A gene tree with a horizontal transfer at its root
+    why: >-
+      In sterol desaturase, SC5D and yeast ERG3 are least diverged orthologs, while SC5D and
+      the fly members meet at the horizontal-transfer root, so they are xenologs.
+    look_at: Tree → the root node, then the opisthokont speciation node PTN000221192.
+    docs: [panther.md#relationships]
+  # scripts/check_resource_browser.py: PAINT rows with IBD.
+  - collection: families
+    id: PANTHER:PTHR12778
+    anchor: paint
+    title: PAINT ancestral annotations
+    why: PAINT's ancestral (IBD) annotations on internal tree nodes, the source of members' IBA annotations.
+    look_at: Ancestral annotations tab.
+    docs: [panther.md]
+  - collection: families
+    id: PANTHER:PTHR10102
+    anchor: members
+    title: Subfamilies and member filtering
+    why: Members can be filtered by subfamily, and each subfamily link narrows the table.
+    look_at: Members → the subfamily menu; Subfamilies tab.
+    docs: [panther.md#pages]
+
+  # GO rules, rules and mappings --------------------------------------------
+  - collection: go_rules
+    id: GORULE:0000013
+    title: Taxon constraint violations
+    why: >-
+      A mixed fail-mode rule: the pipeline filters failing non-experimental annotations but only
+      reports experimental ones, so the evidence breakdown separates the two.
+    look_at: Violations, by evidence and contributor.
+    docs: [go-rules.md#taxon-constraints-gorule0000013]
+  - collection: annotations
+    filters: [{field: rule_violations, values: ["GORULE:0000013"]}]
+    label: Annotations failing GORULE:0000013
+    title: Rule failures are labelled, never filtered
+    why: Every annotation that violates a taxon constraint, each carrying its *Fails GORULE* badge.
+    look_at: The badges on each row; the Dashboard groups failures by rule and fail mode.
+    docs: [go-rules.md#where-to-see-them]
+  # scripts/check_rule_browser.py: 6 condition cards, 5 ORs, Review tab.
+  - collection: rules
+    id: RULE:ARBA00026799
+    title: An ARBA rule with OR-combined conditions and a review
+    why: Six conditions joined by five ORs, with the rule's conclusions and its review assessment.
+    look_at: Conditions & conclusions, then Review.
+    docs: [rules-and-mappings.md#conditions-provenance-and-links]
+
+  # Reviews, projects and reports -------------------------------------------
+  - collection: annotations
+    filters: [{field: review_actions, values: [REMOVE]}]
+    label: Annotations a review would remove
+    title: Gene-review verdicts across all annotations
+    why: Upstream annotations that a matching gene-review assessment recommends removing; nothing is filtered upstream.
+    look_at: Expand a row's review; facet by species or evidence.
+    docs: [README.md#annotation-display-and-review-filters]
+  # scripts/check_project_browser.py.
+  - collection: projects
+    id: PROJECT:CGAS_STING_PATHWAY
+    title: A research project linking genes and reports
+    why: A project narrative with tables, linking to its genes and to the reports it produced.
+    docs: [README.md#projects]
+  # scripts/check_report_browser.py.
+  - collection: reports
+    search: pol5
+    filters: [{field: provider, values: [openscientist]}]
+    label: OpenScientist report on pol5
+    title: A research report with tables and a PDF artifact
+    why: The report text has tables and gene links; its artifacts download with checksums.
+    docs: [README.md#research-reports]
+
+  # Analyses and views -------------------------------------------------------
+  - url: /megamodels
+    title: Every GO-CAM as one network
+    why: All models, connected through shared activities and chemical flow; filters match the GO-CAM collection's.
+    look_at: Change the connection criteria; click a model to open it.
+    docs: [megamodels.md]
+  # Showcase "enrichment" tour; bundled MSigDB set.
+  - url: /enrichment?geneset=HALLMARK_G2M_CHECKPOINT&species=human
+    title: GO term enrichment of a bundled gene set
+    why: The Hallmark G2/M checkpoint set loads from the bundled examples and runs at once.
+    look_at: The enriched terms table, then switch the method to MGSA.
+  - url: /enrichment?geneset=HALLMARK_G2M_CHECKPOINT&species=human&method=neighborhood
+    title: Network neighborhood enrichment
+    why: >-
+      The same genes tested against overlapping GO-CAM neighborhoods. The network enrichment
+      guide uses its N178 neighborhood as an example that is interesting to inspect but not
+      significant after BY FDR.
+    look_at: Network view → the overview of enriched neighborhoods; select one to see its genes.
+    docs: [network-neighborhood-experiments.md#g2m-comparison]
+
+# Features still without a good example. Add one above when you find it.
+wanted:
+  - collection: modules
+    want: A module with curated Boolean scenarios whose expected outcome cycles, for the Dynamics tab.
+  - collection: terms
+    want: A term with its own and inherited taxon constraints and GORULE:0000013 violations on its Overview.
+  - collection: gocams
+    want: A model whose Spatial scene uses Z3 placement, as in the four-model comparison.
+  - collection: genes
+    want: A gene with Predictions from a preloaded external annotation set.

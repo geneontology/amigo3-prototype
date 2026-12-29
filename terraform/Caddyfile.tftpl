@@ -1,0 +1,17 @@
+%{ if ip_mode ~}
+{
+  default_sni ${host}
+}
+%{ endif ~}
+${host} {
+%{ if ip_mode ~}
+  tls {
+    issuer acme {
+      dir https://acme-v02.api.letsencrypt.org/directory
+      profile shortlived
+    }
+  }
+%{ endif ~}
+  encode zstd gzip
+  reverse_proxy app:8030
+}

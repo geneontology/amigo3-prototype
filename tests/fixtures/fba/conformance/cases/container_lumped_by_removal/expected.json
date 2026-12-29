@@ -1,0 +1,43 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {},
+  "gpr_capacities": {},
+  "mass_balance_residuals": {},
+  "reaction_bounds": {},
+  "reaction_fluxes": {},
+  "total_export_flux": 0,
+  "total_uptake_flux": 0,
+  "transition_fluxes": []
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [],
+  "entry_reactions": [],
+  "gpr_elements": [],
+  "reactions": [],
+  "terminal_reactions": [],
+  "transitions": []
+ },
+ "ordering_connections": [
+  [
+   "signal",
+   "CAUSES",
+   "relay"
+  ],
+  [
+   "relay",
+   "CAUSES",
+   "response"
+  ],
+  [
+   "upstream_tier",
+   "CAUSES",
+   "downstream_tier"
+  ]
+ ],
+ "perturbations": [],
+ "scenarios": [],
+ "skipped_connections": [],
+ "structure_problems": []
+}

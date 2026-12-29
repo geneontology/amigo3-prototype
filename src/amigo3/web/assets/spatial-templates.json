@@ -1,0 +1,379 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "gomodel:67c10cc400009089",
+      "label": "EGF signaling pathway (Human)",
+      "template": "membrane-signaling-v1",
+      "source": {
+        "role": "model",
+        "path": "gocams/67c10cc400009089/67c10cc400009089-src.yaml",
+        "sha256": "7858b8061167ad80c10cacc062a7911809fd02c5369c80a6af44ceaff1c907ff"
+      },
+      "bindings": [
+        {
+          "activity": "gomodel:67c10cc400009089/67c10cc400009104",
+          "role": "activity",
+          "function": "GO:0030674",
+          "location": "GO:0005737"
+        },
+        {
+          "activity": "gomodel:67c10cc400009089/67c10cc400009122",
+          "role": "activity",
+          "function": "GO:0004707",
+          "location": "GO:0005737"
+        },
+        {
+          "activity": "gomodel:67c10cc400009089/67c10cc400009090",
+          "role": "ligand",
+          "function": "GO:0008083",
+          "location": "GO:0005576"
+        },
+        {
+          "activity": "gomodel:67c10cc400009089/67c10cc400009114",
+          "role": "activity",
+          "function": "GO:0005085",
+          "location": "GO:0005737"
+        },
+        {
+          "activity": "gomodel:67c10cc400009089/67c10cc400009097",
+          "role": "receptor",
+          "function": "GO:0005006",
+          "location": "GO:0005886"
+        }
+      ]
+    },
+    {
+      "model": "gomodel:59cc772c00000000",
+      "label": "IL1beta-mediated signaling pathway (Human)",
+      "template": "membrane-signaling-v1",
+      "source": {
+        "role": "model",
+        "path": "gocams/59cc772c00000000/59cc772c00000000-src.yaml",
+        "sha256": "a81aa3a6238b8c21a0ae454c03d1486c19fca8880080aabbaa0e87d7b3c927b2"
+      },
+      "bindings": [
+        {
+          "activity": "gomodel:59cc772c00000000/626b20c100002005",
+          "role": "activity",
+          "function": "GO:0016301",
+          "location": "GO:0019897"
+        },
+        {
+          "activity": "gomodel:59cc772c00000000/59cde02c00000027",
+          "role": "activity",
+          "function": "GO:0016301",
+          "location": "GO:0005737"
+        },
+        {
+          "activity": "gomodel:59cc772c00000000/59cc772c00000006",
+          "role": "receptor",
+          "function": "GO:0004908",
+          "location": "GO:0005886"
+        },
+        {
+          "activity": "gomodel:59cc772c00000000/59cc772c00000024",
+          "role": "activity",
+          "function": "GO:0016301",
+          "location": "GO:0005737"
+        },
+        {
+          "activity": "gomodel:59cc772c00000000/626b20c100001883",
+          "role": "activity",
+          "function": "GO:0004197",
+          "location": "GO:0005829"
+        },
+        {
+          "activity": "gomodel:59cc772c00000000/626b20c100001910",
+          "role": "coreceptor",
+          "function": "GO:0015026",
+          "location": "GO:0005886"
+        },
+        {
+          "activity": "gomodel:59cc772c00000000/59cc772c00000002",
+          "role": "ligand",
+          "function": "GO:0005125",
+          "location": "GO:0005576"
+        },
+        {
+          "activity": "gomodel:59cc772c00000000/59cc772c00000026",
+          "role": "activity",
+          "function": "GO:0060090",
+          "location": "GO:0019897"
+        },
+        {
+          "activity": "gomodel:59cc772c00000000/626b20c100001914",
+          "role": "activity",
+          "function": "GO:0060090",
+          "location": "GO:0019897"
+        }
+      ],
+      "modules": [
+        {
+          "id": "il1-maturation",
+          "kind": "maturation",
+          "label": "Cytokine maturation",
+          "members": [
+            "gomodel:59cc772c00000000/626b20c100001883"
+          ],
+          "target": "gomodel:59cc772c00000000/59cc772c00000002",
+          "requires": [
+            {
+              "source": "gomodel:59cc772c00000000/626b20c100001883",
+              "target": "gomodel:59cc772c00000000/59cc772c00000002",
+              "predicate": "RO:0002629"
+            }
+          ],
+          "description": "CASP1 processing supports IL1B cytokine activity. The source does not represent release or identify whether producing and responding cells are the same.",
+          "evidence": [
+            {
+              "reference": "PMID:2787508",
+              "supports": "Cytosolic precursor processing yields active receptor-binding IL-1 beta; this does not specify a release mechanism."
+            }
+          ],
+          "placements": [
+            {
+              "activity": "gomodel:59cc772c00000000/626b20c100001883",
+              "region": "maturation",
+              "basis": "source_location_context",
+              "reason": "The recorded cytosolic activity is displayed in a separate maturation context. No distinct cell is asserted."
+            }
+          ],
+          "presentation": {
+            "edgeLabel": "Maturation;\nrelease not represented",
+            "regionLabel": "Maturation context · cytosol",
+            "regionSubtitle": "Cell relationship unspecified",
+            "contextNote": "Maturation and receptor signaling are separate display contexts. The model does not establish whether they occur in the same cell; release is not represented."
+          }
+        },
+        {
+          "id": "il1-receptor",
+          "kind": "receptor_complex",
+          "label": "Receptor–coreceptor assembly",
+          "members": [
+            "gomodel:59cc772c00000000/59cc772c00000006",
+            "gomodel:59cc772c00000000/626b20c100001910"
+          ],
+          "ligand": "gomodel:59cc772c00000000/59cc772c00000002",
+          "requires": [
+            {
+              "source": "gomodel:59cc772c00000000/59cc772c00000002",
+              "target": "gomodel:59cc772c00000000/59cc772c00000006",
+              "predicate": "RO:0002629"
+            },
+            {
+              "source": "gomodel:59cc772c00000000/59cc772c00000006",
+              "target": "gomodel:59cc772c00000000/626b20c100001910",
+              "predicate": "RO:0002629"
+            }
+          ],
+          "description": "IL1R1 and IL1RAP form the ligand-bound receptor complex. Their adjacency is a schematic grouping; activity identities and causal assertions remain distinct.",
+          "evidence": [
+            {
+              "reference": "PMID:7775431",
+              "supports": "Accessory protein forms a complex with the type I IL-1 receptor and ligand."
+            },
+            {
+              "reference": "PMID:22426547",
+              "supports": "Structure of the human IL-1 beta–IL1R1–IL1RAP signaling complex."
+            }
+          ]
+        },
+        {
+          "id": "il1-signaling",
+          "kind": "signaling_assembly",
+          "label": "Membrane-associated signaling",
+          "members": [
+            "gomodel:59cc772c00000000/59cc772c00000026",
+            "gomodel:59cc772c00000000/626b20c100002005",
+            "gomodel:59cc772c00000000/626b20c100001914"
+          ],
+          "parent": "il1-receptor",
+          "requires": [
+            {
+              "source": "gomodel:59cc772c00000000/59cc772c00000006",
+              "target": "gomodel:59cc772c00000000/59cc772c00000026",
+              "predicate": "RO:0002629"
+            },
+            {
+              "source": "gomodel:59cc772c00000000/59cc772c00000026",
+              "target": "gomodel:59cc772c00000000/626b20c100002005",
+              "predicate": "RO:0002629"
+            },
+            {
+              "source": "gomodel:59cc772c00000000/626b20c100001910",
+              "target": "gomodel:59cc772c00000000/626b20c100001914",
+              "predicate": "RO:0002629"
+            }
+          ],
+          "description": "Schematic grouping of membrane-proximal activities, not a stoichiometric complex. The model records extrinsic membrane association; cytoplasmic sidedness is supplied by the cited template evidence.",
+          "evidence": [
+            {
+              "reference": "PMID:9430229",
+              "supports": "MYD88 is an adaptor in the IL-1 receptor signaling complex."
+            },
+            {
+              "reference": "PMID:20485341",
+              "supports": "Intracellular MyD88–IRAK assembly."
+            },
+            {
+              "reference": "PMID:10854325",
+              "supports": "TOLLIP links IRAK to the receptor through its intracellular signaling machinery."
+            }
+          ],
+          "placements": [
+            {
+              "activity": "gomodel:59cc772c00000000/59cc772c00000026",
+              "region": "cytoplasmic_surface",
+              "basis": "template_evidence",
+              "reason": "The source records extrinsic plasma-membrane association without a side. Cytoplasmic-side placement is a curated interpretation of the cited signaling evidence.",
+              "references": [
+                "PMID:9430229"
+              ]
+            },
+            {
+              "activity": "gomodel:59cc772c00000000/626b20c100002005",
+              "region": "cytoplasmic_surface",
+              "basis": "template_evidence",
+              "reason": "The source records extrinsic plasma-membrane association without a side. Cytoplasmic-side placement is a curated interpretation of the cited signaling evidence.",
+              "references": [
+                "PMID:20485341"
+              ]
+            },
+            {
+              "activity": "gomodel:59cc772c00000000/626b20c100001914",
+              "region": "cytoplasmic_surface",
+              "basis": "template_evidence",
+              "reason": "The source records extrinsic plasma-membrane association without a side. Cytoplasmic-side placement is a curated interpretation of the cited signaling evidence.",
+              "references": [
+                "PMID:10854325"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "gomodel:59dc728000000351",
+      "label": "GPCR - AC activating",
+      "template": "membrane-signaling-v1",
+      "source": {
+        "role": "model",
+        "path": "gocams/59dc728000000351/59dc728000000351-src.yaml",
+        "sha256": "be82774416aa4495b1ec5e255b02f9f9ca295c10d67376427dce61f9c8b32b9f"
+      },
+      "bindings": [
+        {
+          "activity": "gomodel:59dc728000000351/59dc728000000359",
+          "role": "activity",
+          "function": "GO:0010856",
+          "location": "GO:0009898"
+        },
+        {
+          "activity": "gomodel:59dc728000000351/59dc728000000362",
+          "role": "activity",
+          "function": "GO:0004016",
+          "location": "GO:0005886"
+        },
+        {
+          "activity": "gomodel:59dc728000000351/59dc728000000353",
+          "role": "ligand",
+          "function": "GO:0016913",
+          "location": "GO:0005576"
+        },
+        {
+          "activity": "gomodel:59dc728000000351/59dc728000000356",
+          "role": "receptor",
+          "function": "GO:0004963",
+          "location": "GO:0005886"
+        }
+      ]
+    },
+    {
+      "model": "gomodel:62b4ffe300004795",
+      "label": "Insulin receptor signaling pathway 1 (Mouse)",
+      "template": "membrane-signaling-v1",
+      "source": {
+        "role": "model",
+        "path": "gocams/62b4ffe300004795/62b4ffe300004795-src.yaml",
+        "sha256": "9049074126e0727d97656777a5f8714fa1e0b2a472f1e69b4546a6831d0890fb"
+      },
+      "bindings": [
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300005842",
+          "role": "activity",
+          "function": "GO:0004707",
+          "location": null
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300004797",
+          "role": "receptor",
+          "function": "GO:0005009",
+          "location": "GO:0005886"
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300005580",
+          "role": "activity",
+          "function": "GO:0004674",
+          "location": null
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300005593",
+          "role": "activity",
+          "function": "GO:0004707",
+          "location": null
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300006147",
+          "role": "activity",
+          "function": "GO:0004708",
+          "location": null
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300005864",
+          "role": "activity",
+          "function": "GO:0005085",
+          "location": null
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300004801",
+          "role": "ligand",
+          "function": "GO:0048018",
+          "location": "GO:0005576"
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300005862",
+          "role": "activity",
+          "function": "GO:0005091",
+          "location": null
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300004800",
+          "role": "ligand",
+          "function": "GO:0048018",
+          "location": "GO:0005576"
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300005860",
+          "role": "activity",
+          "function": "GO:0004713",
+          "location": null
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300005865",
+          "role": "activity",
+          "function": "GO:0043495",
+          "location": null
+        },
+        {
+          "activity": "gomodel:62b4ffe300004795/62b4ffe300005858",
+          "role": "activity",
+          "function": "GO:0005068",
+          "location": null
+        }
+      ]
+    }
+  ],
+  "scope": "curated_examples",
+  "notice": "Curated comparison: hand-authored scene bindings used by regression tests. Added interpretations are not GO-CAM assertions. Normal spatial viewing uses automatic matching without these interpretations."
+}

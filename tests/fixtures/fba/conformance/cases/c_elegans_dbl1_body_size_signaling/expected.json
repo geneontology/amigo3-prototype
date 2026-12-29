@@ -1,0 +1,2000 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "dbl1_ligand": true,
+   "lon1_target": true,
+   "lon2_glypican": false,
+   "receptor_pair": true,
+   "sma10_lrig": true,
+   "sma9_cofactor": true,
+   "sma_smads": false
+  },
+  "gpr_capacities": {
+   "sma2_smad": 1.0,
+   "sma3_smad": 1.0,
+   "sma4_cosmad": 1.0,
+   "sma9_cofactor": 1.0,
+   "sma9_corepressor": 1.0,
+   "sma_smads": 1.0
+  },
+  "mass_balance_residuals": {
+   "sma9_cofactor": 0.0,
+   "sma_smads": 0.0
+  },
+  "reaction_bounds": {
+   "dbl1_ligand": 0.0,
+   "lon1_target": 0.0,
+   "lon2_glypican": 0.0,
+   "receptor_pair": 0.0,
+   "sma10_lrig": 0.0,
+   "sma9_cofactor": 100.0,
+   "sma_smads": 0.0
+  },
+  "reaction_fluxes": {
+   "dbl1_ligand": 0.0,
+   "lon1_target": 0.0,
+   "lon2_glypican": 0.0,
+   "receptor_pair": 0.0,
+   "sma10_lrig": 0.0,
+   "sma9_cofactor": 0.0,
+   "sma_smads": 0.0
+  },
+  "total_export_flux": 0.0,
+  "total_uptake_flux": 0.0,
+  "transition_fluxes": [
+   0.0
+  ]
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [
+   "sma9_cofactor"
+  ],
+  "entry_reactions": [
+   "sma_smads"
+  ],
+  "gpr_elements": [
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "sma2_smad",
+    "kind": "annoton",
+    "label": "SMA-2 receptor-regulated Smad",
+    "reaction_id": "sma_smads",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "sma3_smad",
+    "kind": "annoton",
+    "label": "SMA-3 receptor-regulated Smad",
+    "reaction_id": "sma_smads",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "sma4_cosmad",
+    "kind": "annoton",
+    "label": "SMA-4 co-Smad",
+    "reaction_id": "sma_smads",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "sma9_corepressor",
+    "kind": "annoton",
+    "label": "SMA-9 Schnurri-family zinc finger cofactor",
+    "reaction_id": "sma9_cofactor",
+    "representative_genes": []
+   }
+  ],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "lon2_glypican"
+    ],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "dbl1_ligand",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "DBL-1 ligand secretion",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": false,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "lon2_glypican",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "LON-2 glypican negative regulation",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "sma10_lrig",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "SMA-10 positive regulation at the receptors",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": {
+     "element": "dbl1_ligand"
+    },
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [
+     "dbl1_ligand"
+    ],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "receptor_pair",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "SMA-6/DAF-4 receptor activation",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [
+     "dbl1_ligand"
+    ],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [
+     "receptor_pair"
+    ],
+    "gate_inhibitors": [
+     "lon1_target"
+    ],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "sma2_smad"
+      },
+      {
+       "element": "sma3_smad"
+      },
+      {
+       "element": "sma4_cosmad"
+      }
+     ]
+    },
+    "gpr_rule_text": "(sma2_smad | sma3_smad | sma4_cosmad)",
+    "id": "sma_smads",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "SMA-2/SMA-3/SMA-4 Smad transcription",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [
+     "receptor_pair"
+    ],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "sma_smads"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "sma9_corepressor"
+    },
+    "gpr_rule_text": "sma9_corepressor",
+    "id": "sma9_cofactor",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "SMA-9 cofactor-dependent target regulation",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [
+     "sma_smads"
+    ],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "lon1_target",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "LON-1 repressed target limiting body size",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   }
+  ],
+  "terminal_reactions": [
+   "sma9_cofactor"
+  ],
+  "transitions": [
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "sma_smads"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "sma_smads",
+    "target": "sma9_cofactor"
+   }
+  ]
+ },
+ "ordering_connections": [],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "dbl1_ligand": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "dbl1_ligand": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": false,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": false,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "dbl1_ligand": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "lon1_target": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "lon1_target": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": false,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": true
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 135.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 100.0
+   },
+   "settings": {
+    "lon1_target": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": false,
+    "lon1_target": true,
+    "lon2_glypican": true,
+    "receptor_pair": false,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "lon2_glypican": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": false,
+    "lon1_target": true,
+    "lon2_glypican": true,
+    "receptor_pair": false,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "lon2_glypican": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "lon2_glypican": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "receptor_pair": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "receptor_pair": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": false,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "receptor_pair": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma10_lrig": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma10_lrig": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": false,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma10_lrig": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 0.5,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma2_smad": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 2.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma2_smad": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 0.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma2_smad": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 0.5,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma3_smad": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 2.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma3_smad": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 0.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma3_smad": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 0.5,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma4_cosmad": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 2.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma4_cosmad": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 0.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma4_cosmad": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 0.5,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 50.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma9_cofactor": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 2.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 200.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma9_cofactor": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": false,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 0.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma9_cofactor": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 0.5,
+    "sma9_corepressor": 0.5,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 50.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma9_corepressor": 0.5
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 2.0,
+    "sma9_corepressor": 2.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 200.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma9_corepressor": 2.0
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": false,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 0.0,
+    "sma9_corepressor": 0.0,
+    "sma_smads": 1.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma9_corepressor": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": true
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 0.5
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 67.5
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 67.5,
+    "sma_smads": 67.5
+   },
+   "settings": {
+    "sma_smads": 0.5
+   },
+   "total_export_flux": 67.5,
+   "total_uptake_flux": 67.5,
+   "transition_fluxes": [
+    67.5
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": true
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 2.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 270.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 100.0
+   },
+   "settings": {
+    "sma_smads": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "dbl1_ligand": true,
+    "lon1_target": true,
+    "lon2_glypican": false,
+    "receptor_pair": true,
+    "sma10_lrig": true,
+    "sma9_cofactor": true,
+    "sma_smads": false
+   },
+   "gpr_capacities": {
+    "sma2_smad": 1.0,
+    "sma3_smad": 1.0,
+    "sma4_cosmad": 1.0,
+    "sma9_cofactor": 1.0,
+    "sma9_corepressor": 1.0,
+    "sma_smads": 0.0
+   },
+   "mass_balance_residuals": {
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "reaction_bounds": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 100.0,
+    "sma_smads": 0.0
+   },
+   "reaction_fluxes": {
+    "dbl1_ligand": 0.0,
+    "lon1_target": 0.0,
+    "lon2_glypican": 0.0,
+    "receptor_pair": 0.0,
+    "sma10_lrig": 0.0,
+    "sma9_cofactor": 0.0,
+    "sma_smads": 0.0
+   },
+   "settings": {
+    "sma_smads": false
+   },
+   "total_export_flux": 0.0,
+   "total_uptake_flux": 0.0,
+   "transition_fluxes": [
+    0.0
+   ]
+  }
+ ],
+ "scenarios": [],
+ "skipped_connections": [],
+ "structure_problems": []
+}

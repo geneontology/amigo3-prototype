@@ -10,6 +10,9 @@ import pyarrow as pa
 from rdkit import Chem, rdBase
 from rdkit.Chem.Draw import rdMolDraw2D
 
+from amigo3.db import has_table
+from amigo3.loading import load_table
+
 RENDERER = f"RDKit {rdBase.rdkitVersion}; Rhea 2D coordinates; amigo3-v1"
 STRUCTURE_SCHEMA = pa.schema(
     [
@@ -113,10 +116,8 @@ def load_structures(db, data, manifest, work):
                     "renderer": RENDERER,
                 }
             )
-    db.register("structure_batch", pa.Table.from_pylist(rows, schema=STRUCTURE_SCHEMA))
-    db.execute("CREATE TABLE chemical_structures AS SELECT * FROM structure_batch")
+    load_table(db, "chemical_structures", pa.Table.from_pylist(rows, schema=STRUCTURE_SCHEMA))
     db.execute("ALTER TABLE chemical_structures ADD PRIMARY KEY (chemical_id)")
-    db.unregister("structure_batch")
     db.execute("ALTER TABLE chemicals ADD COLUMN has_structure BOOLEAN DEFAULT false")
     db.execute(
         "UPDATE chemicals SET has_structure=true WHERE id IN (SELECT chemical_id FROM chemical_structures)"
@@ -130,7 +131,7 @@ def load_structures(db, data, manifest, work):
 
 
 def structure_details(db, identifiers):
-    if "chemical_structures" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+    if not has_table(db, "chemical_structures"):
         return {}
     rows = (
         db.execute(

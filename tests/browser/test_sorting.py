@@ -14,7 +14,18 @@ from amigo3.build import build
 
 @pytest.mark.parametrize(
     "collection",
-    ["genes", "annotations", "terms", "gocams", "modules", "families", "reports", "projects", "rules"],
+    [
+        "genes",
+        "annotations",
+        "terms",
+        "gocams",
+        "modules",
+        "families",
+        "reports",
+        "projects",
+        "rules",
+        "go_rules",
+    ],
 )
 def test_sort_controls_all_collections_and_shareable_urls(page, collection):
     page.goto(f"/?collection={collection}")

@@ -16,12 +16,14 @@ from __future__ import annotations
 
 import functools
 from pathlib import Path
+from urllib.parse import quote
 
-import duckdb
 import httpx
 import yaml
 
+from amigo3.db import open_build
 from amigo3.enrichment import resolve_genes
+from amigo3.errors import RequestError
 
 DEFAULT_URL = "https://mygeneset.info/v1"
 EXAMPLES = Path(__file__).parent / "example_genesets.yaml"
@@ -201,11 +203,14 @@ class GenesetClient:
         return self._get("/query", params)
 
     def get(self, identifier: str) -> dict:
-        return self._get(f"/geneset/{identifier}")
+        # The identifier is one opaque path segment: it must not add a query, fragment or path.
+        if identifier in ("", ".", ".."):
+            raise KeyError(identifier)
+        return self._get("/geneset/" + quote(identifier, safe=":"))
 
 
 def options(path: Path, species: str, client: GenesetClient) -> dict:
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         taxa = species_taxa(db, species)
     data = examples()
     return {
@@ -227,8 +232,8 @@ def search(
     size: int = 20,
 ) -> dict:
     if collection not in COLLECTIONS:
-        raise ValueError(f"Unknown collection {collection!r}")
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+        raise RequestError(f"Unknown collection {collection!r}")
+    with open_build(path) as db:
         taxa = species_taxa(db, species)
     if not taxa:
         return {"total": 0, "hits": []}
@@ -247,12 +252,12 @@ def geneset(path: Path, species: str, identifier: str, client: GenesetClient) ->
     else:
         doc, origin = client.get(identifier), "mygeneset"
     if go_derived(doc):
-        raise ValueError(
+        raise RequestError(
             "GO-derived gene sets are not offered: GO enrichment of a GO term's own genes is circular"
         )
     members = doc.get("genes") or []
     members = members if isinstance(members, list) else [members]
-    with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
+    with open_build(path) as db:
         taxa = species_taxa(db, species)
         mapping = map_members(db, species, members)
     result = {**summary(doc, origin), **mapping, "member_count": len(members)}

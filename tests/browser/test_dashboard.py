@@ -106,7 +106,18 @@ def test_dashboard_single_dimension_percent_and_failed_refresh(page):
 
 @pytest.mark.parametrize(
     "collection",
-    ["genes", "annotations", "terms", "gocams", "modules", "families", "reports", "projects", "rules"],
+    [
+        "genes",
+        "annotations",
+        "terms",
+        "gocams",
+        "modules",
+        "families",
+        "reports",
+        "projects",
+        "rules",
+        "go_rules",
+    ],
 )
 def test_dashboard_each_collection_drilldown_and_shared_settings(page, collection):
     page.goto(f"/?collection={collection}&view=dashboard")

@@ -17,9 +17,19 @@ METHODS = yaml.safe_load((Path(__file__).parent / "annotation_methods.yaml").rea
 
 
 def normalize_id(value: str) -> str:
+    """A CURIE with a canonical prefix; providers that repeat their prefix are collapsed.
+
+    >>> normalize_id("MGI:MGI:101757")
+    'MGI:101757'
+    >>> normalize_id("HGNC:HGNC:11998")
+    'HGNC:11998'
+    >>> normalize_id("uniprotkb:P04637")
+    'UniProtKB:P04637'
+    """
     value = value.strip()
-    if value.startswith("HGNC:HGNC:"):
-        value = value[5:]
+    for doubled in ("HGNC:HGNC:", "MGI:MGI:"):
+        if value.startswith(doubled):
+            value = value[len(doubled) // 2 :]
     prefix, sep, local = value.partition(":")
     aliases = {
         "taxon": "NCBITaxon",

@@ -1,0 +1,2151 @@
+{
+  "id": "membrane-signaling-v1",
+  "version": 6,
+  "label": "Membrane signaling",
+  "convention": "Compartments share a schematic boundary. This arrangement does not establish cell identity, protein topology, or cargo movement.",
+  "description": "An explicit experimental visualization vocabulary. Ontology roots, labels, anchors, module shapes and scaffold geometry are template policy, not inferred biological facts.",
+  "default_role": "activity",
+  "unresolved_region": "unplaced",
+  "boundary_region": "membrane",
+  "roles": [
+    "activity",
+    "ligand",
+    "receptor",
+    "coreceptor"
+  ],
+  "role_rules": [
+    {
+      "role": "ligand",
+      "function_root": "GO:0048018",
+      "location_root": "GO:0005576"
+    },
+    {
+      "role": "coreceptor",
+      "function_root": "GO:0015026",
+      "location_root": "GO:0005886"
+    },
+    {
+      "role": "receptor",
+      "function_root": "GO:0038023",
+      "location_root": "GO:0005886"
+    }
+  ],
+  "anchors": {
+    "roles": [
+      "ligand",
+      "receptor"
+    ],
+    "connection": {
+      "source_role": "ligand",
+      "target_role": "receptor"
+    }
+  },
+  "location_roots": [
+    {
+      "term": "GO:0005576",
+      "region": "extracellular"
+    },
+    {
+      "term": "GO:0005886",
+      "region": "membrane"
+    },
+    {
+      "term": "GO:0019897",
+      "region": "peripheral_unspecified"
+    },
+    {
+      "term": "GO:0009898",
+      "region": "cytoplasmic_surface"
+    },
+    {
+      "term": "GO:0005737",
+      "region": "intracellular"
+    },
+    {
+      "term": "GO:0005829",
+      "region": "intracellular"
+    },
+    {
+      "term": "GO:0005634",
+      "region": "nucleus"
+    },
+    {
+      "term": "GO:0030424",
+      "region": "axon"
+    },
+    {
+      "term": "GO:0030425",
+      "region": "dendrite"
+    },
+    {
+      "term": "GO:0043197",
+      "region": "dendritic_spine"
+    },
+    {
+      "term": "GO:0098793",
+      "region": "presynapse"
+    },
+    {
+      "term": "GO:0008021",
+      "region": "synaptic_vesicle"
+    },
+    {
+      "term": "GO:0042734",
+      "region": "presynaptic_membrane"
+    },
+    {
+      "term": "GO:0043083",
+      "region": "synaptic_cleft"
+    },
+    {
+      "term": "GO:0045211",
+      "region": "postsynaptic_membrane"
+    },
+    {
+      "term": "GO:0014069",
+      "region": "postsynaptic_density"
+    },
+    {
+      "term": "GO:0099092",
+      "region": "density_intracellular"
+    },
+    {
+      "term": "GO:0098794",
+      "region": "postsynapse"
+    },
+    {
+      "term": "GO:0045202",
+      "region": "synapse"
+    },
+    {
+      "term": "GO:0005768",
+      "region": "endosome"
+    },
+    {
+      "term": "GO:0010008",
+      "region": "endosome_membrane"
+    },
+    {
+      "term": "GO:0005769",
+      "region": "early_endosome"
+    },
+    {
+      "term": "GO:0031901",
+      "region": "early_endosome_membrane"
+    },
+    {
+      "term": "GO:0005770",
+      "region": "late_endosome"
+    },
+    {
+      "term": "GO:0031902",
+      "region": "late_endosome_membrane"
+    },
+    {
+      "term": "GO:0055037",
+      "region": "recycling_endosome"
+    },
+    {
+      "term": "GO:0055038",
+      "region": "recycling_endosome_membrane"
+    },
+    {
+      "term": "GO:0005794",
+      "region": "golgi"
+    },
+    {
+      "term": "GO:0000139",
+      "region": "golgi_membrane"
+    },
+    {
+      "term": "GO:0005802",
+      "region": "trans_golgi_network"
+    },
+    {
+      "term": "GO:0032588",
+      "region": "trans_golgi_network_membrane"
+    },
+    {
+      "term": "GO:0005783",
+      "region": "endoplasmic_reticulum"
+    },
+    {
+      "term": "GO:0005789",
+      "region": "endoplasmic_reticulum_membrane"
+    },
+    {
+      "term": "GO:0005788",
+      "region": "endoplasmic_reticulum_lumen"
+    },
+    {
+      "term": "GO:0005764",
+      "region": "lysosome"
+    },
+    {
+      "term": "GO:0005765",
+      "region": "lysosomal_membrane"
+    },
+    {
+      "term": "GO:0005773",
+      "region": "vacuole"
+    },
+    {
+      "term": "GO:0005774",
+      "region": "vacuolar_membrane"
+    },
+    {
+      "term": "GO:0005739",
+      "region": "mitochondrion"
+    },
+    {
+      "term": "GO:0005743",
+      "region": "mitochondrial_inner_membrane"
+    },
+    {
+      "term": "GO:0005741",
+      "region": "mitochondrial_outer_membrane"
+    },
+    {
+      "term": "GO:0005759",
+      "region": "mitochondrial_matrix"
+    },
+    {
+      "term": "GO:0005758",
+      "region": "mitochondrial_intermembrane_space"
+    },
+    {
+      "term": "GO:0005777",
+      "region": "peroxisome"
+    },
+    {
+      "term": "GO:0005778",
+      "region": "peroxisomal_membrane"
+    }
+  ],
+  "regions": [
+    {
+      "id": "extracellular",
+      "label": "extracellular region",
+      "label_term": "GO:0005576",
+      "color": "#eef7fb",
+      "geometry": {
+        "kind": "box",
+        "top": 0,
+        "height": 244,
+        "row_y": 132
+      }
+    },
+    {
+      "id": "membrane",
+      "label": "plasma membrane",
+      "label_term": "GO:0005886",
+      "color": "#d4e6df",
+      "required": true,
+      "geometry": {
+        "kind": "boundary",
+        "center_y": 276,
+        "height": 48
+      }
+    },
+    {
+      "id": "cytoplasmic_surface",
+      "label": "cytoplasmic side of plasma membrane",
+      "label_term": "GO:0009898",
+      "geometry": {
+        "kind": "lane",
+        "container": "intracellular",
+        "boundary": "membrane",
+        "offset": 158,
+        "min_distance": 140,
+        "max_distance": 180
+      }
+    },
+    {
+      "id": "intracellular",
+      "label": "Intracellular region",
+      "color": "#f4f1fb",
+      "geometry": {
+        "kind": "container",
+        "top": 300,
+        "label_y": 60,
+        "boundary": "membrane",
+        "min_bottom_offset": 260,
+        "row_offset": 190,
+        "occupied_lane": "cytoplasmic_surface",
+        "occupied_offset": 318,
+        "row_columns": 4,
+        "bottom_padding": 94
+      }
+    },
+    {
+      "id": "nucleus",
+      "label": "nucleus",
+      "label_term": "GO:0005634",
+      "color": "#e6e6fa",
+      "geometry": {
+        "kind": "inset",
+        "parent": "intracellular",
+        "gap": 28,
+        "empty_parent_offset": 94,
+        "width_inset": 64,
+        "row_offset": 116,
+        "height_padding": 66,
+        "parent_padding": 32,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "peripheral_unspecified",
+      "label": "Peripheral membrane association",
+      "subtitle": "Membrane side not recorded",
+      "color": "#faf4e8",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "axon",
+      "label": "axon",
+      "label_term": "GO:0030424",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "dendrite",
+      "label": "dendrite",
+      "label_term": "GO:0030425",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "dendritic_spine",
+      "label": "dendritic spine",
+      "label_term": "GO:0043197",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "presynapse",
+      "label": "presynapse",
+      "label_term": "GO:0098793",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "synaptic_vesicle",
+      "label": "synaptic vesicle",
+      "label_term": "GO:0008021",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "presynaptic_membrane",
+      "label": "presynaptic membrane",
+      "label_term": "GO:0042734",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "synaptic_cleft",
+      "label": "synaptic cleft",
+      "label_term": "GO:0043083",
+      "color": "#edf8fc",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "postsynaptic_membrane",
+      "label": "postsynaptic membrane",
+      "label_term": "GO:0045211",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "postsynaptic_density",
+      "label": "postsynaptic density",
+      "label_term": "GO:0014069",
+      "color": "#f2effa",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 70,
+          "fill": "#ded7ee",
+          "stroke": "#a594bc",
+          "dash": "3 5"
+        }
+      ]
+    },
+    {
+      "id": "density_intracellular",
+      "label": "postsynaptic density, intracellular component",
+      "label_term": "GO:0099092",
+      "color": "#f2effa",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 70,
+          "fill": "#ded7ee",
+          "stroke": "#a594bc",
+          "dash": "3 5"
+        }
+      ]
+    },
+    {
+      "id": "postsynapse",
+      "label": "postsynapse",
+      "label_term": "GO:0098794",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "synapse",
+      "label": "synapse",
+      "label_term": "GO:0045202",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "endosome",
+      "label": "endosome",
+      "label_term": "GO:0005768",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "endosome_membrane",
+      "label": "endosome membrane",
+      "label_term": "GO:0010008",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "early_endosome",
+      "label": "early endosome",
+      "label_term": "GO:0005769",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "early_endosome_membrane",
+      "label": "early endosome membrane",
+      "label_term": "GO:0031901",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "late_endosome",
+      "label": "late endosome",
+      "label_term": "GO:0005770",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "late_endosome_membrane",
+      "label": "late endosome membrane",
+      "label_term": "GO:0031902",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "recycling_endosome",
+      "label": "recycling endosome",
+      "label_term": "GO:0055037",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "recycling_endosome_membrane",
+      "label": "recycling endosome membrane",
+      "label_term": "GO:0055038",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "golgi",
+      "label": "Golgi apparatus",
+      "label_term": "GO:0005794",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "golgi_membrane",
+      "label": "Golgi membrane",
+      "label_term": "GO:0000139",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "trans_golgi_network",
+      "label": "trans-Golgi network",
+      "label_term": "GO:0005802",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "trans_golgi_network_membrane",
+      "label": "trans-Golgi network membrane",
+      "label_term": "GO:0032588",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "endoplasmic_reticulum",
+      "label": "endoplasmic reticulum",
+      "label_term": "GO:0005783",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "endoplasmic_reticulum_membrane",
+      "label": "endoplasmic reticulum membrane",
+      "label_term": "GO:0005789",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "endoplasmic_reticulum_lumen",
+      "label": "endoplasmic reticulum lumen",
+      "label_term": "GO:0005788",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "lysosome",
+      "label": "lysosome",
+      "label_term": "GO:0005764",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "lysosomal_membrane",
+      "label": "lysosomal membrane",
+      "label_term": "GO:0005765",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "vacuole",
+      "label": "vacuole",
+      "label_term": "GO:0005773",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "vacuolar_membrane",
+      "label": "vacuolar membrane",
+      "label_term": "GO:0005774",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "mitochondrion",
+      "label": "mitochondrion",
+      "label_term": "GO:0005739",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "vacuolar_membrane",
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "mitochondrial_inner_membrane",
+      "label": "mitochondrial inner membrane",
+      "label_term": "GO:0005743",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "mitochondrion",
+          "vacuolar_membrane",
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "mitochondrial_outer_membrane",
+      "label": "mitochondrial outer membrane",
+      "label_term": "GO:0005741",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "mitochondrial_inner_membrane",
+          "mitochondrion",
+          "vacuolar_membrane",
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "mitochondrial_matrix",
+      "label": "mitochondrial matrix",
+      "label_term": "GO:0005759",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "mitochondrial_outer_membrane",
+          "mitochondrial_inner_membrane",
+          "mitochondrion",
+          "vacuolar_membrane",
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "mitochondrial_intermembrane_space",
+      "label": "mitochondrial intermembrane space",
+      "label_term": "GO:0005758",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "mitochondrial_matrix",
+          "mitochondrial_outer_membrane",
+          "mitochondrial_inner_membrane",
+          "mitochondrion",
+          "vacuolar_membrane",
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "peroxisome",
+      "label": "peroxisome",
+      "label_term": "GO:0005777",
+      "color": "#eef3fb",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "mitochondrial_intermembrane_space",
+          "mitochondrial_matrix",
+          "mitochondrial_outer_membrane",
+          "mitochondrial_inner_membrane",
+          "mitochondrion",
+          "vacuolar_membrane",
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "peroxisomal_membrane",
+      "label": "peroxisomal membrane",
+      "label_term": "GO:0005778",
+      "color": "#edf7f3",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "peroxisome",
+          "mitochondrial_intermembrane_space",
+          "mitochondrial_matrix",
+          "mitochondrial_outer_membrane",
+          "mitochondrial_inner_membrane",
+          "mitochondrion",
+          "vacuolar_membrane",
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      },
+      "bands": [
+        {
+          "offset": 116,
+          "height": 44,
+          "fill": "#c6e4d7",
+          "stroke": "#729f90"
+        }
+      ]
+    },
+    {
+      "id": "unplaced",
+      "label": "Spatial placement unresolved",
+      "color": "#f1f3f6",
+      "geometry": {
+        "kind": "stack",
+        "after": [
+          "peroxisomal_membrane",
+          "peroxisome",
+          "mitochondrial_intermembrane_space",
+          "mitochondrial_matrix",
+          "mitochondrial_outer_membrane",
+          "mitochondrial_inner_membrane",
+          "mitochondrion",
+          "vacuolar_membrane",
+          "vacuole",
+          "lysosomal_membrane",
+          "lysosome",
+          "endoplasmic_reticulum_lumen",
+          "endoplasmic_reticulum_membrane",
+          "endoplasmic_reticulum",
+          "trans_golgi_network_membrane",
+          "trans_golgi_network",
+          "golgi_membrane",
+          "golgi",
+          "recycling_endosome_membrane",
+          "recycling_endosome",
+          "late_endosome_membrane",
+          "late_endosome",
+          "early_endosome_membrane",
+          "early_endosome",
+          "endosome_membrane",
+          "endosome",
+          "synapse",
+          "postsynapse",
+          "density_intracellular",
+          "postsynaptic_density",
+          "postsynaptic_membrane",
+          "synaptic_cleft",
+          "presynaptic_membrane",
+          "synaptic_vesicle",
+          "presynapse",
+          "dendritic_spine",
+          "dendrite",
+          "axon",
+          "peripheral_unspecified",
+          "intracellular"
+        ],
+        "gap": 40,
+        "row_offset": 116,
+        "height_padding": 66,
+        "row_columns": 4
+      }
+    },
+    {
+      "id": "maturation",
+      "label": "Maturation context",
+      "color": "#fff4e6",
+      "geometry": {
+        "kind": "detached",
+        "width": 300,
+        "gap": 80,
+        "row_offset": 140,
+        "height_padding": 84,
+        "row_columns": 1
+      }
+    }
+  ],
+  "module_types": {
+    "maturation": {
+      "layout": "context",
+      "decorate": false,
+      "min_members": 1,
+      "max_members": 6
+    },
+    "receptor_complex": {
+      "layout": "adjacent_pair",
+      "decorate": true,
+      "min_members": 2,
+      "max_members": 2,
+      "member_roles": [
+        "receptor",
+        "coreceptor"
+      ],
+      "member_region": "membrane",
+      "ligand_role": "ligand",
+      "separation": 248
+    },
+    "signaling_assembly": {
+      "layout": "group_below",
+      "decorate": true,
+      "min_members": 1,
+      "max_members": 6,
+      "member_region": "cytoplasmic_surface",
+      "parent_kind": "receptor_complex",
+      "min_distance": 140
+    }
+  },
+  "geometry": {
+    "min_columns": 2,
+    "max_columns": 4,
+    "column_step": 248,
+    "row_step": 160,
+    "width_padding": 96
+  },
+  "matching": {
+    "max_activities": 24,
+    "max_edges": 96,
+    "max_matches": 128,
+    "notice": "Roles and causal motifs are matched from recorded assertions and ontology ancestry. A causal motif does not establish physical binding, a complex, transport, membrane sidedness, or cell identity."
+  },
+  "patterns": [
+    {
+      "id": "ligand-receptor",
+      "label": "Ligand\u2013receptor causal motif",
+      "scaffold": true,
+      "nodes": [
+        {
+          "name": "sender",
+          "role": "ligand"
+        },
+        {
+          "name": "receiver",
+          "role": "receptor"
+        }
+      ],
+      "edges": [
+        {
+          "source": "sender",
+          "target": "receiver",
+          "predicates": [
+            "RO:0002211",
+            "RO:0002212",
+            "RO:0002213",
+            "RO:0002304",
+            "RO:0002305",
+            "RO:0002407",
+            "RO:0002409",
+            "RO:0002411",
+            "RO:0002412",
+            "RO:0002413",
+            "RO:0002578",
+            "RO:0002629",
+            "RO:0002630",
+            "RO:0012009",
+            "RO:0012010",
+            "RO:0012011",
+            "RO:0012012",
+            "RO:0019004"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "receptor-coreceptor",
+      "label": "Receptor\u2013coreceptor causal motif",
+      "nodes": [
+        {
+          "name": "receptor",
+          "role": "receptor"
+        },
+        {
+          "name": "coreceptor",
+          "role": "coreceptor"
+        }
+      ],
+      "edges": [
+        {
+          "source": "receptor",
+          "target": "coreceptor",
+          "predicates": [
+            "RO:0002211",
+            "RO:0002212",
+            "RO:0002213",
+            "RO:0002304",
+            "RO:0002305",
+            "RO:0002407",
+            "RO:0002409",
+            "RO:0002411",
+            "RO:0002412",
+            "RO:0002413",
+            "RO:0002578",
+            "RO:0002629",
+            "RO:0002630",
+            "RO:0012009",
+            "RO:0012010",
+            "RO:0012011",
+            "RO:0012012",
+            "RO:0019004"
+          ]
+        }
+      ]
+    }
+  ],
+  "fallback": {
+    "label": "Recorded compartments",
+    "convention": "Panels group activities by location; any display defaults are marked. Panel order does not assert adjacency, containment between panels, cell identity, or transport.",
+    "gap": 40,
+    "row_offset": 116,
+    "height_padding": 66,
+    "constraints": [
+      {
+        "id": "region_slots",
+        "op": "slots_in_assigned_region",
+        "description": "Choose among slots in the assigned compartment panel."
+      },
+      {
+        "id": "containment",
+        "op": "inside",
+        "description": "Keep each activity inside its assigned panel."
+      },
+      {
+        "id": "separation",
+        "op": "no_overlap",
+        "gap_x": 24,
+        "gap_y": 24,
+        "description": "Separate activity cards by at least 24 drawing units."
+      }
+    ],
+    "preferences": [
+      "causal_flow",
+      "connection_length",
+      "position_stability"
+    ]
+  },
+  "scene_variants": [
+    {
+      "id": "neuronal-compartments",
+      "label": "Neuronal compartments",
+      "mode": "panels",
+      "regions_any": [
+        "axon",
+        "dendrite",
+        "dendritic_spine",
+        "presynapse",
+        "synaptic_vesicle",
+        "presynaptic_membrane",
+        "synaptic_cleft",
+        "postsynaptic_membrane",
+        "postsynaptic_density",
+        "density_intracellular",
+        "postsynapse",
+        "synapse"
+      ],
+      "convention": "Regions follow recorded locations, ontology ancestry and any marked display defaults. Configured drawing constraints put postsynaptic density and nucleus on the same intracellular side of the postsynaptic membrane, with density closer to it. This schematic arrangement does not establish a shared cell, protein topology, or transport.",
+      "constraints": [
+        {
+          "id": "order_postsynaptic_membrane_postsynaptic_density",
+          "op": "region_order",
+          "before": "postsynaptic_membrane",
+          "after": "postsynaptic_density",
+          "gap": 40,
+          "description": "Draw postsynaptic density below postsynaptic membrane when both are shown."
+        },
+        {
+          "id": "order_postsynaptic_membrane_density_intracellular",
+          "op": "region_order",
+          "before": "postsynaptic_membrane",
+          "after": "density_intracellular",
+          "gap": 40,
+          "description": "Draw postsynaptic density, intracellular component below postsynaptic membrane when both are shown."
+        },
+        {
+          "id": "order_postsynaptic_membrane_nucleus",
+          "op": "region_order",
+          "before": "postsynaptic_membrane",
+          "after": "nucleus",
+          "gap": 40,
+          "description": "Draw nucleus below postsynaptic membrane when both are shown."
+        },
+        {
+          "id": "order_postsynaptic_density_nucleus",
+          "op": "region_order",
+          "before": "postsynaptic_density",
+          "after": "nucleus",
+          "gap": 40,
+          "description": "Draw nucleus below postsynaptic density when both are shown."
+        },
+        {
+          "id": "order_density_intracellular_nucleus",
+          "op": "region_order",
+          "before": "density_intracellular",
+          "after": "nucleus",
+          "gap": 40,
+          "description": "Draw nucleus below postsynaptic density, intracellular component when both are shown."
+        }
+      ]
+    },
+    {
+      "id": "organelle-compartments",
+      "label": "Organelle compartments",
+      "mode": "panels",
+      "regions_any": [
+        "endosome",
+        "endosome_membrane",
+        "early_endosome",
+        "early_endosome_membrane",
+        "late_endosome",
+        "late_endosome_membrane",
+        "recycling_endosome",
+        "recycling_endosome_membrane",
+        "golgi",
+        "golgi_membrane",
+        "trans_golgi_network",
+        "trans_golgi_network_membrane",
+        "endoplasmic_reticulum",
+        "endoplasmic_reticulum_membrane",
+        "endoplasmic_reticulum_lumen",
+        "lysosome",
+        "lysosomal_membrane",
+        "vacuole",
+        "vacuolar_membrane",
+        "mitochondrion",
+        "mitochondrial_inner_membrane",
+        "mitochondrial_outer_membrane",
+        "mitochondrial_matrix",
+        "mitochondrial_intermembrane_space",
+        "peroxisome",
+        "peroxisomal_membrane"
+      ],
+      "convention": "Panels distinguish recorded organelles, membranes and internal compartments using directed ontology ancestry. Membrane bands are schematic decorations. Panel order does not assert adjacency, containment between panels, membrane sidedness, cell identity, or cargo movement."
+    }
+  ],
+  "display_defaults": [
+    {
+      "id": "eukaryotic-chromatin-transcription",
+      "label": "Transcription-associated chromatin in eukaryotes",
+      "location_root": "GO:0000785",
+      "taxon_root": "NCBITaxon:2759",
+      "context_any": [
+        {
+          "aspect": "process",
+          "root": "GO:0006351"
+        },
+        {
+          "aspect": "process",
+          "root": "GO:0006355"
+        },
+        {
+          "aspect": "function",
+          "root": "GO:0140110"
+        },
+        {
+          "aspect": "function",
+          "root": "GO:0003899"
+        }
+      ],
+      "region": "nucleus",
+      "reason": "Placed in nucleus by a display default: chromatin-associated location with transcription-related function or process in a eukaryote. Nuclear location is an assumption, not an ontology entailment."
+    }
+  ]
+}

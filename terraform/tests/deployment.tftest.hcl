@@ -42,3 +42,26 @@ run "private_standalone_deployment" {
     error_message = "Start private and configure the requested budget alerts."
   }
 }
+
+run "private_ip_deployment" {
+  command = apply
+  variables {
+    hostname = ""
+  }
+  override_resource {
+    target = aws_eip.this
+    values = { public_ip = "203.0.113.10", id = "eipalloc-example" }
+  }
+  assert {
+    condition     = output.url == "https://203.0.113.10" && output.github_callback == "https://203.0.113.10/auth/github/callback"
+    error_message = "IP mode must use the stable EIP for both the site and GitHub callback."
+  }
+  assert {
+    condition     = strcontains(local.caddyfile, "default_sni 203.0.113.10") && strcontains(local.caddyfile, "profile shortlived") && strcontains(local.caddyfile, "https://acme-v02.api.letsencrypt.org/directory") && !strcontains(local.caddyfile, "tls internal")
+    error_message = "IP mode must request a publicly trusted short-lived certificate and support clients without SNI."
+  }
+  assert {
+    condition     = aws_eip_association.this.allocation_id == aws_eip.this.id && var.site_access == "private"
+    error_message = "IP mode must associate the EIP and preserve private access."
+  }
+}

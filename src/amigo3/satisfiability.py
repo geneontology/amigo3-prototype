@@ -57,12 +57,16 @@ import yaml
 from pydantic import BaseModel
 
 from amigo3.enrichment import EVIDENCE, EXPERIMENTAL, EvidencePreset, evidence_clause
+from amigo3.errors import RequestError
 from amigo3.hierarchies import lineage
 from amigo3.parse import identifier_variants, normalize_id
 
 ROOTS = {"GO:0003674", "GO:0008150", "GO:0005575", "GO:0003824", "GO:0005488"}
 TIERS = {4: "experimental", 3: "curated participant", 2: "curated computational", 1: "electronic (IEA)"}
-STATUS_RANK = {"not_expected": -1, "missing": 0, "unscorable": 1, "gap": 2, "satisfied": 3}
+# Ranks a variant set's best alternative and a node's worst requirement. Unscorable ranks
+# below missing so that an alternative that says nothing cannot hide one that is missing;
+# the worst requirement ignores unscorable children, so its rank matters only for variants.
+STATUS_RANK = {"not_expected": -1, "unscorable": 0, "missing": 1, "gap": 2, "satisfied": 3}
 IGNORED = {"unscorable", "not_expected"}
 BASIS_WEIGHT = {
     "broader_term": 3,
@@ -690,13 +694,13 @@ def module_satisfiability(path: Path, record: dict, request: SatisfiabilityReque
     with duckdb.connect(str(path / "integration.duckdb"), read_only=True) as db:
         species = [r[0] for r in fetch(db.execute("SELECT DISTINCT species FROM genes ORDER BY species"))]
         if request.species not in species:
-            raise ValueError(f"Species is not loaded in this build: {request.species}")
+            raise RequestError(f"Species is not loaded in this build: {request.species}")
         row = db.execute(
             "SELECT raw_text FROM knowledge_sources WHERE collection='modules' AND record_id=? AND role='module'",
             [record["id"]],
         ).fetchone()
         if not row:
-            raise ValueError("Module source is not in this build")
+            raise RequestError("Module source is not in this build")
         document = yaml.load(row[0], Loader=yaml.CSafeLoader)
         return evaluate(db, document, request.species, request.evidence)
 

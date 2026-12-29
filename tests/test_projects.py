@@ -1,9 +1,19 @@
 import hashlib
+import json
 
+import duckdb
 from fastapi.testclient import TestClient
 
 from amigo3.api import create_app
-from amigo3.projects import link_texts, local_path, parse_project, people_and_dates, primary_artifacts
+from amigo3.projects import (
+    RELATIONS,
+    link_texts,
+    local_path,
+    parse_project,
+    people_and_dates,
+    primary_artifacts,
+    project_detail,
+)
 
 
 def test_project_search_detail_links_and_snapshots(built_data):
@@ -66,6 +76,8 @@ def test_project_parser_and_path_boundary(tmp_path):
     assert local_path(tmp_path, page, "outside") is None
     assert local_path(tmp_path, page, "../../secret") is None
     assert local_path(tmp_path, page, "https://example.org/a") is None
+    assert local_path(tmp_path, page, "https://[example.org/a") is None
+    assert local_path(tmp_path, page, "a%00b") is None
     assert (
         local_path(tmp_path, page, "../genes/human/A/A-ai-review.yaml")
         == tmp_path / "genes/human/A/A-ai-review.yaml"
@@ -104,3 +116,24 @@ def test_primary_artifact_selection_and_labels():
         "dates": [{"label": "Updated", "value": "2025"}],
         "people": [{"label": "Lead", "values": ["ORCID:1"]}],
     }
+
+
+def test_section_links_follow_rendered_heading_ids(tmp_path):
+    """A '#' paragraph is not a heading and a setext heading is; links must count as the renderer does."""
+    body = (
+        "# Title\n\n#hashtag paragraph\n\n## Real section\n\nSetext section\n--------------\n\n"
+        "[one](#real-section) [two](#setext-section)\n"
+    )
+    document = dict(body=body, metadata={}, source={}, resources=[], links={}, summary={})
+    with duckdb.connect(str(tmp_path / "integration.duckdb")) as db:
+        db.execute("CREATE TABLE project_documents(id VARCHAR, document_json VARCHAR)")
+        db.execute("INSERT INTO project_documents VALUES ('PROJECT:x', ?)", [json.dumps(document)])
+    detail = project_detail(tmp_path, {"id": "PROJECT:x", **{field: [] for field in RELATIONS.values()}})
+    anchors = {item["label"]: item["id"] for item in detail["toc"]}
+    assert anchors == {
+        "Title": "project-heading-0",
+        "Real section": "project-heading-1",
+        "Setext section": "project-heading-2",
+    }
+    assert f'<a href="#{anchors["Real section"]}">one</a>' in detail["html"]
+    assert f'<a href="#{anchors["Setext section"]}">two</a>' in detail["html"]

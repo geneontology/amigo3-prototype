@@ -1,0 +1,3085 @@
+{
+ "baseline": {
+  "converged": true,
+  "element_active": {
+   "adaptor_recruitment": true,
+   "erk_mapk": true,
+   "erk_output": true,
+   "mapk_negative_regulation": false,
+   "raf_map3k": true,
+   "ras_active": true,
+   "ras_gef_step": true,
+   "rasgap_step": false,
+   "sprouty_spred_feedback": false
+  },
+  "gpr_capacities": {
+   "adaptor_recruitment": 1.0,
+   "erk_kinase": 1.0,
+   "erk_mapk": 1.0,
+   "erk_output": 1.0,
+   "erk_substrate_output": 1.0,
+   "grb2_shc_adaptor": 1.0,
+   "ras_gef_step": 1.0,
+   "rsk_kinase": 1.0,
+   "sos_gef": 1.0
+  },
+  "mass_balance_residuals": {
+   "adaptor_recruitment": 0.0,
+   "erk_mapk": 0.0,
+   "erk_output": 0.0,
+   "ras_gef_step": 0.0
+  },
+  "reaction_bounds": {
+   "adaptor_recruitment": 100.0,
+   "erk_mapk": 100.0,
+   "erk_output": 100.0,
+   "mapk_negative_regulation": 0.0,
+   "raf_map3k": 0.0,
+   "ras_active": 0.0,
+   "ras_gef_step": 6.25,
+   "rasgap_step": 0.0,
+   "sprouty_spred_feedback": 0.0
+  },
+  "reaction_fluxes": {
+   "adaptor_recruitment": 6.25,
+   "erk_mapk": 93.75,
+   "erk_output": 93.75,
+   "mapk_negative_regulation": 0.0,
+   "raf_map3k": 0.0,
+   "ras_active": 0.0,
+   "ras_gef_step": 6.25,
+   "rasgap_step": 0.0,
+   "sprouty_spred_feedback": 0.0
+  },
+  "total_export_flux": 100.0,
+  "total_uptake_flux": 100.0,
+  "transition_fluxes": [
+   6.25,
+   93.75
+  ]
+ },
+ "invalid_activation_logic": [],
+ "model": {
+  "effective_terminals": [
+   "ras_gef_step",
+   "erk_output"
+  ],
+  "entry_reactions": [
+   "adaptor_recruitment",
+   "erk_mapk"
+  ],
+  "gpr_elements": [
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "grb2_shc_adaptor",
+    "kind": "annoton",
+    "label": "GRB2/SHC adaptor function",
+    "reaction_id": "adaptor_recruitment",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "sos_gef",
+    "kind": "annoton",
+    "label": "SOS Ras GEF activity",
+    "reaction_id": "ras_gef_step",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "erk_kinase",
+    "kind": "annoton",
+    "label": "ERK1/ERK2 MAP kinase activity",
+    "reaction_id": "erk_mapk",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "erk_substrate_output",
+    "kind": "annoton",
+    "label": "ERK substrate phosphorylation and transcriptional activation",
+    "reaction_id": "erk_output",
+    "representative_genes": []
+   },
+   {
+    "default_active": true,
+    "function_id": "",
+    "function_label": "",
+    "id": "rsk_kinase",
+    "kind": "annoton",
+    "label": "RSK (p90 ribosomal S6 kinase) effector activity",
+    "reaction_id": "erk_output",
+    "representative_genes": []
+   }
+  ],
+  "reactions": [
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "element": "grb2_shc_adaptor"
+    },
+    "gpr_rule_text": "grb2_shc_adaptor",
+    "id": "adaptor_recruitment",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "GRB2/SHC adaptor recruitment to receptor phosphotyrosine",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [
+     "erk_mapk",
+     "erk_output"
+    ],
+    "default_active": true,
+    "flow_inputs": [
+     "adaptor_recruitment"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "sprouty_spred_feedback"
+    ],
+    "gpr_logic": {
+     "element": "sos_gef"
+    },
+    "gpr_rule_text": "sos_gef",
+    "id": "ras_gef_step",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "SOS guanine nucleotide exchange on Ras",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "rasgap_step"
+    ],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "ras_active",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "Active GTP-bound Ras",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": false,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "rasgap_step",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "RasGAP acceleration of Ras GTP hydrolysis",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [
+     "erk_mapk"
+    ],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "sprouty_spred_feedback"
+    ],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "raf_map3k",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "RAF MAP kinase kinase kinase activation",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "mapk_negative_regulation"
+    ],
+    "gpr_logic": {
+     "element": "erk_kinase"
+    },
+    "gpr_rule_text": "erk_kinase",
+    "id": "erk_mapk",
+    "is_entry": true,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "reaction",
+    "label": "ERK1/ERK2 MAP kinase activation",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": true,
+    "flow_inputs": [
+     "erk_mapk"
+    ],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": {
+     "any_of": [
+      {
+       "element": "erk_substrate_output"
+      },
+      {
+       "element": "rsk_kinase"
+      }
+     ]
+    },
+    "gpr_rule_text": "(erk_substrate_output | rsk_kinase)",
+    "id": "erk_output",
+    "is_entry": false,
+    "is_flow_stage": true,
+    "is_optional_branch": false,
+    "is_terminal": true,
+    "kind": "reaction",
+    "label": "ERK effector and transcriptional output",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 100.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": false,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "mapk_negative_regulation",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": false,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "DUSP/MKP dephosphorylation of ERK",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   },
+   {
+    "activation_logic": null,
+    "cofactors": [],
+    "competing_inhibitors": [],
+    "default_active": false,
+    "flow_inputs": [],
+    "function_id": "",
+    "function_label": "",
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "gpr_logic": null,
+    "gpr_rule_text": "",
+    "id": "sprouty_spred_feedback",
+    "is_entry": false,
+    "is_flow_stage": false,
+    "is_optional_branch": true,
+    "is_terminal": false,
+    "kind": "regulator",
+    "label": "Sprouty/SPRED feedback inhibition of Ras-RAF activation",
+    "location_id": "",
+    "location_label": "",
+    "positive_modulators": [],
+    "products": [],
+    "representative_genes": [],
+    "substrates": [],
+    "upper_bound": 0.0
+   }
+  ],
+  "terminal_reactions": [
+   "ras_gef_step",
+   "erk_output"
+  ],
+  "transitions": [
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [
+     "erk_mapk",
+     "erk_output"
+    ],
+    "description": "",
+    "flow_inputs": [
+     "adaptor_recruitment"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [
+     "sprouty_spred_feedback"
+    ],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "adaptor_recruitment",
+    "target": "ras_gef_step"
+   },
+   {
+    "activation_logic": null,
+    "competing_inhibitors": [],
+    "description": "",
+    "flow_inputs": [
+     "erk_mapk"
+    ],
+    "gate_activators": [],
+    "gate_inhibitors": [],
+    "is_optional_branch": false,
+    "positive_modulators": [],
+    "predicate": "PROVIDES_INPUT_FOR",
+    "shared_metabolites": [],
+    "source": "erk_mapk",
+    "target": "erk_output"
+   }
+  ]
+ },
+ "ordering_connections": [
+  [
+   "ras_nucleotide_switch",
+   "CAUSES",
+   "erk_relay"
+  ],
+  [
+   "erk_output",
+   "CAUSES",
+   "sprouty_spred_feedback"
+  ],
+  [
+   "erk_output",
+   "CAUSES",
+   "mapk_negative_regulation"
+  ],
+  [
+   "ras_gef_step",
+   "CAUSES",
+   "ras_active"
+  ],
+  [
+   "raf_map3k",
+   "CAUSES",
+   "mek_map2k"
+  ],
+  [
+   "mek_map2k",
+   "CAUSES",
+   "erk_mapk"
+  ]
+ ],
+ "perturbations": [
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 0.5,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 50.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "adaptor_recruitment": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 2.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 200.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "adaptor_recruitment": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": false,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 0.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "adaptor_recruitment": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 0.5,
+    "erk_mapk": 0.5,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 50.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 50.0,
+    "erk_output": 50.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_kinase": 0.5
+   },
+   "total_export_flux": 56.25,
+   "total_uptake_flux": 56.25,
+   "transition_fluxes": [
+    6.25,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 2.0,
+    "erk_mapk": 2.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 200.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_kinase": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": false,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 0.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 25.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_kinase": false
+   },
+   "total_export_flux": 25.0,
+   "total_uptake_flux": 25.0,
+   "transition_fluxes": [
+    25.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 0.5,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 50.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 50.0,
+    "erk_output": 50.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_mapk": 0.5
+   },
+   "total_export_flux": 56.25,
+   "total_uptake_flux": 56.25,
+   "transition_fluxes": [
+    6.25,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 2.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 200.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_mapk": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": false,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 0.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 0.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 25.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_mapk": false
+   },
+   "total_export_flux": 25.0,
+   "total_uptake_flux": 25.0,
+   "transition_fluxes": [
+    25.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 0.5,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 50.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 50.0,
+    "erk_output": 50.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_output": 0.5
+   },
+   "total_export_flux": 56.25,
+   "total_uptake_flux": 56.25,
+   "transition_fluxes": [
+    6.25,
+    50.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 2.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 200.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_output": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": false,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 0.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 0.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 25.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_output": false
+   },
+   "total_export_flux": 25.0,
+   "total_uptake_flux": 25.0,
+   "transition_fluxes": [
+    25.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 0.5,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_substrate_output": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 2.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_substrate_output": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 0.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "erk_substrate_output": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 0.5,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 0.5,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 50.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "grb2_shc_adaptor": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 2.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 2.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 200.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "grb2_shc_adaptor": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": false,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 0.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 0.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "grb2_shc_adaptor": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": false,
+    "erk_output": true,
+    "mapk_negative_regulation": true,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 0.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 25.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "mapk_negative_regulation": 0.5
+   },
+   "total_export_flux": 25.0,
+   "total_uptake_flux": 25.0,
+   "transition_fluxes": [
+    25.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": false,
+    "erk_output": true,
+    "mapk_negative_regulation": true,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 0.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 25.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 25.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "mapk_negative_regulation": 2.0
+   },
+   "total_export_flux": 25.0,
+   "total_uptake_flux": 25.0,
+   "transition_fluxes": [
+    25.0,
+    0.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "mapk_negative_regulation": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "raf_map3k": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "raf_map3k": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": false,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "raf_map3k": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "ras_active": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "ras_active": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": false,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "ras_active": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 0.5,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 3.125,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 3.125,
+    "erk_mapk": 96.875,
+    "erk_output": 96.875,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 3.125,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "ras_gef_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    3.125,
+    96.875
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 2.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 12.5,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 12.5,
+    "erk_mapk": 87.5,
+    "erk_output": 87.5,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 12.5,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "ras_gef_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    12.5,
+    87.5
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": false,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 0.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "ras_gef_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": false,
+    "ras_gef_step": true,
+    "rasgap_step": true,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "rasgap_step": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": false,
+    "ras_gef_step": true,
+    "rasgap_step": true,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "rasgap_step": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "rasgap_step": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 0.5,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "rsk_kinase": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 2.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "rsk_kinase": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 0.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "rsk_kinase": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 0.5,
+    "rsk_kinase": 1.0,
+    "sos_gef": 0.5
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 3.125,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 3.125,
+    "erk_mapk": 96.875,
+    "erk_output": 96.875,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 3.125,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "sos_gef": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    3.125,
+    96.875
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 2.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 2.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 12.5,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 12.5,
+    "erk_mapk": 87.5,
+    "erk_output": 87.5,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 12.5,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "sos_gef": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    12.5,
+    87.5
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": false,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 0.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 0.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "sos_gef": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": false,
+    "ras_active": true,
+    "ras_gef_step": false,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": true
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "sprouty_spred_feedback": 0.5
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": false,
+    "ras_active": true,
+    "ras_gef_step": false,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": true
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 0.0,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "sprouty_spred_feedback": 2.0
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    0.0,
+    100.0
+   ]
+  },
+  {
+   "converged": true,
+   "element_active": {
+    "adaptor_recruitment": true,
+    "erk_mapk": true,
+    "erk_output": true,
+    "mapk_negative_regulation": false,
+    "raf_map3k": true,
+    "ras_active": true,
+    "ras_gef_step": true,
+    "rasgap_step": false,
+    "sprouty_spred_feedback": false
+   },
+   "gpr_capacities": {
+    "adaptor_recruitment": 1.0,
+    "erk_kinase": 1.0,
+    "erk_mapk": 1.0,
+    "erk_output": 1.0,
+    "erk_substrate_output": 1.0,
+    "grb2_shc_adaptor": 1.0,
+    "ras_gef_step": 1.0,
+    "rsk_kinase": 1.0,
+    "sos_gef": 1.0
+   },
+   "mass_balance_residuals": {
+    "adaptor_recruitment": 0.0,
+    "erk_mapk": 0.0,
+    "erk_output": 0.0,
+    "ras_gef_step": 0.0
+   },
+   "reaction_bounds": {
+    "adaptor_recruitment": 100.0,
+    "erk_mapk": 100.0,
+    "erk_output": 100.0,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "reaction_fluxes": {
+    "adaptor_recruitment": 6.25,
+    "erk_mapk": 93.75,
+    "erk_output": 93.75,
+    "mapk_negative_regulation": 0.0,
+    "raf_map3k": 0.0,
+    "ras_active": 0.0,
+    "ras_gef_step": 6.25,
+    "rasgap_step": 0.0,
+    "sprouty_spred_feedback": 0.0
+   },
+   "settings": {
+    "sprouty_spred_feedback": false
+   },
+   "total_export_flux": 100.0,
+   "total_uptake_flux": 100.0,
+   "transition_fluxes": [
+    6.25,
+    93.75
+   ]
+  }
+ ],
+ "scenarios": [],
+ "skipped_connections": [],
+ "structure_problems": []
+}

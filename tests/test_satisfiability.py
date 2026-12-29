@@ -10,7 +10,7 @@ from amigo3.satisfiability import evaluate
 
 TAXONOMY = Path(__file__).parent / "fixtures/uniprot-taxonomy.json"
 SPECIES = {
-    "worm": {"label": "C. elegans", "taxon": "NCBITaxon:6239"},
+    "worm": {"label": "C. elegans", "taxon": "NCBITaxon:6239", "gene_id_prefix": "WB:WBGene"},
     "PSEPK": {"label": "P. putida KT2440", "taxon": "NCBITaxon:160488"},
 }
 
@@ -475,3 +475,31 @@ def test_non_taxon_axis_alternatives_keep_gap_filling(db):
     found = steps(evaluate(db, lineage_module("enzyme family"), "toy", "no_iea"))
     assert found["lag3"]["status"] == "gap"
     assert "scope" not in found["lag3"]
+
+
+def test_unscorable_alternative_does_not_hide_a_missing_one(db):
+    """A variant set needs one satisfiable variant; an alternative that cannot be scored is no evidence of one.
+
+    Semantics choice (issue #116): when picking a set's best alternative, `unscorable` ranks
+    below `missing`, as it already ranked below `gap`. Before, {missing, unscorable} rolled up
+    as `unscorable`, which the parent ignores, so the module looked unaffected by a step that
+    no gene of the species can do. `not_expected` stays lowest: an alternative outside the
+    species' scope never outranks an applicable one.
+    """
+
+    def module(*variants):
+        variants = [{"id": f"v{i}", "annotons": [a]} for i, a in enumerate(variants)]
+        return {
+            "module": {"id": "t", "variant_sets": [{"id": "vs", "selection": "ONE", "variants": variants}]}
+        }
+
+    # Nothing in the toy species has synthase V activity, and nothing suggests a candidate.
+    missing, unscorable = annoton("gone", "GO:0000005"), {"id": "bare", "participant": {}}
+    for variants in ((missing, unscorable), (unscorable, missing)):
+        result = evaluate(db, module(*variants), "toy")
+        found = steps(result)
+        assert (found["gone"]["status"], found["bare"]["status"]) == ("missing", "unscorable")
+        assert result["tree"]["variant_sets"][0]["status"] == "missing"
+        assert result["status"] == "missing"
+    # Alone, an unscorable alternative still does not count against its parent.
+    assert evaluate(db, module(unscorable), "toy")["status"] == "unscorable"

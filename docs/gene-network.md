@@ -153,6 +153,11 @@ not the paper's full PageRank-Nibble procedure or its theoretical guarantees:
    Distinct overlapping sets remain separate tests. Every reference gene belongs
    to at least the neighborhood generated from that seed.
 
+Neighborhoods depend only on the build, so `amigo3 build` finds them for every
+loaded species and stores them in the `network_neighborhoods` table under their
+`collection_id`. A build without a matching row (an older one) computes them on the
+first request, which takes several seconds for human.
+
 All settings and the reference graph contribute to `collection_id`. The legacy
 `partition_id` field is an alias, not a claim that sets are disjoint. A GN:
 identifier hashes the taxon and sorted membership; the same membership retains
@@ -203,11 +208,13 @@ Network taxon, random-set count, seed, alternative, background and size limits
 work as for GO-term connectivity. Results retain the generic terms array for
 compatibility, but its identifiers are GN: neighborhoods. Each result adds
 reference_size, representatives, seeds, conductance and descriptive go_context. The network object
-has kind="neighborhood" and a neighborhoods object containing construction metadata,
-all background neighborhoods and shared-gene links (edge_kind="shared_genes").
-An edge's shared_genes counts membership overlap in the analysis background, not
-functional interactions. Internal edge counts include an edge in every neighborhood
-containing both endpoints.
+has kind="neighborhood" and a neighborhoods object containing construction metadata
+and all background neighborhoods. Each returned neighborhood lists its members in the
+analysis background; the page counts the genes shared by the neighborhoods it draws
+(edge_kind="shared_genes") from them. There are tens of thousands of overlapping
+pairs, so the response does not list them. A shared-gene count is membership overlap,
+not a functional interaction. Internal edge counts include an edge in every
+neighborhood containing both endpoints.
 Overview scores cover the complete tested family even when the terms array is
 truncated; returned marks which neighborhoods have a returned result row.
 

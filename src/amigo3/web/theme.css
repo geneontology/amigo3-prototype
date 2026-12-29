@@ -74,3 +74,4 @@ h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; }
   border: 2px solid var(--go-blue);
 }
 .skip-link:focus { top: 8px; }
+main:focus { outline: none; } /* The skip link's target, not a control. */
