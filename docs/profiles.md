@@ -174,10 +174,6 @@ rather than every combination (`tests/test_profiles.py`,
 
 ## Not yet covered
 
-These are tracked in [#91](https://github.com/cmungall/amigo3/issues/91),
-[#86](https://github.com/cmungall/amigo3/issues/86) and
-[#5](https://github.com/cmungall/amigo3/issues/5).
-
 - Defaults beyond search tabs: a starting search tab, pinned or grouped tabs, a
   starting gene-page tab.
 - Users defining and saving their own presets and search defaults, rather than

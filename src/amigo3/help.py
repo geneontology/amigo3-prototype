@@ -29,8 +29,8 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-REPOSITORY = "https://github.com/cmungall/amigo3"
-BRANCH = "main"
+from amigo3 import BRANCH, REPOSITORY
+
 PACKAGE = Path(__file__).resolve().parent
 # A wheel carries docs/ and README.md inside the package; a checkout has them at its root.
 DOCS = PACKAGE / "docs" if (PACKAGE / "docs").is_dir() else PACKAGE.parents[1] / "docs"
@@ -144,7 +144,7 @@ def rewrite_url(target: str, source: str, image: bool = False) -> str:
     >>> rewrite_url("images/reaction.png", "docs/reactions.md", image=True)
     '/help/assets/images/reaction.png'
     >>> rewrite_url("../scripts/showcase.py", "docs/verification.md")
-    'https://github.com/cmungall/amigo3/blob/main/scripts/showcase.py'
+    'https://github.com/geneontology/amigo3-prototype/blob/main/scripts/showcase.py'
     >>> rewrite_url("http://127.0.0.1:8030/megamodels?q=1", "docs/megamodels.md")
     '/megamodels?q=1'
     >>> rewrite_url("/enrichment?genes=HGNC%3A1", "docs/x.md"), rewrite_url("#top", "docs/x.md")

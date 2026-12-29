@@ -28,6 +28,7 @@ from pathlib import Path
 import pyarrow as pa
 import yaml
 
+from amigo3 import BRANCH, REPOSITORY
 from amigo3.db import has_table
 
 OBO = "http://purl.obolibrary.org/obo/"
@@ -651,7 +652,7 @@ def pattern_hierarchy():
         },
         "description": "Pattern classes from the biological schema. Selecting a class includes its subclasses.",
         "source": "schema/biology.yaml pattern classes",
-        "source_url": "https://github.com/cmungall/amigo3/blob/main/schema/biology.yaml",
+        "source_url": f"{REPOSITORY}/blob/{BRANCH}/schema/biology.yaml",
         "predicates": ["is_a"],
     }
 

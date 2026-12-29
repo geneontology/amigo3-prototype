@@ -13,10 +13,10 @@ A user pastes or uploads protein sequences (FASTA) and gets back functional
 annotation that lives inside AmiGO 3: predicted GO terms linked to term pages,
 PANTHER family and tree-node placements linked to the family **Tree** tab,
 closest characterized homologs linked to gene pages, a "show in landscape" overlay
-([landscape, PR #168](https://github.com/cmungall/amigo3/pull/168)), and a chat
+([landscape](landscape.md)), and a chat
 tool that can run or read the same analysis. Every run gets a short, shareable ID
-and a JSON twin, reusing the query store and twin middleware from
-[#166](https://github.com/cmungall/amigo3/pull/166).
+and a JSON twin, reusing the query store and twin middleware
+([short query links and JSON twins](chat.md#short-query-links-and-json-twins)).
 
 The central choice is to treat each annotation method as a **backend** that turns
 a sequence into typed evidence (family placements, domain hits, homolog hits, term

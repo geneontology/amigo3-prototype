@@ -416,6 +416,12 @@ Set `AMIGO3_GITHUB_CLIENT_ID`, `AMIGO3_GITHUB_CLIENT_SECRET`, and
 stays available. Login sessions live in memory and reset on restart; no database
 is needed. See [login setup](docs/login.md). Chat remains local-only.
 
+### Source links
+
+Help pages link to source files in the public repository,
+[geneontology/amigo3-prototype](https://github.com/geneontology/amigo3-prototype). Set `AMIGO3_REPOSITORY_URL`
+to link to another one.
+
 ### View profiles
 
 Each user chooses what pages show, at run time, from the **View** menu in the

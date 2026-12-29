@@ -79,7 +79,7 @@ def test_rendering_rewrites_links_and_links_identifiers():
     ]
     assert 'href="/help/reactions#api-and-queries"' in html
     assert 'src="/help/assets/images/gocam.png"' in html
-    assert 'href="https://github.com/cmungall/amigo3/blob/main/src/amigo3/help.py"' in html
+    assert 'href="https://github.com/geneontology/amigo3-prototype/blob/main/src/amigo3/help.py"' in html
     assert 'href="/megamodels"' in html
     assert '<a href="/terms/GO%3A0006281">GO:0006281</a>' in html
     assert '<a href="/reactions/RHEA%3A57720"><code>RHEA:57720</code></a>' in html
